@@ -1,20 +1,40 @@
 using System;
-using System.Windows.Forms;
+using System.Configuration;
+using System.Data.SqlClient;
+// using System.Windows.Forms;
 
 namespace SomerenUI
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
-        [STAThread]
+        // [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run(new SomerenUI());
+            Console.WriteLine("Application is starting...");
+
+            string connectionString = ConfigurationManager
+                .ConnectionStrings["SomerenDatabase"]
+                .ConnectionString;
+
+            SqlConnection connection = new SqlConnection(connectionString);
+
+            connection.Open();
+
+            SqlCommand command = new SqlCommand("SELECT * FROM TestCustomers", connection);
+            SqlDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                Console.WriteLine($"{reader["CustomerName"]} lives in {reader["City"]}");
+            }
+
+            reader.Close();
+            connection.Close();
+
+            Console.WriteLine("Application has finished its work!");
+            
+            // ApplicationConfiguration.Initialize();
+            // Application.Run(new SomerenUI());
         }
     }
 }
