@@ -20,12 +20,12 @@ namespace SomerenUI
 
             connection.Open();
 
-            SqlCommand command = new SqlCommand("SELECT * FROM TestCustomers", connection);
+            SqlCommand command = new SqlCommand("SELECT * FROM Students", connection);
             SqlDataReader reader = command.ExecuteReader();
 
             while (reader.Read())
             {
-                Console.WriteLine($"{reader["CustomerName"]} lives in {reader["City"]}");
+                Console.WriteLine($"{reader["FirstName"]}");
             }
 
             reader.Close();
