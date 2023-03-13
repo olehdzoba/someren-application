@@ -4,9 +4,17 @@ namespace SomerenModel
 {
     public class Student
     {
-        public int Id { get; set; }     // database id
-        public string Name { get; set; }
-        public int Number { get; set; } // StudentNumber, e.g. 474791
-        public DateTime BirthDate { get; set; }
+        public int StudentNumber { get; set; } // StudentNumber, e.g. 474791
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string TelephoneNumber { get; set; }
+
+        public string FullName { 
+            get {
+                return $"{FirstName} {LastName}";
+            }
+        }
+
+        public string Class { get; set; }
     }
 }

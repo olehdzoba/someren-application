@@ -2,6 +2,7 @@
 using System.Data.SqlClient;
 using System.Data;
 using SomerenModel;
+using System;
 
 namespace SomerenDAL
 {
@@ -9,7 +10,7 @@ namespace SomerenDAL
     {
         public List<Student> GetAllStudents()
         {
-            string query = "SELECT StudentId, Name FROM [TABLE]";
+            string query = "SELECT StudentNumber, FirstName, LastName, TelephoneNumber, Class FROM Students";
             SqlParameter[] sqlParameters = new SqlParameter[0];
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
         }
@@ -22,9 +23,13 @@ namespace SomerenDAL
             {
                 Student student = new Student()
                 {
-                    Number = (int)dr["StudentId"],
-                    Name = dr["Name"].ToString()
+                    StudentNumber = (int)dr["StudentNumber"],
+                    FirstName = (string)dr["FirstName"],
+                    LastName = (string)dr["LastName"],
+                    TelephoneNumber = (string)dr["TelephoneNumber"],
+                    Class = (string)dr["Class"]
                 };
+
                 students.Add(student);
             }
             return students;
