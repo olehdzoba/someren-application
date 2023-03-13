@@ -28,7 +28,7 @@ namespace SomerenDAL
                 {
                     ActivityID = (int)dr["ActivityID"],
                     Title = (string)dr["Title"],
-                    StartTime = (string)dr["StartTime"],
+                    StartTime = (DateTime)dr["StartTime"],
                 };
 
                 activities.Add(activity);
