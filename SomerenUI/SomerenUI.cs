@@ -17,6 +17,8 @@ namespace SomerenUI
         {
             // hide all other panels
             pnlStudents.Hide();
+            pnlActivities.Hide();
+
 
             // show dashboard
             pnlDashboard.Show();
@@ -26,7 +28,7 @@ namespace SomerenUI
         {
             // hide all other panels
             pnlDashboard.Hide();
-
+            pnlActivities.Hide();
             // show students
             pnlStudents.Show();
 
@@ -41,12 +43,36 @@ namespace SomerenUI
                 MessageBox.Show("Something went wrong while loading the students: " + e.Message);
             }
         }
+        private void ShowActivitiesPanel()
+        {
+            pnlDashboard.Hide();
+            pnlStudents.Hide();
+            pnlActivities.Show();
+
+            try
+            {
+
+                List<Activity> activities = GetActivities();
+                DisplayActivities(activities);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while loading the students: " + e.Message);
+            }
+        }
 
         private List<Student> GetStudents()
         {
             StudentService studentService = new StudentService();
             List<Student> students = studentService.GetStudents();
             return students;
+        }
+
+        private List<Activity> GetActivities()
+        {
+            ActivitiesService activityService = new ActivitiesService();
+            List<Activity> activities = activityService.GetActivities();
+            return activities;
         }
 
         private void DisplayStudents(List<Student> students)
@@ -59,6 +85,19 @@ namespace SomerenUI
                 ListViewItem li = new ListViewItem(student.FullName);
                 li.Tag = student;   // link student object to listview item
                 listViewStudents.Items.Add(li);
+            }
+        }
+
+        private void DisplayActivities(List<Activity> activities)
+        {
+
+            listViewActivities.Clear();
+
+            foreach (Activity activity in activities)
+            {
+                ListViewItem li = new ListViewItem(activity.Title);
+                li.Tag = activity;
+                listViewActivities.Items.Add(li);
             }
         }
 
@@ -75,6 +114,16 @@ namespace SomerenUI
         private void studentsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowStudentsPanel();
+        }
+
+        private void activitiesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowActivitiesPanel();
+        }
+
+        private void pnlStudents_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
