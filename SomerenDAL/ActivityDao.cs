@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace SomerenDAL
 {
-    public class ActivitiesDao : BaseDao
+    public class ActivityDao : BaseDao
     {
         public List<Activity> GetAllActivities()
         {
