@@ -8,29 +8,40 @@ namespace SomerenUI
 {
     public partial class SomerenUI : Form
     {
+        private List<Panel> allPanels = new List<Panel>();
+
         public SomerenUI()
         {
             InitializeComponent();
+            allPanels.Add(pnlDashboard);
+            allPanels.Add(pnlStudents);
+            allPanels.Add(pnlActivities);
+        }
+
+        private void SwitchToPanel(Panel desiredPanel)
+        {
+            foreach (Panel panel in allPanels)
+            {
+                // hide all other panels and show the desired one
+                if (panel != desiredPanel)
+                    panel.Hide();
+                else
+                    panel.Show();
+            }
+
+            // to render ui smoothly we need to refresh the form
+            // before fetching any data from the database 
+            Refresh();
         }
 
         private void ShowDashboardPanel()
         {
-            // hide all other panels
-            pnlStudents.Hide();
-            pnlActivities.Hide();
-
-
-            // show dashboard
-            pnlDashboard.Show();
+            SwitchToPanel(pnlDashboard);
         }
 
         private void ShowStudentsPanel()
         {
-            // hide all other panels
-            pnlDashboard.Hide();
-            pnlActivities.Hide();
-            // show students
-            pnlStudents.Show();
+            SwitchToPanel(pnlStudents);
 
             try
             {
@@ -45,9 +56,7 @@ namespace SomerenUI
         }
         private void ShowActivitiesPanel()
         {
-            pnlDashboard.Hide();
-            pnlStudents.Hide();
-            pnlActivities.Show();
+            SwitchToPanel(pnlActivities);
 
             try
             {
@@ -70,7 +79,7 @@ namespace SomerenUI
 
         private List<Activity> GetActivities()
         {
-            ActivitiesService activityService = new ActivitiesService();
+            ActivityService activityService = new ActivityService();
             List<Activity> activities = activityService.GetActivities();
             return activities;
         }
@@ -80,9 +89,18 @@ namespace SomerenUI
             // clear the listview before filling it
             listViewStudents.Clear();
 
+            listViewStudents.View = View.Details;
+            listViewStudents.Columns.Add("Student number", 150);
+            listViewStudents.Columns.Add("First name", 200);
+            listViewStudents.Columns.Add("Last name", 200);
+
             foreach (Student student in students)
             {
-                ListViewItem li = new ListViewItem(student.FullName);
+                
+                ListViewItem li = new ListViewItem(student.StudentNumber.ToString());
+                li.SubItems.Add(student.FirstName);
+                li.SubItems.Add(student.LastName);
+
                 li.Tag = student;   // link student object to listview item
                 listViewStudents.Items.Add(li);
             }
