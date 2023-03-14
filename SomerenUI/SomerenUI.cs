@@ -138,10 +138,5 @@ namespace SomerenUI
         {
             ShowActivitiesPanel();
         }
-
-        private void pnlStudents_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
     }
 }
