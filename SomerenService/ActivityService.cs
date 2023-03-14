@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 
 namespace SomerenService
 {
-    public class ActivitiesService
+    public class ActivityService
     {
-        private ActivitiesDao activitiesdb;
-        public ActivitiesService() {
-            activitiesdb = new ActivitiesDao();
+        private ActivityDao activitiesdb;
+        public ActivityService() {
+            activitiesdb = new ActivityDao();
         }
         public List<Activity> GetActivities()
         {
