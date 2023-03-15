@@ -6,11 +6,11 @@ namespace SomerenService
 {
     public class LecturerService
     {
-        private LecturerDAO lecturerdb;
+        private LecturerDao lecturerdb;
 
         public LecturerService()
         {
-            lecturerdb = new LecturerDAO();
+            lecturerdb = new LecturerDao();
         }
 
         public List<Lecturer> GetLecturers()

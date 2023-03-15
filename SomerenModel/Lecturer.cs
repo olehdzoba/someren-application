@@ -10,11 +10,14 @@ namespace SomerenModel
         public string LastName { get; set; }
         public string TelephoneNumber { get; set; }
 
-        public string BirthDate { get; set; }
+        public DateTime BirthDate { get; set; }
 
         public string FullName
         {
-            get { return FirstName + " " + LastName; }
+            get
+            {
+                return $"{FirstName} {LastName}";
+            }
         }
     }
 }

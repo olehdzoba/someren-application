@@ -236,7 +236,6 @@ namespace SomerenUI
             this.Margin = new System.Windows.Forms.Padding(5);
             this.Name = "SomerenUI";
             this.Text = "g";
-            this.Load += new System.EventHandler(this.SomerenUI_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.pnlDashboard.ResumeLayout(false);

@@ -16,6 +16,7 @@ namespace SomerenUI
             allPanels.Add(pnlDashboard);
             allPanels.Add(pnlStudents);
             allPanels.Add(pnlActivities);
+            allPanels.Add(pnlLecturers);
         }
 
         private void SwitchToPanel(Panel desiredPanel)
@@ -24,9 +25,13 @@ namespace SomerenUI
             {
                 // hide all other panels and show the desired one
                 if (panel != desiredPanel)
+                {
                     panel.Hide();
+                }
                 else
+                {
                     panel.Show();
+                }
             }
 
             // to render ui smoothly we need to refresh the form
@@ -81,7 +86,7 @@ namespace SomerenUI
             }
             catch (Exception e)
             {
-                MessageBox.Show("Something went wrong while loading the activities: " + e.Message);
+                MessageBox.Show("Something went wrong while loading the lecturers: " + e.Message);
             }
         }
 
@@ -108,7 +113,6 @@ namespace SomerenUI
 
         private void DisplayStudents(List<Student> students)
         {
-            // clear the listview before filling it
             listViewStudents.Clear();
 
             listViewStudents.View = View.Details;
@@ -123,7 +127,7 @@ namespace SomerenUI
                 li.SubItems.Add(student.FirstName);
                 li.SubItems.Add(student.LastName);
 
-                li.Tag = student;   // link student object to listview item
+                li.Tag = student; 
                 listViewStudents.Items.Add(li);
             }
         }
@@ -171,7 +175,7 @@ namespace SomerenUI
                 li.SubItems.Add(lecturer.FirstName);
                 li.SubItems.Add(lecturer.LastName);
                 li.SubItems.Add(lecturer.TelephoneNumber);
-                li.SubItems.Add(lecturer.BirthDate);
+                li.SubItems.Add(lecturer.BirthDate.ToString());
                 li.Tag = lecturer;
                 listViewLecturers.Items.Add(li);
             }

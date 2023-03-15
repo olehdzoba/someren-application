@@ -8,12 +8,12 @@ using System.Data.SqlClient;
 
 namespace SomerenDAL
 {
-    public class LecturerDAO : BaseDao
+    public class LecturerDao : BaseDao
     {
 
         public List<Lecturer> GetAllLecturers()
         {
-            string query = "SELECT Id, FirstName, LastName, TelephoneNumber, BirthDate, FROM Lecturer";
+            string query = "SELECT LecturerNumber, FirstName, LastName, TelephoneNumber, BirthDate, FROM Lecturers";
             SqlParameter[] sqlParameters = new SqlParameter[0];
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
         }
@@ -29,8 +29,7 @@ namespace SomerenDAL
                     FirstName = (string)row["FirstName"],
                     LastName = (string)row["LastName"],
                     TelephoneNumber = (string)row["TelephoneNumber"],
-                    BirthDate = (string)row["BirthDate"]
-
+                    BirthDate = (DateTime)row["BirthDate"]
                 };
                 lecturers.Add(lecturer);
             }
