@@ -96,7 +96,7 @@ namespace SomerenUI
 
             foreach (Student student in students)
             {
-                
+
                 ListViewItem li = new ListViewItem(student.StudentNumber.ToString());
                 li.SubItems.Add(student.FirstName);
                 li.SubItems.Add(student.LastName);
@@ -111,9 +111,19 @@ namespace SomerenUI
 
             listViewActivities.Clear();
 
+            listViewActivities.View = View.Details;
+            listViewActivities.Columns.Add("ActivityID", 150);
+            listViewActivities.Columns.Add("Title", 200);
+            listViewActivities.Columns.Add("Start Time", 200);
+
             foreach (Activity activity in activities)
             {
-                ListViewItem li = new ListViewItem(activity.Title);
+                ListViewItem li = new ListViewItem(activity.ActivityID.ToString());
+
+                //li.SubItems.Add(activity.ActivityID.ToString());
+                li.SubItems.Add(activity.Title);
+                li.SubItems.Add(activity.StartTime.ToString());
+
                 li.Tag = activity;
                 listViewActivities.Items.Add(li);
             }
