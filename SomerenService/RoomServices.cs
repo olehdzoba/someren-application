@@ -14,8 +14,8 @@ namespace SomerenService
         }
         public List<Room> GetAllRooms()
         {
-            List<Room> students = roomdb.GetAllRoom();
-            return students;
+            List<Room> rooms = roomdb.GetAllRoom();
+            return rooms;
         }
     }
 }

@@ -15,6 +15,7 @@ namespace SomerenUI
             InitializeComponent();
             allPanels.Add(pnlDashboard);
             allPanels.Add(pnlStudents);
+            allPanels.Add(pnlRooms);
             allPanels.Add(pnlActivities);
         }
 
@@ -54,6 +55,21 @@ namespace SomerenUI
                 MessageBox.Show("Something went wrong while loading the students: " + e.Message);
             }
         }
+        private void ShowRoomsPanel()
+        {
+            SwitchToPanel(pnlRooms);
+
+            try
+            {
+                // get and display all students
+                List<Room> rooms = GetRooms();
+                DisplayRooms(rooms);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while loading the students: " + e.Message);
+            }
+        }
         private void ShowActivitiesPanel()
         {
             SwitchToPanel(pnlActivities);
@@ -76,20 +92,18 @@ namespace SomerenUI
             List<Student> students = studentService.GetStudents();
             return students;
         }
-
-<<<<<<< HEAD
         private List<Room> GetRooms()
         {
-            var roomservice = new RoomServices();
-            List<Room> room = roomservice.GetAllRooms();
-            return room;
-=======
+            var roomService = new RoomServices();
+            List<Room> rooms = roomService.GetAllRooms();
+            return rooms;
+        }
+
         private List<Activity> GetActivities()
         {
             ActivityService activityService = new ActivityService();
             List<Activity> activities = activityService.GetActivities();
             return activities;
->>>>>>> 272a6cf2ec1ce8ac499fb1528a4120534f0e455f
         }
 
         private void DisplayStudents(List<Student> students)
@@ -104,7 +118,7 @@ namespace SomerenUI
 
             foreach (Student student in students)
             {
-                
+
                 ListViewItem li = new ListViewItem(student.StudentNumber.ToString());
                 li.SubItems.Add(student.FirstName);
                 li.SubItems.Add(student.LastName);
@@ -113,16 +127,29 @@ namespace SomerenUI
                 listViewStudents.Items.Add(li);
             }
         }
-        private void DisplayRooms(List<Room> rooms)
+        private void DisplayRooms(List<Room> rooms) //need to fix this
         {
-            // clear the listview before filling it
-            listViewStudents.Clear();
+            //clear the listview before filling it
+            listViewRooms.Clear();
 
-            foreach (Room room in rooms)
+            listViewRooms.View = View.Details;
+            listViewRooms.Columns.Add("RoomID", 100);
+            listViewRooms.Columns.Add("Room Number", 100);
+            listViewRooms.Columns.Add("Floor", 100);
+            listViewRooms.Columns.Add("Building", 200);
+            listViewRooms.Columns.Add("Capacity", 100);
+
+            foreach (var room in rooms)
             {
-               // ListViewItem li = new ListViewItem(student.FullName);
-                //li.Tag = student;   // link student object to listview item
-                //listViewStudents.Items.Add(li);
+
+                ListViewItem li = new ListViewItem(room.Id.ToString());
+                li.SubItems.Add(room.Number.ToString());
+                li.SubItems.Add(room.Floor.ToString());
+                li.SubItems.Add(room.Building.ToString());
+                li.SubItems.Add(room.Capacity.ToString());
+
+                li.Tag = room;   // link student object to listview item
+                listViewRooms.Items.Add(li);
             }
         }
 
@@ -157,6 +184,11 @@ namespace SomerenUI
         private void activitiesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowActivitiesPanel();
+        }
+
+        private void roomsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowRoomsPanel();
         }
     }
 }
