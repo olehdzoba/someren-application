@@ -66,7 +66,7 @@ namespace SomerenUI
             }
             catch (Exception e)
             {
-                MessageBox.Show("Something went wrong while loading the students: " + e.Message);
+                MessageBox.Show("Something went wrong while loading the activities: " + e.Message);
             }
         }
 
@@ -120,7 +120,7 @@ namespace SomerenUI
             {
                 ListViewItem li = new ListViewItem(activity.ActivityID.ToString());
 
-                //li.SubItems.Add(activity.ActivityID.ToString());
+              
                 li.SubItems.Add(activity.Title);
                 li.SubItems.Add(activity.StartTime.ToString());
 
