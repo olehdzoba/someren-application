@@ -18,22 +18,6 @@ namespace SomerenUI
             allPanels.Add(pnlActivities);
         }
 
-        private void SwitchToPanel(Panel desiredPanel)
-        {
-            foreach (Panel panel in allPanels)
-            {
-                // hide all other panels and show the desired one
-                if (panel != desiredPanel)
-                    panel.Hide();
-                else
-                    panel.Show();
-            }
-
-            // to render ui smoothly we need to refresh the form
-            // before fetching any data from the database 
-            Refresh();
-        }
-
         private void ShowDashboardPanel()
         {
             SwitchToPanel(pnlDashboard);
