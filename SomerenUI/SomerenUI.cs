@@ -69,6 +69,21 @@ namespace SomerenUI
                 MessageBox.Show("Something went wrong while loading the activities: " + e.Message);
             }
         }
+        private void ShowLecturersPanel()
+        {
+            SwitchToPanel(pnlLecturers);
+
+            try
+            {
+
+                List<Lecturer> lecturers = GetLecturers();
+                DisplayLecturers(lecturers);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while loading the activities: " + e.Message);
+            }
+        }
 
         private List<Student> GetStudents()
         {
@@ -82,6 +97,13 @@ namespace SomerenUI
             ActivityService activityService = new ActivityService();
             List<Activity> activities = activityService.GetActivities();
             return activities;
+        }
+
+        private List<Lecturer> GetLecturers()
+        {
+            LecturerService lecturerService = new LecturerService();
+            List<Lecturer> lecturers = lecturerService.GetLecturers();
+            return lecturers;
         }
 
         private void DisplayStudents(List<Student> students)
@@ -129,6 +151,32 @@ namespace SomerenUI
             }
         }
 
+        private void DisplayLecturers(List<Lecturer> lecturers)
+        {
+
+            listViewLecturers.Clear();
+
+            listViewLecturers.View = View.Details;
+            listViewLecturers.Columns.Add("LecturerNumber", 150);
+            listViewLecturers.Columns.Add("FirstName", 150);
+            listViewLecturers.Columns.Add("LastName", 150);
+            listViewLecturers.Columns.Add("TelephoneNumber", 200);
+            listViewLecturers.Columns.Add("BirthDate", 200);
+
+            foreach (Lecturer lecturer in lecturers)
+            {
+                ListViewItem li = new ListViewItem(lecturer.LecturerNumber.ToString());
+
+
+                li.SubItems.Add(lecturer.FirstName);
+                li.SubItems.Add(lecturer.LastName);
+                li.SubItems.Add(lecturer.TelephoneNumber);
+                li.SubItems.Add(lecturer.BirthDate);
+                li.Tag = lecturer;
+                listViewLecturers.Items.Add(li);
+            }
+        }
+
         private void dashboardToolStripMenuItem1_Click(object sender, System.EventArgs e)
         {
             ShowDashboardPanel();
@@ -148,5 +196,11 @@ namespace SomerenUI
         {
             ShowActivitiesPanel();
         }
+
+        private void lecturersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowLecturersPanel();
+        }
+
     }
 }
