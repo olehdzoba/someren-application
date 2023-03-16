@@ -5,10 +5,10 @@ using System.Collections.Generic;
 
 namespace SomerenService
 {
-    public  class RoomServices
+    public  class RoomService
     {
         private RoomDao roomdb;
-        public RoomServices()
+        public RoomService()
         {
             roomdb = new RoomDao();
         }
