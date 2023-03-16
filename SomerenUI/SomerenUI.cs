@@ -8,225 +8,75 @@ namespace SomerenUI
 {
     public partial class SomerenUI : Form
     {
-        private List<Panel> allPanels = new List<Panel>();
+        private Dictionary<string, UserControl> allControls;
 
         public SomerenUI()
         {
             InitializeComponent();
-            allPanels.Add(pnlDashboard);
-            allPanels.Add(pnlStudents);
-            allPanels.Add(pnlRooms);
-            allPanels.Add(pnlActivities);
-            allPanels.Add(pnlLecturers);
+
+            allControls = new Dictionary<string, UserControl>();
+
+            allControls["dashboard"] = new DashboardControl();
+            allControls["students"] = new StudentsControl();
+            allControls["lecturers"] = new LecturersControl();
+            allControls["activities"] = new ActivitiesControl();
+            allControls["rooms"] = new RoomsControl();
+
+            foreach (UserControl control in allControls.Values)
+            {
+                Controls.Add(control);
+                control.Dock = DockStyle.Fill;
+            }
+
+            ShowDashboardControl();
         }
 
-        private void SwitchToPanel(Panel desiredPanel)
+        private void ShowControl(UserControl control)
         {
-            foreach (Panel panel in allPanels)
-            {
-                if (panel != desiredPanel)
-                {
-                    panel.Hide();
-                }
-                else
-                {
-                    panel.Show();
-                }
-            }
+            control.Show();
+            control.BringToFront();
 
             // to render ui smoothly we need to refresh the form
             // before fetching any data from the database 
             Refresh();
         }
 
-        private void ShowDashboardPanel()
+        private void ShowDashboardControl()
         {
-            SwitchToPanel(pnlDashboard);
+            ShowControl(allControls["dashboard"]);
         }
 
-        private void ShowStudentsPanel()
+        private void ShowStudentsControl()
         {
-            SwitchToPanel(pnlStudents);
-
-            try
-            {
-                List<Student> students = GetStudents();
-                DisplayStudents(students);
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show("Something went wrong while loading the students: " + e.Message);
-            }
-        }
-        private void ShowRoomsPanel()
-        {
-            SwitchToPanel(pnlRooms);
-
-            try
-            {
-                List<Room> rooms = GetRooms();
-                DisplayRooms(rooms);
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show("Something went wrong while loading the rooms: " + e.Message);
-            }
+            ShowControl(allControls["students"]);
+            StudentsControl studentsControl = (StudentsControl)allControls["students"];
+            studentsControl.DisplayStudents();
         }
 
-        private void ShowActivitiesPanel()
+        private void ShowLecturersControl()
         {
-            SwitchToPanel(pnlActivities);
-
-            try
-            {
-                List<Activity> activities = GetActivities();
-                DisplayActivities(activities);
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show("Something went wrong while loading the activities: " + e.Message);
-            }
-        }
-        private void ShowLecturersPanel()
-        {
-            SwitchToPanel(pnlLecturers);
-
-            try
-            {
-
-                List<Lecturer> lecturers = GetLecturers();
-                DisplayLecturers(lecturers);
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show("Something went wrong while loading the lecturers: " + e.Message);
-            }
+            ShowControl(allControls["lecturers"]);
+            LecturersControl lecturersControl = (LecturersControl)allControls["lecturers"];
+            lecturersControl.DisplayLecturers();
         }
 
-        private List<Student> GetStudents()
+        private void ShowActivitiesControl()
         {
-            StudentService studentService = new StudentService();
-            List<Student> students = studentService.GetStudents();
-            return students;
-        }
-        private List<Room> GetRooms()
-        {
-            RoomService roomService = new RoomService();
-            List<Room> rooms = roomService.GetAllRooms();
-            return rooms;
+            ShowControl(allControls["activities"]);
+            ActivitiesControl activitiesControl = (ActivitiesControl)allControls["activities"];
+            activitiesControl.DisplayActivities();
         }
 
-        private List<Activity> GetActivities()
+        private void ShowRoomsControl()
         {
-            ActivityService activityService = new ActivityService();
-            List<Activity> activities = activityService.GetActivities();
-            return activities;
+            ShowControl(allControls["rooms"]);
+            RoomsControl roomsControl = (RoomsControl)allControls["rooms"];
+            roomsControl.DisplayRooms();
         }
-
-        private List<Lecturer> GetLecturers()
-        {
-            LecturerService lecturerService = new LecturerService();
-            List<Lecturer> lecturers = lecturerService.GetLecturers();
-            return lecturers;
-        }
-
-        private void DisplayStudents(List<Student> students)
-        {
-            listViewStudents.Clear();
-
-            listViewStudents.View = View.Details;
-            listViewStudents.Columns.Add("Student Number", 150);
-            listViewStudents.Columns.Add("First Name", 200);
-            listViewStudents.Columns.Add("Last Name", 200);
-
-            foreach (Student student in students)
-            {
-
-                ListViewItem li = new ListViewItem(student.StudentNumber.ToString());
-                li.SubItems.Add(student.FirstName);
-                li.SubItems.Add(student.LastName);
-
-                li.Tag = student;   
-                listViewStudents.Items.Add(li);
-            }
-        }
-        private void DisplayRooms(List<Room> rooms) 
-        {
-            listViewRooms.Clear();
-
-            listViewRooms.View = View.Details;
-            listViewRooms.Columns.Add("Room ID", 100);
-            listViewRooms.Columns.Add("Room Number", 100);
-            listViewRooms.Columns.Add("Floor", 100);
-            listViewRooms.Columns.Add("Building", 200);
-            listViewRooms.Columns.Add("Capacity", 100);
-
-            foreach (var room in rooms)
-            {
-
-                ListViewItem li = new ListViewItem(room.Id.ToString());
-                li.SubItems.Add(room.Number.ToString());
-                li.SubItems.Add(room.Floor.ToString());
-                li.SubItems.Add(room.Building.ToString());
-                li.SubItems.Add(room.Capacity.ToString());
-
-                li.Tag = room;  
-                listViewRooms.Items.Add(li);
-            }
-        }
-
-        private void DisplayActivities(List<Activity> activities)
-        {
-
-            listViewActivities.Clear();
-
-            listViewActivities.View = View.Details;
-            listViewActivities.Columns.Add("Activity ID", 150);
-            listViewActivities.Columns.Add("Title", 200);
-            listViewActivities.Columns.Add("Start Time", 200);
-
-            foreach (Activity activity in activities)
-            {
-                ListViewItem li = new ListViewItem(activity.ActivityID.ToString());
-
-
-                li.SubItems.Add(activity.Title);
-                li.SubItems.Add(activity.StartTime.ToString());
-
-                li.Tag = activity;
-                listViewActivities.Items.Add(li);
-            }
-        }
-
-        private void DisplayLecturers(List<Lecturer> lecturers)
-        {
-
-            listViewLecturers.Clear();
-
-            listViewLecturers.View = View.Details;
-            listViewLecturers.Columns.Add("Lecturer Number", 150);
-            listViewLecturers.Columns.Add("First Name", 150);
-            listViewLecturers.Columns.Add("Last Name", 150);
-            listViewLecturers.Columns.Add("Telephone Number", 200);
-            listViewLecturers.Columns.Add("Birth Date", 200);
-
-            foreach (Lecturer lecturer in lecturers)
-            {
-                ListViewItem li = new ListViewItem(lecturer.LecturerNumber.ToString());
-
-
-                li.SubItems.Add(lecturer.FirstName);
-                li.SubItems.Add(lecturer.LastName);
-                li.SubItems.Add(lecturer.TelephoneNumber);
-                li.SubItems.Add(lecturer.BirthDate.ToString());
-                li.Tag = lecturer;
-                listViewLecturers.Items.Add(li);
-            }
-        }
-
+       
         private void dashboardToolStripMenuItem1_Click(object sender, System.EventArgs e)
         {
-            ShowDashboardPanel();
+            ShowDashboardControl();
         }
 
         private void exitToolStripMenuItem_Click(object sender, System.EventArgs e)
@@ -236,23 +86,22 @@ namespace SomerenUI
 
         private void studentsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowStudentsPanel();
-        }
-
-        private void roomsToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowRoomsPanel();
-        }
-
-        private void activitiesToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowActivitiesPanel();
+            ShowStudentsControl();
         }
 
         private void lecturersToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowLecturersPanel();
+            ShowLecturersControl();
         }
-
+        
+        private void activitiesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowActivitiesControl();
+        }
+        
+        private void roomsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowRoomsControl();
+        }
     }
 }
