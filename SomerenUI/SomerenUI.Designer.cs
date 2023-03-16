@@ -31,9 +31,9 @@ namespace SomerenUI
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SomerenUI));
-            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
+            this.menuStrip = new System.Windows.Forms.MenuStrip();
+            this.dashboardToolStripMenuList = new System.Windows.Forms.ToolStripMenuItem();
             this.dashboardToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.dashboardToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.studentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.lecturersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -57,7 +57,7 @@ namespace SomerenUI
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.listViewLecturers = new System.Windows.Forms.ListView();
             this.label3 = new System.Windows.Forms.Label();
-            this.menuStrip1.SuspendLayout();
+            this.menuStrip.SuspendLayout();
             this.pnlDashboard.SuspendLayout();
             this.pnlStudents.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -69,42 +69,42 @@ namespace SomerenUI
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.SuspendLayout();
             // 
-            // menuStrip1
+            // menuStrip
             // 
-            this.menuStrip1.ImageScalingSize = new System.Drawing.Size(32, 32);
-            this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.dashboardToolStripMenuItem,
+            this.menuStrip.ImageScalingSize = new System.Drawing.Size(32, 32);
+            this.menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.dashboardToolStripMenuList,
             this.studentsToolStripMenuItem,
             this.lecturersToolStripMenuItem,
             this.activitiesToolStripMenuItem,
             this.roomsToolStripMenuItem});
-            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
-            this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Padding = new System.Windows.Forms.Padding(7, 2, 0, 2);
-            this.menuStrip1.Size = new System.Drawing.Size(1100, 28);
-            this.menuStrip1.TabIndex = 0;
-            this.menuStrip1.Text = "menuStrip1";
+            this.menuStrip.Location = new System.Drawing.Point(0, 0);
+            this.menuStrip.Name = "menuStrip";
+            this.menuStrip.Padding = new System.Windows.Forms.Padding(7, 2, 0, 2);
+            this.menuStrip.Size = new System.Drawing.Size(1100, 28);
+            this.menuStrip.TabIndex = 0;
+            this.menuStrip.Text = "menuStrip1";
+            // 
+            // dashboardToolStripMenuList
+            // 
+            this.dashboardToolStripMenuList.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.dashboardToolStripMenuItem,
+            this.exitToolStripMenuItem});
+            this.dashboardToolStripMenuList.Name = "dashboardToolStripMenuList";
+            this.dashboardToolStripMenuList.Size = new System.Drawing.Size(100, 24);
+            this.dashboardToolStripMenuList.Text = "Application";
             // 
             // dashboardToolStripMenuItem
             // 
-            this.dashboardToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.dashboardToolStripMenuItem1,
-            this.exitToolStripMenuItem});
             this.dashboardToolStripMenuItem.Name = "dashboardToolStripMenuItem";
-            this.dashboardToolStripMenuItem.Size = new System.Drawing.Size(100, 24);
-            this.dashboardToolStripMenuItem.Text = "Application";
-            // 
-            // dashboardToolStripMenuItem1
-            // 
-            this.dashboardToolStripMenuItem1.Name = "dashboardToolStripMenuItem1";
-            this.dashboardToolStripMenuItem1.Size = new System.Drawing.Size(224, 26);
-            this.dashboardToolStripMenuItem1.Text = "Dashboard";
-            this.dashboardToolStripMenuItem1.Click += new System.EventHandler(this.dashboardToolStripMenuItem1_Click);
+            this.dashboardToolStripMenuItem.Size = new System.Drawing.Size(165, 26);
+            this.dashboardToolStripMenuItem.Text = "Dashboard";
+            this.dashboardToolStripMenuItem.Click += new System.EventHandler(this.dashboardToolStripMenuItem1_Click);
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(165, 26);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
@@ -139,10 +139,10 @@ namespace SomerenUI
             // pnlDashboard
             // 
             this.pnlDashboard.Controls.Add(this.lblDashboard);
-            this.pnlDashboard.Location = new System.Drawing.Point(14, 27);
+            this.pnlDashboard.Location = new System.Drawing.Point(20, 30);
             this.pnlDashboard.Margin = new System.Windows.Forms.Padding(4);
             this.pnlDashboard.Name = "pnlDashboard";
-            this.pnlDashboard.Size = new System.Drawing.Size(1072, 630);
+            this.pnlDashboard.Size = new System.Drawing.Size(1070, 620);
             this.pnlDashboard.TabIndex = 1;
             // 
             // lblDashboard
@@ -161,10 +161,10 @@ namespace SomerenUI
             this.pnlStudents.Controls.Add(this.pictureBox1);
             this.pnlStudents.Controls.Add(this.listViewStudents);
             this.pnlStudents.Controls.Add(this.label1);
-            this.pnlStudents.Location = new System.Drawing.Point(13, 9);
+            this.pnlStudents.Location = new System.Drawing.Point(20, 30);
             this.pnlStudents.Margin = new System.Windows.Forms.Padding(4);
             this.pnlStudents.Name = "pnlStudents";
-            this.pnlStudents.Size = new System.Drawing.Size(1073, 648);
+            this.pnlStudents.Size = new System.Drawing.Size(1070, 620);
             this.pnlStudents.TabIndex = 2;
             // 
             // pictureBox1
@@ -200,14 +200,14 @@ namespace SomerenUI
             // 
             // pnlActivities
             // 
-            this.pnlActivities.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.pnlActivities.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.pnlActivities.Controls.Add(this.pictureBox2);
             this.pnlActivities.Controls.Add(this.listViewActivities);
             this.pnlActivities.Controls.Add(this.label2);
-            this.pnlActivities.Location = new System.Drawing.Point(13, 27);
+            this.pnlActivities.Location = new System.Drawing.Point(20, 30);
             this.pnlActivities.Margin = new System.Windows.Forms.Padding(4);
             this.pnlActivities.Name = "pnlActivities";
-            this.pnlActivities.Size = new System.Drawing.Size(1059, 630);
+            this.pnlActivities.Size = new System.Drawing.Size(1070, 620);
             this.pnlActivities.TabIndex = 3;
             // 
             // pictureBox2
@@ -256,18 +256,18 @@ namespace SomerenUI
             this.pnlRooms.Controls.Add(this.pictureBoxRoom);
             this.pnlRooms.Controls.Add(this.listViewRooms);
             this.pnlRooms.Controls.Add(this.lvlRooms);
-            this.pnlRooms.Location = new System.Drawing.Point(10, 17);
+            this.pnlRooms.Location = new System.Drawing.Point(20, 30);
             this.pnlRooms.Margin = new System.Windows.Forms.Padding(1);
             this.pnlRooms.Name = "pnlRooms";
-            this.pnlRooms.Size = new System.Drawing.Size(1080, 640);
+            this.pnlRooms.Size = new System.Drawing.Size(1070, 620);
             this.pnlRooms.TabIndex = 2;
             // 
             // listViewRooms
             // 
-            this.listViewRooms.Location = new System.Drawing.Point(6, 49);
-            this.listViewRooms.Margin = new System.Windows.Forms.Padding(1);
+            this.listViewRooms.Location = new System.Drawing.Point(18, 56);
+            this.listViewRooms.Margin = new System.Windows.Forms.Padding(4);
             this.listViewRooms.Name = "listViewRooms";
-            this.listViewRooms.Size = new System.Drawing.Size(841, 583);
+            this.listViewRooms.Size = new System.Drawing.Size(875, 408);
             this.listViewRooms.TabIndex = 1;
             this.listViewRooms.UseCompatibleStateImageBehavior = false;
             this.listViewRooms.View = System.Windows.Forms.View.Details;
@@ -276,8 +276,8 @@ namespace SomerenUI
             // 
             this.lvlRooms.AutoSize = true;
             this.lvlRooms.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lvlRooms.Location = new System.Drawing.Point(5, 2);
-            this.lvlRooms.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.lvlRooms.Location = new System.Drawing.Point(15, 9);
+            this.lvlRooms.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lvlRooms.Name = "lvlRooms";
             this.lvlRooms.Size = new System.Drawing.Size(110, 41);
             this.lvlRooms.TabIndex = 0;
@@ -289,10 +289,10 @@ namespace SomerenUI
             this.pnlLecturers.Controls.Add(this.pictureBox3);
             this.pnlLecturers.Controls.Add(this.listViewLecturers);
             this.pnlLecturers.Controls.Add(this.label3);
-            this.pnlLecturers.Location = new System.Drawing.Point(14, 5);
+            this.pnlLecturers.Location = new System.Drawing.Point(20, 30);
             this.pnlLecturers.Margin = new System.Windows.Forms.Padding(4);
             this.pnlLecturers.Name = "pnlLecturers";
-            this.pnlLecturers.Size = new System.Drawing.Size(1073, 648);
+            this.pnlLecturers.Size = new System.Drawing.Size(1070, 620);
             this.pnlLecturers.TabIndex = 4;
             // 
             // pictureBox3
@@ -331,18 +331,18 @@ namespace SomerenUI
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1100, 659);
-            this.Controls.Add(this.menuStrip1);
+            this.Controls.Add(this.menuStrip);
             this.Controls.Add(this.pnlDashboard);
             this.Controls.Add(this.pnlLecturers);
             this.Controls.Add(this.pnlStudents);
             this.Controls.Add(this.pnlActivities);
             this.Controls.Add(this.pnlRooms);
-            this.MainMenuStrip = this.menuStrip1;
+            this.MainMenuStrip = this.menuStrip;
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "SomerenUI";
-            this.Text = "g";
-            this.menuStrip1.ResumeLayout(false);
-            this.menuStrip1.PerformLayout();
+            this.Text = "Someren Application";
+            this.menuStrip.ResumeLayout(false);
+            this.menuStrip.PerformLayout();
             this.pnlDashboard.ResumeLayout(false);
             this.pnlDashboard.PerformLayout();
             this.pnlStudents.ResumeLayout(false);
@@ -364,9 +364,9 @@ namespace SomerenUI
 
         #endregion
 
-        private System.Windows.Forms.MenuStrip menuStrip1;
+        private System.Windows.Forms.MenuStrip menuStrip;
+        private System.Windows.Forms.ToolStripMenuItem dashboardToolStripMenuList;
         private System.Windows.Forms.ToolStripMenuItem dashboardToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem dashboardToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem exitToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem studentsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem lecturersToolStripMenuItem;
