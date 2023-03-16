@@ -17,6 +17,7 @@ namespace SomerenUI
             allPanels.Add(pnlStudents);
             allPanels.Add(pnlRooms);
             allPanels.Add(pnlActivities);
+            allPanels.Add(pnlLecturers);
         }
 
         private void SwitchToPanel(Panel desiredPanel)
@@ -24,9 +25,13 @@ namespace SomerenUI
             foreach (Panel panel in allPanels)
             {
                 if (panel != desiredPanel)
+                {
                     panel.Hide();
+                }
                 else
+                {
                     panel.Show();
+                }
             }
 
             // to render ui smoothly we need to refresh the form
@@ -82,6 +87,21 @@ namespace SomerenUI
                 MessageBox.Show("Something went wrong while loading the activities: " + e.Message);
             }
         }
+        private void ShowLecturersPanel()
+        {
+            SwitchToPanel(pnlLecturers);
+
+            try
+            {
+
+                List<Lecturer> lecturers = GetLecturers();
+                DisplayLecturers(lecturers);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while loading the lecturers: " + e.Message);
+            }
+        }
 
         private List<Student> GetStudents()
         {
@@ -103,14 +123,21 @@ namespace SomerenUI
             return activities;
         }
 
+        private List<Lecturer> GetLecturers()
+        {
+            LecturerService lecturerService = new LecturerService();
+            List<Lecturer> lecturers = lecturerService.GetLecturers();
+            return lecturers;
+        }
+
         private void DisplayStudents(List<Student> students)
         {
             listViewStudents.Clear();
 
             listViewStudents.View = View.Details;
-            listViewStudents.Columns.Add("Student number", 150);
-            listViewStudents.Columns.Add("First name", 200);
-            listViewStudents.Columns.Add("Last name", 200);
+            listViewStudents.Columns.Add("Student Number", 150);
+            listViewStudents.Columns.Add("First Name", 200);
+            listViewStudents.Columns.Add("Last Name", 200);
 
             foreach (Student student in students)
             {
@@ -171,6 +198,32 @@ namespace SomerenUI
             }
         }
 
+        private void DisplayLecturers(List<Lecturer> lecturers)
+        {
+
+            listViewLecturers.Clear();
+
+            listViewLecturers.View = View.Details;
+            listViewLecturers.Columns.Add("Lecturer Number", 150);
+            listViewLecturers.Columns.Add("First Name", 150);
+            listViewLecturers.Columns.Add("Last Name", 150);
+            listViewLecturers.Columns.Add("Telephone Number", 200);
+            listViewLecturers.Columns.Add("Birth Date", 200);
+
+            foreach (Lecturer lecturer in lecturers)
+            {
+                ListViewItem li = new ListViewItem(lecturer.LecturerNumber.ToString());
+
+
+                li.SubItems.Add(lecturer.FirstName);
+                li.SubItems.Add(lecturer.LastName);
+                li.SubItems.Add(lecturer.TelephoneNumber);
+                li.SubItems.Add(lecturer.BirthDate.ToString());
+                li.Tag = lecturer;
+                listViewLecturers.Items.Add(li);
+            }
+        }
+
         private void dashboardToolStripMenuItem1_Click(object sender, System.EventArgs e)
         {
             ShowDashboardPanel();
@@ -195,5 +248,11 @@ namespace SomerenUI
         {
             ShowActivitiesPanel();
         }
+
+        private void lecturersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowLecturersPanel();
+        }
+
     }
 }
