@@ -9,7 +9,8 @@ namespace SomerenModel
         public string LastName { get; set; }
         public string TelephoneNumber { get; set; }
 
-        public string FullName { 
+        public string FullName 
+        { 
             get {
                 return $"{FirstName} {LastName}";
             }
