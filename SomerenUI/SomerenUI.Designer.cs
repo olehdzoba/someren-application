@@ -30,7 +30,6 @@ namespace SomerenUI
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SomerenUI));
             this.menuStrip = new System.Windows.Forms.MenuStrip();
             this.dashboardToolStripMenuList = new System.Windows.Forms.ToolStripMenuItem();
             this.dashboardToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -138,6 +137,7 @@ namespace SomerenUI
             // 
             // pnlDashboard
             // 
+            this.pnlDashboard.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.pnlDashboard.Controls.Add(this.lblDashboard);
             this.pnlDashboard.Location = new System.Drawing.Point(20, 30);
             this.pnlDashboard.Margin = new System.Windows.Forms.Padding(4);
@@ -148,10 +148,11 @@ namespace SomerenUI
             // lblDashboard
             // 
             this.lblDashboard.AutoSize = true;
+            this.lblDashboard.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.lblDashboard.Location = new System.Drawing.Point(15, 18);
             this.lblDashboard.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDashboard.Name = "lblDashboard";
-            this.lblDashboard.Size = new System.Drawing.Size(262, 20);
+            this.lblDashboard.Size = new System.Drawing.Size(694, 54);
             this.lblDashboard.TabIndex = 0;
             this.lblDashboard.Text = "Welcome to the Someren Application!";
             // 
@@ -169,7 +170,7 @@ namespace SomerenUI
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Image = global::SomerenUI.Properties.Resources.someren;
             this.pictureBox1.Location = new System.Drawing.Point(920, 0);
             this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox1.Name = "pictureBox1";
@@ -212,7 +213,7 @@ namespace SomerenUI
             // 
             // pictureBox2
             // 
-            this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
+            this.pictureBox2.Image = global::SomerenUI.Properties.Resources.someren;
             this.pictureBox2.Location = new System.Drawing.Point(920, 0);
             this.pictureBox2.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox2.Name = "pictureBox2";
@@ -243,10 +244,10 @@ namespace SomerenUI
             // pictureBoxRoom
             // 
             this.pictureBoxRoom.Image = global::SomerenUI.Properties.Resources.someren;
-            this.pictureBoxRoom.Location = new System.Drawing.Point(901, 19);
-            this.pictureBoxRoom.Margin = new System.Windows.Forms.Padding(1);
+            this.pictureBoxRoom.Location = new System.Drawing.Point(920, 0);
+            this.pictureBoxRoom.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBoxRoom.Name = "pictureBoxRoom";
-            this.pictureBoxRoom.Size = new System.Drawing.Size(174, 114);
+            this.pictureBoxRoom.Size = new System.Drawing.Size(148, 164);
             this.pictureBoxRoom.TabIndex = 2;
             this.pictureBoxRoom.TabStop = false;
             // 
@@ -297,7 +298,7 @@ namespace SomerenUI
             // 
             // pictureBox3
             // 
-            this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
+            this.pictureBox3.Image = global::SomerenUI.Properties.Resources.someren;
             this.pictureBox3.Location = new System.Drawing.Point(920, 0);
             this.pictureBox3.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox3.Name = "pictureBox3";
