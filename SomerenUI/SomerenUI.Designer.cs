@@ -49,6 +49,9 @@ namespace SomerenUI
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.listViewActivities = new System.Windows.Forms.ListView();
             this.label2 = new System.Windows.Forms.Label();
+            this.pnlLecturers = new System.Windows.Forms.Panel();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
             this.pnlDashboard.SuspendLayout();
             this.pnlStudents.SuspendLayout();
@@ -223,6 +226,48 @@ namespace SomerenUI
             this.label2.TabIndex = 0;
             this.label2.Text = "Activities";
             // 
+            // pnlLecturers
+            // 
+            this.pnlLecturers.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.pnlLecturers.Controls.Add(this.pictureBox3);
+            this.pnlLecturers.Controls.Add(this.listViewLecturers);
+            this.pnlLecturers.Controls.Add(this.label3);
+            this.pnlLecturers.Location = new System.Drawing.Point(16, 34);
+            this.pnlLecturers.Margin = new System.Windows.Forms.Padding(5);
+            this.pnlLecturers.Name = "pnlLecturers";
+            this.pnlLecturers.Size = new System.Drawing.Size(1324, 788);
+            this.pnlLecturers.TabIndex = 3;
+            // 
+            // pictureBox3
+            // 
+            this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
+            this.pictureBox3.Location = new System.Drawing.Point(1150, 0);
+            this.pictureBox3.Margin = new System.Windows.Forms.Padding(5);
+            this.pictureBox3.Name = "pictureBox3";
+            this.pictureBox3.Size = new System.Drawing.Size(185, 205);
+            this.pictureBox3.TabIndex = 2;
+            this.pictureBox3.TabStop = false;
+            // 
+            // listViewLecturers
+            // 
+            this.listViewLecturers.Location = new System.Drawing.Point(22, 70);
+            this.listViewLecturers.Margin = new System.Windows.Forms.Padding(5);
+            this.listViewLecturers.Name = "listViewLecturers";
+            this.listViewLecturers.Size = new System.Drawing.Size(1092, 509);
+            this.listViewLecturers.TabIndex = 1;
+            this.listViewLecturers.UseCompatibleStateImageBehavior = false;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label3.Location = new System.Drawing.Point(18, 11);
+            this.label3.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(162, 48);
+            this.label3.TabIndex = 0;
+            this.label3.Text = "Lecturers";
+            // 
             // SomerenUI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
@@ -232,6 +277,7 @@ namespace SomerenUI
             this.Controls.Add(this.pnlDashboard);
             this.Controls.Add(this.pnlStudents);
             this.Controls.Add(this.pnlActivities);
+            this.Controls.Add(this.pnlLecturers);
             this.MainMenuStrip = this.menuStrip1;
             this.Margin = new System.Windows.Forms.Padding(5);
             this.Name = "SomerenUI";
@@ -246,6 +292,9 @@ namespace SomerenUI
             this.pnlActivities.ResumeLayout(false);
             this.pnlActivities.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            this.pnlLecturers.ResumeLayout(false);
+            this.pnlLecturers.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -270,8 +319,11 @@ namespace SomerenUI
         private System.Windows.Forms.Panel pnlActivities;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.ListView listViewActivities;
-        private System.Windows.Forms.Panel pnlLecturers;
-        private System.Windows.Forms.ListView listViewLecturers;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Panel pnlLecturers;
+        private System.Windows.Forms.PictureBox pictureBox3;
+        private System.Windows.Forms.ListView listViewLecturers;
+        private System.Windows.Forms.Label label3;
+
     }
 }
