@@ -1,0 +1,33 @@
+In this file, tasks and assignments done by students are described.
+
+Team members: 
+- Oleh Dzoba
+- Abdullah Ba Abbad
+- Solaiman Hossain
+- Rienat Zhuravlov
+
+Assignment 1
+
+Every team member was working on the assignment 1 during living lab in class.
+Assignment 1 included creating the ERD diagram and the database diagram.
+
+Assignment 2
+
+During the assignment 2, the team was working together to complete the group part of the assignment 2 which was: creating the database in Microsoft Azure and filling it with data. 
+Assignment 2 also included individual parts for each of the students
+
+Part A
+Oleh Dzoba was responsible for the part A. He created the students panel with all required functionalities.
+
+Part B
+Abdullah Ba Abbad was responsible for the part B. He created the lecturers panel with all required functionalities.
+
+Part C
+Solaiman Hossain was responsible for the part C. He created the rooms panel with all required functionalities.
+
+Part D
+Rienat Zhuravlov was responsible for the part D. He created the activities panel with all required functionalities.
+
+Footnote:
+Required functionalities are described in the manual to the assignment 2
+Oleh Dzoba was responsible for coordinating team work and submitting the assignment on time.
