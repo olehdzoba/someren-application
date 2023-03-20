@@ -21,6 +21,7 @@ namespace SomerenUI
             allControls["lecturers"] = new LecturersControl();
             allControls["activities"] = new ActivitiesControl();
             allControls["rooms"] = new RoomsControl();
+            allControls["drinks"] = new DrinksControl();
 
             foreach (UserControl control in allControls.Values)
             {
@@ -73,7 +74,15 @@ namespace SomerenUI
             RoomsControl roomsControl = (RoomsControl)allControls["rooms"];
             roomsControl.DisplayRooms();
         }
-       
+
+        private void ShowDrinksControl()
+        {
+            ShowControl(allControls["drinks"]);
+            DrinksControl drinksControl = (DrinksControl)allControls["drinks"];
+            drinksControl.DisplayDrinks();
+        }
+
+
         private void dashboardToolStripMenuItem1_Click(object sender, System.EventArgs e)
         {
             ShowDashboardControl();
@@ -102,6 +111,11 @@ namespace SomerenUI
         private void roomsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowRoomsControl();
+        }
+
+        private void drinkSuppliesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowDrinksControl();
         }
     }
 }
