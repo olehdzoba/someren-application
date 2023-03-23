@@ -17,6 +17,11 @@ namespace SomerenService
             drinkdao = new DrinkDao();
         }
 
+        public List<Drink> GetAllDrinks()
+        {
+            return drinkdao.GetAllDrinks();
+        }
+
         public List<Drink> GetDrinks()
         {
             List<Drink> drinks = drinkdao.GetAllDrinks();
@@ -40,4 +45,5 @@ namespace SomerenService
         }
 
     }
+
 }

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 namespace SomerenService
 {
+    
     public class StudentService
     {
         private StudentDao studentdb;
@@ -18,5 +19,6 @@ namespace SomerenService
             List<Student> students = studentdb.GetAllStudents();
             return students;
         }
+
     }
 }

@@ -213,5 +213,15 @@ namespace SomerenUI
                 MessageBox.Show("No selected items to delete!");
             }
         }
+
+        private void pnlDrinks_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void listViewDrinks_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
