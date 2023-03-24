@@ -26,6 +26,7 @@ namespace SomerenUI
             allControls["rooms"] = new RoomsControl();
             allControls["drinks"] = new DrinksControl();
             allControls["revenue"] = new RevenueControl();
+            allControls["VAT"] = new VATControl();
 
             foreach (UserControl control in allControls.Values)
             {
@@ -89,6 +90,11 @@ namespace SomerenUI
             ShowControl(allControls["revenue"]);
         }
 
+        private void ShowVATControl()
+        {
+            ShowControl(allControls["VAT"]);
+            VATControl vatControl = (VATControl)allControls["VAT"];
+        }
 
         private void dashboardToolStripMenuItem1_Click(object sender, System.EventArgs e)
         {
@@ -128,6 +134,11 @@ namespace SomerenUI
         private void revenueToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             ShowRevenueControl();
+        }
+
+        private void vATCalculationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowVATControl();
         }
     }
 }

@@ -56,33 +56,36 @@
             // 
             // deleteDrinkButton
             // 
-            this.deleteDrinkButton.Location = new System.Drawing.Point(799, 553);
-            this.deleteDrinkButton.Name = "deleteDrinkButton";
-            this.deleteDrinkButton.Size = new System.Drawing.Size(94, 29);
-            this.deleteDrinkButton.TabIndex = 5;
-            this.deleteDrinkButton.Text = "Delete";
-            this.deleteDrinkButton.UseVisualStyleBackColor = true;
-            this.deleteDrinkButton.Click += new System.EventHandler(this.deleteDrinkButton_Click);
+            deleteDrinkButton.Location = new System.Drawing.Point(1298, 885);
+            deleteDrinkButton.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            deleteDrinkButton.Name = "deleteDrinkButton";
+            deleteDrinkButton.Size = new System.Drawing.Size(153, 46);
+            deleteDrinkButton.TabIndex = 5;
+            deleteDrinkButton.Text = "Delete";
+            deleteDrinkButton.UseVisualStyleBackColor = true;
+            deleteDrinkButton.Click += deleteDrinkButton_Click;
             // 
             // editDrinkButton
             // 
-            this.editDrinkButton.Location = new System.Drawing.Point(691, 553);
-            this.editDrinkButton.Name = "editDrinkButton";
-            this.editDrinkButton.Size = new System.Drawing.Size(94, 29);
-            this.editDrinkButton.TabIndex = 4;
-            this.editDrinkButton.Text = "Edit";
-            this.editDrinkButton.UseVisualStyleBackColor = true;
-            this.editDrinkButton.Click += new System.EventHandler(this.editDrinkButton_Click);
+            editDrinkButton.Location = new System.Drawing.Point(1123, 885);
+            editDrinkButton.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            editDrinkButton.Name = "editDrinkButton";
+            editDrinkButton.Size = new System.Drawing.Size(153, 46);
+            editDrinkButton.TabIndex = 4;
+            editDrinkButton.Text = "Edit";
+            editDrinkButton.UseVisualStyleBackColor = true;
+            editDrinkButton.Click += editDrinkButton_Click;
             // 
             // addDrinkButton
             // 
-            this.addDrinkButton.Location = new System.Drawing.Point(18, 553);
-            this.addDrinkButton.Name = "addDrinkButton";
-            this.addDrinkButton.Size = new System.Drawing.Size(94, 29);
-            this.addDrinkButton.TabIndex = 3;
-            this.addDrinkButton.Text = "Add";
-            this.addDrinkButton.UseVisualStyleBackColor = true;
-            this.addDrinkButton.Click += new System.EventHandler(this.addDrinkButton_Click);
+            addDrinkButton.Location = new System.Drawing.Point(29, 885);
+            addDrinkButton.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            addDrinkButton.Name = "addDrinkButton";
+            addDrinkButton.Size = new System.Drawing.Size(153, 46);
+            addDrinkButton.TabIndex = 3;
+            addDrinkButton.Text = "Add";
+            addDrinkButton.UseVisualStyleBackColor = true;
+            addDrinkButton.Click += addDrinkButton_Click;
             // 
             // pictureBoxDrinks
             // 
