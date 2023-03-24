@@ -173,10 +173,16 @@ namespace SomerenUI
                 Drink drink = (Drink)listViewDrinks.SelectedItems[0].Tag;
                 DeleteDrink(drink);
                 DisplayDrinks();
-            } else
+            }
+            else
             {
                 MessageBox.Show("No selected items to delete!");
             }
+        }
+
+        private void pnlDrinks_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
