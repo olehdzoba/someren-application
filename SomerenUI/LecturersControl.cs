@@ -22,22 +22,23 @@ namespace SomerenUI
 
         public void DisplayLecturers()
         {
-            try
-            {
-                List<Lecturer> lecturers = GetLecturers();
-                RenderLecturersList(lecturers);
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show("Something went wrong while loading the lecturers: " + e.Message);
-            }
+            List<Lecturer> lecturers = GetLecturers();
+            if (lecturers != null) RenderLecturersList(lecturers);
         }
 
         private List<Lecturer> GetLecturers()
         {
-            LecturerService lecturerService = new LecturerService();
-            List<Lecturer> lecturers = lecturerService.GetLecturers();
-            return lecturers;
+            try
+            {
+                LecturerService lecturerService = new LecturerService();
+                List<Lecturer> lecturers = lecturerService.GetLecturers();
+                return lecturers;
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while loading the lecturers: " + e.Message);
+                return null;
+            }
         }
 
         private void RenderLecturersList(List<Lecturer> lecturers)
