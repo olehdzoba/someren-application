@@ -42,50 +42,52 @@
             this.pnlActivities.Controls.Add(this.pictureBox2);
             this.pnlActivities.Controls.Add(this.listViewActivities);
             this.pnlActivities.Controls.Add(this.label2);
-            this.pnlActivities.Location = new System.Drawing.Point(12, 17);
-            this.pnlActivities.Margin = new System.Windows.Forms.Padding(4);
+            this.pnlActivities.Location = new System.Drawing.Point(15, 21);
+            this.pnlActivities.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.pnlActivities.Name = "pnlActivities";
-            this.pnlActivities.Size = new System.Drawing.Size(1070, 620);
+            this.pnlActivities.Size = new System.Drawing.Size(1338, 775);
             this.pnlActivities.TabIndex = 4;
             // 
             // pictureBox2
             // 
             this.pictureBox2.Image = global::SomerenUI.Properties.Resources.someren;
-            this.pictureBox2.Location = new System.Drawing.Point(920, 0);
-            this.pictureBox2.Margin = new System.Windows.Forms.Padding(4);
+            this.pictureBox2.Location = new System.Drawing.Point(1150, 0);
+            this.pictureBox2.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(148, 164);
+            this.pictureBox2.Size = new System.Drawing.Size(185, 205);
             this.pictureBox2.TabIndex = 2;
             this.pictureBox2.TabStop = false;
             // 
             // listViewActivities
             // 
-            this.listViewActivities.Location = new System.Drawing.Point(18, 56);
-            this.listViewActivities.Margin = new System.Windows.Forms.Padding(4);
+            this.listViewActivities.Location = new System.Drawing.Point(22, 70);
+            this.listViewActivities.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.listViewActivities.Name = "listViewActivities";
-            this.listViewActivities.Size = new System.Drawing.Size(875, 408);
+            this.listViewActivities.Size = new System.Drawing.Size(1093, 509);
             this.listViewActivities.TabIndex = 1;
             this.listViewActivities.UseCompatibleStateImageBehavior = false;
+            this.listViewActivities.SelectedIndexChanged += new System.EventHandler(this.listViewActivities_SelectedIndexChanged);
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.label2.Location = new System.Drawing.Point(15, 9);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Location = new System.Drawing.Point(19, 11);
+            this.label2.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(135, 41);
+            this.label2.Size = new System.Drawing.Size(162, 48);
             this.label2.TabIndex = 0;
             this.label2.Text = "Activities";
             // 
             // ActivitiesControl
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.Controls.Add(this.pnlActivities);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "ActivitiesControl";
-            this.Size = new System.Drawing.Size(1086, 641);
+            this.Size = new System.Drawing.Size(1358, 801);
             this.pnlActivities.ResumeLayout(false);
             this.pnlActivities.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();

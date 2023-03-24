@@ -1,80 +1,92 @@
-﻿using System;
-using System.Windows.Forms;
-using System.Linq;
-using System.Collections.Generic;
-using SomerenModel.CashRegister.Models;
-using SomerenModel;
+﻿using SomerenModel;
 using SomerenService;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
-public partial class CashRegisterControl : UserControl
+namespace SomerenUI
 {
-
-
-    private List<Student> _students;
-    private List<Drink> _drinks;
-
-
-    public CashRegisterControl()
+    public class CashRegisterControl
     {
-        InitializeComponent();
-        LoadStudents();
-        LoadDrinks();
-    }
+        private Database db;  
+        private List<Student> students;
+        private List<Drink> drinks;
+        private Student selectedStudent;
+        private Drink selectedDrink;
 
-    private void LoadStudents()
-    {
-        _students = StudentService.GetAllStudents().ToList();
-        studentsListBox.DataSource = _students;
-        studentsListBox.DisplayMember = "Name";
-    }
-
-    private void LoadDrinks()
-    {
-        _drinks = DrinkService.GetAllDrinks().ToList();
-        drinksListBox.DataSource = _drinks;
-        drinksListBox.DisplayMember = "DisplayText";
-    }
-
-    private void checkoutButton_Click(object sender, EventArgs e)
-    {
-        var selectedStudent = (Student)studentsListBox.SelectedItem;
-        var selectedDrink = (Drink)drinksListBox.SelectedItem;
-
-        if (selectedStudent == null || selectedDrink == null)
+        public CashRegisterControl()
         {
-            MessageBox.Show("Please select both a student and a drink to proceed.");
-            return;
+            db = new Database();  
+            students = db.GetStudents();  
+            drinks = db.GetDrinks();  
+            selectedStudent = null;
+            selectedDrink = null;
         }
 
-        var amountToPay = selectedDrink.Price;
-        MessageBox.Show($"Amount to be paid: {amountToPay:C}");
+        public void DisplayStudents(ListBox studentListBox)
+        {
+            studentListBox.Items.Clear();  
+            foreach (Student student in students)
+            {
+                studentListBox.Items.Add(student.FullName);  
+            }
+        }
 
-        var voucher = new Voucher { Value = amountToPay };
-        var order = new Order { StudentNumber = selectedStudent.Number, DrinkId = selectedDrink.Id };
+        public void DisplayDrinks(ListBox drinkListBox)
+        {
+            drinkListBox.Items.Clear(); 
+            foreach (Drink drink in drinks)
+            {
+                string drinkName = drink.Title;
+                string drinkPrice = drink.Price.ToString("C2"); 
+                string drinkStock = drink.StockQuantity.ToString();
+                string drinkType = drink.IsAlcoholic ? "Alcoholic" : "Non-Alcoholic";
+                string drinkText = $"{drinkName} ({drinkType}) - {drinkPrice} ({drinkStock})";
+                drinkListBox.Items.Add(drinkText);  
+            }
+        }
 
-        OrderService.CreateOrder(order);
-        VoucherService.CreateVoucher(voucher);
+        public void SelectStudent(ListBox studentListBox)
+        {
+            int selectedIndex = studentListBox.SelectedIndex;
+            if (selectedIndex != -1)
+            {
+                selectedStudent = students[selectedIndex]; 
+            }
+        }
 
-        // Clear selections in list boxes
-        studentsListBox.ClearSelected();
-        drinksListBox.ClearSelected();
-    }
+        public void SelectDrink(ListBox drinkListBox)
+        {
+            int selectedIndex = drinkListBox.SelectedIndex;
+            if (selectedIndex != -1)
+            {
+                selectedDrink = drinks[selectedIndex]; 
+            }
+        }
 
-    private void InitializeComponent()
-    {
-            this.SuspendLayout();
-            // 
-            // CashRegisterControl
-            // 
-            this.Name = "CashRegisterControl";
-            this.Load += new System.EventHandler(this.CashRegisterControl_Load);
-            this.ResumeLayout(false);
-
-    }
-
-    private void CashRegisterControl_Load(object sender, EventArgs e)
-    {
-
+        public void Checkout(Label amountLabel)
+        {
+            if (selectedStudent != null && selectedDrink != null)
+            {
+                decimal amount = selectedDrink.Price; 
+                if (selectedDrink.IsAlcoholic)
+                {
+                    amount *= 1.10m; 
+                }
+                amountLabel.Text = amount.ToString("C2");  
+                db.AddSale(selectedStudent, selectedDrink, amount);  
+                selectedStudent = null;  
+                selectedDrink = null; 
+                amountLabel.Text = "";  
+            }
+        }
     }
 }
 

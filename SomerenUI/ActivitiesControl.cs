@@ -55,5 +55,10 @@ namespace SomerenUI
                 listViewActivities.Items.Add(li);
             }
         }
+
+        private void listViewActivities_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
