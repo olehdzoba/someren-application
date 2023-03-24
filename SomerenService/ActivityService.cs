@@ -10,13 +10,13 @@ namespace SomerenService
 {
     public class ActivityService
     {
-        private ActivityDao activitiesdb;
+        private ActivityDao activityDao;
         public ActivityService() {
-            activitiesdb = new ActivityDao();
+            activityDao = new ActivityDao();
         }
         public List<Activity> GetActivities()
         {
-            List<Activity> activities = activitiesdb.GetAllActivities();
+            List<Activity> activities = activityDao.GetAll();
             return activities;
         }
     }
