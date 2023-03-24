@@ -136,7 +136,7 @@ namespace SomerenUI
             ShowRevenueControl();
         }
 
-        private void vATCalculationToolStripMenuItem_Click(object sender, EventArgs e)
+        private void vatCalculationToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowVATControl();
         }
