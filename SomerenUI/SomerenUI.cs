@@ -87,7 +87,6 @@ namespace SomerenUI
         {
             ShowControl(allControls["VAT"]);
             VATControl vatControl = (VATControl)allControls["VAT"];
-            vatControl.DisplayVAT();
         }
 
         private void dashboardToolStripMenuItem1_Click(object sender, System.EventArgs e)

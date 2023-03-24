@@ -21,10 +21,16 @@ namespace SomerenService
             return orders;
         }
 
-        public List<DateTime> GetDates()
+        public List<int> GetPossibleYears()
         {
-            List<DateTime> dates = ordersdb.GetAllDates();
-            return dates;
+            List<Order> orders = ordersdb.GetAllOrders();
+            List<int> years = new List<int>(); 
+            foreach (Order order in orders)
+            {
+                years.Add(order.SellDate.Year);
+            }
+
+            return years.Distinct().ToList();
         }
     }
 }

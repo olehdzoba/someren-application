@@ -15,38 +15,72 @@ namespace SomerenUI
 {
     public partial class VATControl : UserControl
     {
+        private string selectedYear;
+        private string selectedQuater;
+
         public VATControl()
         {
             InitializeComponent();
-            List<DateTime> years = GetDates();
-            
-            yearBox.Items.Add(years.Distinct().ToList());
-
-
-            //for (int i = 0; i < years.Count; i++)
-            //{
-
-            //    yearBox.Items.Add(years[i].Year);
-            //}
-            
+            FillYearOptions();
         }
 
         public void DisplayVAT()
         {
             List<Order> orders = GetOrders();
+            DateTime quaterStart = GetQuaterStart(int.Parse(selectedYear), selectedQuater);
+            DateTime quaterEnd = GetQuaterEnd(int.Parse(selectedYear), selectedQuater);
+
+            DisplayQuaterRange(quaterStart, quaterEnd);
+            DisplayVatValues();
+            MessageBox.Show($"Calculation for year: {selectedYear}, and quater: {selectedQuater}!");
         }
 
-        private List<DateTime> GetDates()
+        private void DisplayQuaterRange(DateTime quaterStart, DateTime queterEnd)
+        {
+            beginOfQuarterBox.Text = quaterStart.ToString();
+            endOfQuarterBox.Text = queterEnd.ToString();
+        }
+
+        private void DisplayVatValues()
+        {
+            // here you have to use other sql queries to join orders with drinks
+            // and calcuate all three vat values
+        }
+
+        private DateTime GetQuaterStart(int year, string quater)
+        {
+            // implement...
+            return new DateTime();
+        }
+
+        private DateTime GetQuaterEnd(int year, string quater)
+        {
+            // implement...
+            return new DateTime();
+        }
+
+        private void FillYearOptions()
+        {
+            yearBox.Items.Clear();
+
+            List<int> years = GetOrderYears();
+            foreach (int year in years)
+            {
+                yearBox.Items.Add(year);
+            }
+        }
+
+        private List<int> GetOrderYears()
         {
             try
             {
                 OrderService orderService = new OrderService();
-                List<DateTime> dates = orderService.GetDates();
-                return dates;
+                List<int> years = orderService.GetPossibleYears();
+                return years;
             }
             catch (Exception e)
             {
-                MessageBox.Show("Something went wrong while loading the drinks: " + e.Message);
+                MessageBox.Show("Something went wrong while loading orders: " + e.Message);
                 return null;
             }
         }
@@ -68,12 +102,14 @@ namespace SomerenUI
 
         private void yearBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            selectedYear = yearBox.GetItemText(yearBox.SelectedItem);
+            if (selectedYear != null && selectedQuater != null) DisplayVAT();
         }
 
         private void quarterBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            beginOfQuarterBox.Text = yearBox.Text + quarterBox.Text;
+            selectedQuater = quarterBox.GetItemText(quarterBox.SelectedItem);
+            if (selectedYear != null && selectedQuater != null) DisplayVAT();
         }
     }
 }
