@@ -64,7 +64,7 @@ namespace SomerenUI
             try
             {
                 bool isValid = ValidateDrinkProperties(title, price, stockQuantity, vat);
-                if (!isValid) return; 
+                if (!isValid) return;
 
                 DrinkService drinkService = new DrinkService();
                 drinkService.UpdateDrink(drink, title, alcoholic, price, stockQuantity, vat);
@@ -96,7 +96,8 @@ namespace SomerenUI
                 return false;
             }
 
-            if (price < 0) {
+            if (price < 0)
+            {
                 MessageBox.Show("Price is invalid");
                 return false;
             }
@@ -157,10 +158,10 @@ namespace SomerenUI
             drinksDialog.ShowDialog(this);
 
             CreateDrink(
-                drinksDialog.Title, 
-                drinksDialog.IsAlcoholic, 
-                drinksDialog.Price, 
-                drinksDialog.StockQuantity, 
+                drinksDialog.Title,
+                drinksDialog.IsAlcoholic,
+                drinksDialog.Price,
+                drinksDialog.StockQuantity,
                 drinksDialog.Vat
             );
 
@@ -208,10 +209,16 @@ namespace SomerenUI
                 Drink drink = (Drink)listViewDrinks.SelectedItems[0].Tag;
                 DeleteDrink(drink);
                 DisplayDrinks();
-            } else
+            }
+            else
             {
                 MessageBox.Show("No selected items to delete!");
             }
+        }
+
+        private void pnlDrinks_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
