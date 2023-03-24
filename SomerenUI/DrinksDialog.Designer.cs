@@ -29,11 +29,11 @@
         private void InitializeComponent()
         {
             this.pnlDialogDrinks = new System.Windows.Forms.Panel();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
+            this.vatLabel = new System.Windows.Forms.Label();
+            this.stockQuantityLabel = new System.Windows.Forms.Label();
+            this.alcoholicLabel = new System.Windows.Forms.Label();
+            this.priceLabel = new System.Windows.Forms.Label();
+            this.titleLabel = new System.Windows.Forms.Label();
             this.submitButton = new System.Windows.Forms.Button();
             this.comboBoxAlcoholic = new System.Windows.Forms.ComboBox();
             this.textBoxVat = new System.Windows.Forms.TextBox();
@@ -45,11 +45,11 @@
             // 
             // pnlDialogDrinks
             // 
-            this.pnlDialogDrinks.Controls.Add(this.label5);
-            this.pnlDialogDrinks.Controls.Add(this.label4);
-            this.pnlDialogDrinks.Controls.Add(this.label3);
-            this.pnlDialogDrinks.Controls.Add(this.label2);
-            this.pnlDialogDrinks.Controls.Add(this.label6);
+            this.pnlDialogDrinks.Controls.Add(this.vatLabel);
+            this.pnlDialogDrinks.Controls.Add(this.stockQuantityLabel);
+            this.pnlDialogDrinks.Controls.Add(this.alcoholicLabel);
+            this.pnlDialogDrinks.Controls.Add(this.priceLabel);
+            this.pnlDialogDrinks.Controls.Add(this.titleLabel);
             this.pnlDialogDrinks.Controls.Add(this.submitButton);
             this.pnlDialogDrinks.Controls.Add(this.comboBoxAlcoholic);
             this.pnlDialogDrinks.Controls.Add(this.textBoxVat);
@@ -61,50 +61,50 @@
             this.pnlDialogDrinks.Size = new System.Drawing.Size(436, 334);
             this.pnlDialogDrinks.TabIndex = 16;
             // 
-            // label5
+            // vatLabel
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(68, 218);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(34, 20);
-            this.label5.TabIndex = 4;
-            this.label5.Text = "VAT";
+            this.vatLabel.AutoSize = true;
+            this.vatLabel.Location = new System.Drawing.Point(68, 218);
+            this.vatLabel.Name = "vatLabel";
+            this.vatLabel.Size = new System.Drawing.Size(34, 20);
+            this.vatLabel.TabIndex = 4;
+            this.vatLabel.Text = "VAT";
             // 
-            // label4
+            // stockQuantityLabel
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(64, 167);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(101, 20);
-            this.label4.TabIndex = 3;
-            this.label4.Text = "StockQuantity";
+            this.stockQuantityLabel.AutoSize = true;
+            this.stockQuantityLabel.Location = new System.Drawing.Point(64, 167);
+            this.stockQuantityLabel.Name = "stockQuantityLabel";
+            this.stockQuantityLabel.Size = new System.Drawing.Size(101, 20);
+            this.stockQuantityLabel.TabIndex = 3;
+            this.stockQuantityLabel.Text = "StockQuantity";
             // 
-            // label3
+            // alcoholicLabel
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(64, 122);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(71, 20);
-            this.label3.TabIndex = 2;
-            this.label3.Text = "Alcoholic";
+            this.alcoholicLabel.AutoSize = true;
+            this.alcoholicLabel.Location = new System.Drawing.Point(64, 122);
+            this.alcoholicLabel.Name = "alcoholicLabel";
+            this.alcoholicLabel.Size = new System.Drawing.Size(71, 20);
+            this.alcoholicLabel.TabIndex = 2;
+            this.alcoholicLabel.Text = "Alcoholic";
             // 
-            // label2
+            // priceLabel
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(64, 75);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(41, 20);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Price";
+            this.priceLabel.AutoSize = true;
+            this.priceLabel.Location = new System.Drawing.Point(64, 75);
+            this.priceLabel.Name = "priceLabel";
+            this.priceLabel.Size = new System.Drawing.Size(41, 20);
+            this.priceLabel.TabIndex = 1;
+            this.priceLabel.Text = "Price";
             // 
-            // label6
+            // titleLabel
             // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(64, 27);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(38, 20);
-            this.label6.TabIndex = 0;
-            this.label6.Text = "Title";
+            this.titleLabel.AutoSize = true;
+            this.titleLabel.Location = new System.Drawing.Point(64, 27);
+            this.titleLabel.Name = "titleLabel";
+            this.titleLabel.Size = new System.Drawing.Size(38, 20);
+            this.titleLabel.TabIndex = 0;
+            this.titleLabel.Text = "Title";
             // 
             // submitButton
             // 
@@ -172,11 +172,11 @@
         #endregion
 
         private System.Windows.Forms.Panel pnlDialogDrinks;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label vatLabel;
+        private System.Windows.Forms.Label stockQuantityLabel;
+        private System.Windows.Forms.Label alcoholicLabel;
+        private System.Windows.Forms.Label priceLabel;
+        private System.Windows.Forms.Label titleLabel;
         private System.Windows.Forms.Button submitButton;
         private System.Windows.Forms.ComboBox comboBoxAlcoholic;
         private System.Windows.Forms.TextBox textBoxVat;

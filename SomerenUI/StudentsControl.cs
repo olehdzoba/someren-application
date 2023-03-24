@@ -15,22 +15,23 @@ namespace SomerenUI
         
         public void DisplayStudents()
         {
-            try
-            {
-                List<Student> students = GetStudents();
-                RenderStudentsList(students);
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show("Something went wrong while loading the students: " + e.Message);
-            }
+            List<Student> students = GetStudents();
+            if (students != null) RenderStudentsList(students);
         }
  
         private List<Student> GetStudents()
         {
-            StudentService studentService = new StudentService();
-            List<Student> students = studentService.GetStudents();
-            return students;
+            try
+            {
+                StudentService studentService = new StudentService();
+                List<Student> students = studentService.GetStudents();
+                return students;
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while loading the students: " + e.Message);
+                return null;
+            }
         }
         
         private void RenderStudentsList(List<Student> students)

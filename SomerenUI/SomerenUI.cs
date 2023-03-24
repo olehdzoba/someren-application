@@ -8,14 +8,17 @@ namespace SomerenUI
 {
     public partial class SomerenUI : Form
     {
-        private Dictionary<string, UserControl> allControls;
+        private Dictionary<string, UserControl> allControls = new Dictionary<string, UserControl>();
 
         public SomerenUI()
         {
             InitializeComponent();
+            InitializeControls();
+            ShowDashboardControl();
+        }
 
-            allControls = new Dictionary<string, UserControl>();
-
+        private void InitializeControls()
+        {
             allControls["dashboard"] = new DashboardControl();
             allControls["students"] = new StudentsControl();
             allControls["lecturers"] = new LecturersControl();
@@ -29,8 +32,6 @@ namespace SomerenUI
                 Controls.Add(control);
                 control.Dock = DockStyle.Fill;
             }
-
-            ShowDashboardControl();
         }
 
         private void ShowControl(UserControl control)
@@ -86,8 +87,6 @@ namespace SomerenUI
         private void ShowRevenueControl()
         {
             ShowControl(allControls["revenue"]);
-            RevenueControl revenueControl = (RevenueControl)allControls["revenue"];
-            //revenueControl.DisplayDrinks();
         }
 
 
