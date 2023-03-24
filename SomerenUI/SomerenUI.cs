@@ -8,20 +8,24 @@ namespace SomerenUI
 {
     public partial class SomerenUI : Form
     {
-        private Dictionary<string, UserControl> allControls;
+        private Dictionary<string, UserControl> allControls = new Dictionary<string, UserControl>();
 
         public SomerenUI()
         {
             InitializeComponent();
+            InitializeControls();
+            ShowDashboardControl();
+        }
 
-            allControls = new Dictionary<string, UserControl>();
-
+        private void InitializeControls()
+        {
             allControls["dashboard"] = new DashboardControl();
             allControls["students"] = new StudentsControl();
             allControls["lecturers"] = new LecturersControl();
             allControls["activities"] = new ActivitiesControl();
             allControls["rooms"] = new RoomsControl();
             allControls["drinks"] = new DrinksControl();
+            allControls["revenue"] = new RevenueControl();
             allControls["VAT"] = new VATControl();
 
             foreach (UserControl control in allControls.Values)
@@ -29,8 +33,6 @@ namespace SomerenUI
                 Controls.Add(control);
                 control.Dock = DockStyle.Fill;
             }
-
-            ShowDashboardControl();
         }
 
         private void ShowControl(UserControl control)
@@ -83,6 +85,11 @@ namespace SomerenUI
             drinksControl.DisplayDrinks();
         }
 
+        private void ShowRevenueControl()
+        {
+            ShowControl(allControls["revenue"]);
+        }
+
         private void ShowVATControl()
         {
             ShowControl(allControls["VAT"]);
@@ -122,6 +129,11 @@ namespace SomerenUI
         private void drinkSuppliesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowDrinksControl();
+        }
+
+        private void revenueToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            ShowRevenueControl();
         }
 
         private void vATCalculationToolStripMenuItem_Click(object sender, EventArgs e)

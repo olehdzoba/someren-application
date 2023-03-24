@@ -2,14 +2,7 @@
 using SomerenService;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace SomerenUI
 {
@@ -24,8 +17,6 @@ namespace SomerenUI
         {
             List<Drink> drinks = GetDrinks();
             if (drinks != null) RenderDrinksList(drinks);
-
-            listViewDrinks.FullRowSelect = true;
         }
 
         private List<Drink> GetDrinks()
@@ -47,10 +38,9 @@ namespace SomerenUI
         {
             try
             {
-                bool isValid = ValidateDrinkProperties(title, price, stockQuantity, vat);
-                if (!isValid) return;
-
                 DrinkService drinkService = new DrinkService();
+
+                drinkService.ValidateDrinkProperties(title, price, stockQuantity, vat);
                 drinkService.CreateDrink(title, alcoholic, price, stockQuantity, vat);
             }
             catch (Exception e)
@@ -59,15 +49,14 @@ namespace SomerenUI
             }
         }
 
-        private void UpdateDrink(Drink drink, string title, bool alcoholic, decimal price, int stockQuantity, int vat)
+        private void UpdateDrink(int id, string title, bool alcoholic, decimal price, int stockQuantity, int vat)
         {
             try
             {
-                bool isValid = ValidateDrinkProperties(title, price, stockQuantity, vat);
-                if (!isValid) return;
-
                 DrinkService drinkService = new DrinkService();
-                drinkService.UpdateDrink(drink, title, alcoholic, price, stockQuantity, vat);
+
+                drinkService.ValidateDrinkProperties(title, price, stockQuantity, vat);
+                drinkService.UpdateDrinkById(id, title, alcoholic, price, stockQuantity, vat);
             }
             catch (Exception e)
             {
@@ -86,35 +75,6 @@ namespace SomerenUI
             {
                 MessageBox.Show("Something went wrong while deleting the drink: " + e.Message);
             }
-        }
-
-        private bool ValidateDrinkProperties(string title, decimal price, int stockQuantity, int vat)
-        {
-            if (string.IsNullOrEmpty(title))
-            {
-                MessageBox.Show("Title is invalid");
-                return false;
-            }
-
-            if (price < 0)
-            {
-                MessageBox.Show("Price is invalid");
-                return false;
-            }
-
-            if (stockQuantity < 0)
-            {
-                MessageBox.Show("Stock quantity is invalid");
-                return false;
-            }
-
-            if (vat < 0)
-            {
-                MessageBox.Show("VATis invalid");
-                return false;
-            }
-
-            return true;
         }
 
         private void RenderDrinksList(List<Drink> drinks)
@@ -137,11 +97,13 @@ namespace SomerenUI
                 ListViewItem li = new ListViewItem(drink.DrinkID.ToString());
 
                 li.SubItems.Add(drink.Title);
-                li.SubItems.Add(drink.IsAlcoholic ? "Yes" : "No");
+                li.SubItems.Add(drink.Alcoholic ? "Yes" : "No");
                 li.SubItems.Add(drink.Price.ToString("F2"));
                 li.SubItems.Add(drink.StockQuantity.ToString());
                 li.SubItems.Add(drink.StockQuantity < 10 ? drink.StockQuantity == 0 ? "Depleted" : "Stock nearly depleted" : "Stock sufficient");
-                li.SubItems.Add(drink.ItemsSold.ToString());
+                
+                // HACK: fix it immediately
+                //li.SubItems.Add(drink.ItemsSold.ToString());
                 li.SubItems.Add(drink.Vat.ToString());
 
                 li.Tag = drink;
@@ -156,12 +118,13 @@ namespace SomerenUI
             drinksDialog.SetAddButton();
 
             drinksDialog.ShowDialog(this);
+            if (!drinksDialog.Submitted) return;
 
             CreateDrink(
-                drinksDialog.Title,
-                drinksDialog.IsAlcoholic,
-                drinksDialog.Price,
-                drinksDialog.StockQuantity,
+                drinksDialog.Title, 
+                drinksDialog.Alcoholic, 
+                drinksDialog.Price, 
+                drinksDialog.StockQuantity, 
                 drinksDialog.Vat
             );
 
@@ -178,17 +141,18 @@ namespace SomerenUI
                 Drink drink = (Drink)listViewDrinks.SelectedItems[0].Tag;
 
                 drinksDialog.Title = drink.Title;
-                drinksDialog.IsAlcoholic = drink.IsAlcoholic;
+                drinksDialog.Alcoholic = drink.Alcoholic;
                 drinksDialog.Price = drink.Price;
                 drinksDialog.StockQuantity = drink.StockQuantity;
                 drinksDialog.Vat = drink.Vat;
 
                 drinksDialog.ShowDialog(this);
+                if (!drinksDialog.Submitted) return;
 
                 UpdateDrink(
-                    drink,
+                    drink.DrinkID,
                     drinksDialog.Title,
-                    drinksDialog.IsAlcoholic,
+                    drinksDialog.Alcoholic,
                     drinksDialog.Price,
                     drinksDialog.StockQuantity,
                     drinksDialog.Vat

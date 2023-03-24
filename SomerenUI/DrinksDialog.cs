@@ -16,6 +16,7 @@ namespace SomerenUI
         public DrinksDialog()
         {
             InitializeComponent();
+            Submitted = false;
         }
 
         public string Title
@@ -48,7 +49,7 @@ namespace SomerenUI
             }
         }
 
-        public bool IsAlcoholic
+        public bool Alcoholic
         {
             get
             {
@@ -97,6 +98,8 @@ namespace SomerenUI
             }
         }
 
+        public bool Submitted { get; private set; }
+
         public void SetAddButton()
         {
             submitButton.Text = "Add drink";
@@ -109,6 +112,7 @@ namespace SomerenUI
 
         private void submitButton_Click(object sender, EventArgs e)
         {
+            Submitted = true;
             Close();
         }
     }
