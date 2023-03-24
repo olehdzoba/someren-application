@@ -24,7 +24,7 @@ namespace SomerenUI
         public CashRegisterControl()
         {
             db = new Database();  
-            students = db.GetStudents();  
+            students = GetStudents();  
             drinks = db.GetDrinks();  
             selectedStudent = null;
             selectedDrink = null;
