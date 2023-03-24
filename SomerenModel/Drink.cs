@@ -18,6 +18,8 @@ namespace SomerenModel
 
         public int StockQuantity { get; set; }
         
+        public int ItemsSold { get; set; }
+
         public int Vat { get; set; }
     }
 }

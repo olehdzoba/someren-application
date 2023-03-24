@@ -1,29 +1,25 @@
 ﻿using SomerenModel;
 using System;
 using System.Collections.Generic;
-using System.Data.SqlClient;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Globalization;
-using System.Runtime.CompilerServices;
+using System.Data.SqlClient;
 
 namespace SomerenDAL
 {
     public class OrderDAO : BaseDao
     {
-        public List<Order> GetAllOrders()
+        public List<Order> GetAll()
         {
             string query1 = "SELECT OrderID, DrinkID, VoucherID, LecturerNumber, SellDate, Quantity FROM Orders";
-            List<Order> orders = ReadOrdersTable(ExecuteSelectQuery(query1, new SqlParameter[0]));
+            List<Order> orders = ReadTables(ExecuteSelectQuery(query1, new SqlParameter[0]));
 
             return orders;
         }
 
-        private List<Order> ReadOrdersTable(DataTable dataTable)
+        private List<Order> ReadTables(DataTable dataTable)
         {
             List<Order> orders = new List<Order>();
+
             foreach (DataRow row in dataTable.Rows)
             {
                 Order order = new Order()
@@ -37,6 +33,7 @@ namespace SomerenDAL
                 };
                 orders.Add(order);
             }
+
             return orders;
         }
     }

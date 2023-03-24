@@ -101,9 +101,9 @@ namespace SomerenUI
                 li.SubItems.Add(drink.Price.ToString("F2"));
                 li.SubItems.Add(drink.StockQuantity.ToString());
                 li.SubItems.Add(drink.StockQuantity < 10 ? drink.StockQuantity == 0 ? "Depleted" : "Stock nearly depleted" : "Stock sufficient");
-                
-                // HACK: fix it immediately
-                //li.SubItems.Add(drink.ItemsSold.ToString());
+
+                // TODO: fix later, feels hacky a little bit
+                li.SubItems.Add(drink.ItemsSold.ToString());
                 li.SubItems.Add(drink.Vat.ToString());
 
                 li.Tag = drink;
@@ -171,8 +171,15 @@ namespace SomerenUI
             if (listViewDrinks.SelectedItems.Count > 0)
             {
                 Drink drink = (Drink)listViewDrinks.SelectedItems[0].Tag;
-                DeleteDrink(drink);
-                DisplayDrinks();
+                // TODO: verify if it is required behaviour
+                if (drink.ItemsSold == 0)
+                {
+                    MessageBox.Show("Items have been already sold!");
+                } else
+                {
+                    DeleteDrink(drink);
+                    DisplayDrinks();
+                }
             }
             else
             {
