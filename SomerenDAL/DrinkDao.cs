@@ -13,10 +13,20 @@ namespace SomerenDAL
 {
     public class DrinkDao : BaseDao
     {
-        public List<Drink> GetAll()
+        public List<Drink> GetAll(bool sorted = true)
         {
-            string query = "SELECT DrinkID, Title, Alcoholic, Price, StockQuantity, VAT FROM Drinks";
+            string query;
+            if (sorted)
+            {
+                query = "SELECT DrinkID, Title, Alcoholic, Price, StockQuantity, VAT FROM Drinks ORDER BY Title";
+            }
+            else
+            {
+                query = "SELECT DrinkID, Title, Alcoholic, Price, StockQuantity, VAT FROM Drinks";
+            }   
+
             List<Drink> drinks = ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
+            FillItemsSold(drinks);
             return drinks;
         }
 
@@ -63,6 +73,34 @@ namespace SomerenDAL
             string query = "DELETE FROM Drinks WHERE DrinkID = @Id";
             SqlParameter[] sqlParameters = new SqlParameter[] { new SqlParameter("@Id", drink.DrinkID) };
             ExecuteEditQuery(query, sqlParameters);
+        }
+
+        private void FillItemsSold(List<Drink> drinks)
+        {
+            string query = @"SELECT Drinks.DrinkID, COUNT(*) AS ItemsSold
+                                FROM Orders
+	                                JOIN Drinks ON Drinks.DrinkID = Orders.DrinkID
+                                GROUP BY Drinks.DrinkID";
+
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[0]);
+            Dictionary<int, int> itemsSold = new Dictionary<int, int>();
+            
+            foreach (DataRow row in dataTable.Rows)
+            {
+                itemsSold[(int)row["DrinkID"]] = (int)row["ItemsSold"];
+            }
+
+            foreach (Drink drink in drinks)
+            {
+                if (itemsSold.ContainsKey(drink.DrinkID))
+                {
+                    drink.ItemsSold = itemsSold[drink.DrinkID];
+                }
+                else
+                {
+                    drink.ItemsSold = 0;
+                }
+            }
         }
 
         private List<Drink> ReadTables(DataTable dataTable)

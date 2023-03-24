@@ -17,13 +17,13 @@ namespace SomerenService
         }
         public List<Order> GetOrders()
         {
-            List<Order> orders = ordersdb.GetAllOrders();
+            List<Order> orders = ordersdb.GetAll();
             return orders;
         }
 
         public List<int> GetPossibleYears()
         {
-            List<Order> orders = ordersdb.GetAllOrders();
+            List<Order> orders = ordersdb.GetAll();
             List<int> years = new List<int>(); 
             foreach (Order order in orders)
             {
