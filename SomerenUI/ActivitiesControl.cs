@@ -48,7 +48,6 @@ namespace SomerenUI
             {
                 ListViewItem li = new ListViewItem(activity.ActivityID.ToString());
 
-
                 li.SubItems.Add(activity.Title);
                 li.SubItems.Add(activity.StartTime.ToString());
 
