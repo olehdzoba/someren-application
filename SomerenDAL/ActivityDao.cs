@@ -17,6 +17,7 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
+       
         private List<Activity> ReadTables(DataTable dataTable)
         {
             List<Activity> activities = new List<Activity>();

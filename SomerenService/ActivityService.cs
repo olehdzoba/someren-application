@@ -19,5 +19,7 @@ namespace SomerenService
             List<Activity> activities = activityDao.GetAll();
             return activities;
         }
+
+        
     }
 }
