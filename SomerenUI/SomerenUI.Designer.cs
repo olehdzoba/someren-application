@@ -41,6 +41,7 @@ namespace SomerenUI
             this.drinkSuppliesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.revenueToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.vatCalculationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.timetableToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -55,7 +56,8 @@ namespace SomerenUI
             this.roomsToolStripMenuItem,
             this.drinkSuppliesToolStripMenuItem,
             this.revenueToolStripMenuItem1,
-            this.vatCalculationToolStripMenuItem});
+            this.vatCalculationToolStripMenuItem,
+            this.timetableToolStripMenuItem});
             this.menuStrip.Location = new System.Drawing.Point(0, 0);
             this.menuStrip.Name = "menuStrip";
             this.menuStrip.Padding = new System.Windows.Forms.Padding(7, 2, 0, 2);
@@ -75,14 +77,14 @@ namespace SomerenUI
             // dashboardToolStripMenuItem
             // 
             this.dashboardToolStripMenuItem.Name = "dashboardToolStripMenuItem";
-            this.dashboardToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.dashboardToolStripMenuItem.Size = new System.Drawing.Size(165, 26);
             this.dashboardToolStripMenuItem.Text = "Dashboard";
             this.dashboardToolStripMenuItem.Click += new System.EventHandler(this.dashboardToolStripMenuItem1_Click);
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(165, 26);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
@@ -135,6 +137,13 @@ namespace SomerenUI
             this.vatCalculationToolStripMenuItem.Text = "VAT Calculation";
             this.vatCalculationToolStripMenuItem.Click += new System.EventHandler(this.vatCalculationToolStripMenuItem_Click);
             // 
+            // timetableToolStripMenuItem
+            // 
+            this.timetableToolStripMenuItem.Name = "timetableToolStripMenuItem";
+            this.timetableToolStripMenuItem.Size = new System.Drawing.Size(90, 24);
+            this.timetableToolStripMenuItem.Text = "Timetable";
+            this.timetableToolStripMenuItem.Click += new System.EventHandler(this.timetableToolStripMenuItem_Click);
+            // 
             // SomerenUI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -165,5 +174,6 @@ namespace SomerenUI
         private ToolStripMenuItem drinkSuppliesToolStripMenuItem;
         private ToolStripMenuItem revenueToolStripMenuItem1;
         private ToolStripMenuItem vatCalculationToolStripMenuItem;
+        private ToolStripMenuItem timetableToolStripMenuItem;
     }
 }

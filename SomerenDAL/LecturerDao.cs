@@ -17,6 +17,14 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
+        //public Lecturer GetSupervisor()
+        //{
+        //    string query = @"SELECT LecturerNumber, FirstName, LastName, TelephoneNumber, BirthDate 
+        //                        FROM Lecturers 
+        //                        WHERE Supervisor = 1";
+        //    return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
+        //}
+
         private List<Lecturer> ReadTables(DataTable dataTable)
         {
             List<Lecturer> lecturers = new List<Lecturer>();
