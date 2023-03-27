@@ -22,6 +22,7 @@ namespace SomerenUI
             allControls["dashboard"] = new DashboardControl();
             allControls["students"] = new StudentsControl();
             allControls["lecturers"] = new LecturersControl();
+            allControls["supervisors"] = new SupervisorsControl();
             allControls["activities"] = new ActivitiesControl();
             allControls["rooms"] = new RoomsControl();
             allControls["drinks"] = new DrinksControl();
@@ -62,6 +63,13 @@ namespace SomerenUI
             ShowControl(allControls["lecturers"]);
             LecturersControl lecturersControl = (LecturersControl)allControls["lecturers"];
             lecturersControl.DisplayLecturers();
+        }
+
+        private void ShowSupervisorsControl()
+        {
+            ShowControl(allControls["supervisors"]);
+            SupervisorsControl supervisorsControl = (SupervisorsControl)allControls["supervisors"];
+            supervisorsControl.DisplayLecturers();
         }
 
         private void ShowActivitiesControl()
@@ -139,6 +147,11 @@ namespace SomerenUI
         private void vatCalculationToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowVATControl();
+        }
+
+        private void supervisorsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowSupervisorsControl();
         }
     }
 }
