@@ -74,16 +74,24 @@ namespace SomerenService
             decimal total = 0;
             foreach (Drink drink in drinks)
             {
-                if (drink.Alcoholic == alcoholic)
+                if (drink.Alcoholic == alcoholic) //no alco
                 {
-                    // calculation to sum up all vats
-                } else
-                {
-                    // calculation to sum up all vats
+                    
+                    drink.Price *= 0.06m;
+                    total += drink.Price;
+                    
                 }
-            }
+                else
+                {
+                    drink.Price *= 0.21m;
+                    total += drink.Price;
+                    
+                }
 
+                return total;
+            }
             return total;
+
         }
     }
 }

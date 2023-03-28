@@ -49,7 +49,9 @@ namespace SomerenUI
                 decimal alcoholic = drinkService.CaclulatVatInRange(quaterStart, queterEnd, true);
                 decimal nonAlcoholic = drinkService.CaclulatVatInRange(quaterStart, queterEnd, false);
 
-                // display values here...
+                VAThighBox.Text = $"{alcoholic:0.00}€";
+                VATlowBox.Text = $"{nonAlcoholic:0.00}€";
+                TotalVATBox.Text = $"{alcoholic+nonAlcoholic:0.00}€";
 
                 // verify with rubrics: 
                 /*
