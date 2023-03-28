@@ -16,6 +16,23 @@ namespace SomerenDAL
             return orders;
         }
 
+        public int CalculateVAT()
+        {
+            string query = @"SELECT Drinks.DrinkID, Drinks.Price, Orders.SellDate
+                                FROM Orders
+	                                JOIN Drinks ON Drinks.DrinkID = Orders.DrinkID
+                                GROUP BY Orders.OrderID";
+            List<Order> orders = ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
+            int SUM = 0;
+            
+           foreach(Order order in orders)
+            {
+
+            }
+
+            return SUM;
+        }
+
         private List<Order> ReadTables(DataTable dataTable)
         {
             List<Order> orders = new List<Order>();

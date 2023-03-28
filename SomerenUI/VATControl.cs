@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -27,36 +28,85 @@ namespace SomerenUI
         public void DisplayVAT()
         {
             List<Order> orders = GetOrders();
-            DateTime quaterStart = GetQuaterStart(int.Parse(selectedYear), selectedQuater);
-            DateTime quaterEnd = GetQuaterEnd(int.Parse(selectedYear), selectedQuater);
+            DateTime quaterStart = GetQuaterStart(selectedYear, selectedQuater);
+            DateTime quaterEnd = GetQuaterEnd(selectedYear, selectedQuater);
 
             DisplayQuaterRange(quaterStart, quaterEnd);
-            DisplayVatValues();
-            MessageBox.Show($"Calculation for year: {selectedYear}, and quater: {selectedQuater}!");
+            DisplayVatValues(quaterStart, quaterEnd);
+            //MessageBox.Show($"Calculation for year: {selectedYear}, and quater: {selectedQuater}!");
         }
 
         private void DisplayQuaterRange(DateTime quaterStart, DateTime queterEnd)
         {
-            beginOfQuarterBox.Text = quaterStart.ToString();
-            endOfQuarterBox.Text = queterEnd.ToString();
+            beginOfQuarterBox.Text = quaterStart.ToString("dd-MM-yyyy");
+            endOfQuarterBox.Text = queterEnd.ToString("dd-MM-yyyy");
         }
 
-        private void DisplayVatValues()
+        private void DisplayVatValues(DateTime quaterStart, DateTime queterEnd)
         {
             // here you have to use other sql queries to join orders with drinks
             // and calcuate all three vat values
         }
 
-        private DateTime GetQuaterStart(int year, string quater)
+        private DateTime GetQuaterStart(string selectedYear, string quater)
         {
-            // implement...
-            return new DateTime();
+            int year = int.Parse(selectedYear);
+
+            
+            DateTime quarter1Start = new DateTime(year, 01, 01);
+            DateTime quarter2Start = new DateTime(year, 04, 01);
+            DateTime quarter3Start = new DateTime(year, 07, 01);
+            DateTime quarter4Start = new DateTime(year, 10, 01);
+
+            if  (quater == "Quater 1")
+            {
+                return quarter1Start;
+            }
+            else if (quater == "Quater 2")
+            {
+                return quarter2Start;
+            }
+            else if (quater == "Quater 3")
+            {
+                return quarter3Start;
+            }
+            else 
+            {
+                return quarter4Start;
+            }
+            
+           
         }
 
-        private DateTime GetQuaterEnd(int year, string quater)
+        private DateTime GetQuaterEnd(string selectedYear, string quater)
         {
-            // implement...
-            return new DateTime();
+            
+            int year = int.Parse(selectedYear);
+            
+
+            DateTime quarter1End = new DateTime(year, 03, 31);
+            DateTime quarter2End = new DateTime(year, 06, 30);
+            DateTime quarter3End = new DateTime(year, 09, 30);
+            DateTime quarter4End = new DateTime(year, 12, 31);
+
+            if (quater == "Quater 1")
+            {
+                return quarter1End;
+            }
+            else if (quater == "Quater 2")
+            {
+                return quarter2End;
+            }
+            else if (quater == "Quater 3")
+            {
+                return quarter3End;
+            }
+            else 
+            {
+                return quarter4End;
+            }
+            
+           
         }
 
         private void FillYearOptions()
