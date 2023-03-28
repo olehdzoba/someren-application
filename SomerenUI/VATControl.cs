@@ -52,13 +52,13 @@ namespace SomerenUI
         {
             int year = int.Parse(selectedYear);
 
-            
+
             DateTime quarter1Start = new DateTime(year, 01, 01);
             DateTime quarter2Start = new DateTime(year, 04, 01);
             DateTime quarter3Start = new DateTime(year, 07, 01);
             DateTime quarter4Start = new DateTime(year, 10, 01);
 
-            if  (quater == "Quater 1")
+            if (quater == "Quater 1")
             {
                 return quarter1Start;
             }
@@ -70,19 +70,19 @@ namespace SomerenUI
             {
                 return quarter3Start;
             }
-            else 
+            else
             {
                 return quarter4Start;
             }
-            
-           
+
+
         }
 
         private DateTime GetQuaterEnd(string selectedYear, string quater)
         {
-            
+
             int year = int.Parse(selectedYear);
-            
+
 
             DateTime quarter1End = new DateTime(year, 03, 31);
             DateTime quarter2End = new DateTime(year, 06, 30);
@@ -101,12 +101,12 @@ namespace SomerenUI
             {
                 return quarter3End;
             }
-            else 
+            else
             {
                 return quarter4End;
             }
-            
-           
+
+
         }
 
         private void FillYearOptions()
