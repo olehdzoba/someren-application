@@ -78,7 +78,7 @@ namespace SomerenDAL
 
         public List<Drink> GetInTimeRange(DateTime startTime, DateTime endTime)
         {
-            string query = @"SELECT DrinkID, Title, Alcoholic, Price, StockQuantity, VAT 
+            string query = @"SELECT Drinks.DrinkID, Title, Alcoholic, Price, StockQuantity, VAT 
                                 FROM Drinks
 	                                JOIN Orders ON Drinks.DrinkID = Orders.DrinkID
 	                                WHERE Orders.SellDate BETWEEN @StartTime AND @EndTime";
