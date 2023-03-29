@@ -76,19 +76,9 @@ namespace SomerenService
             {
                 if (drink.Alcoholic == alcoholic) //no alco
                 {
-                    
-                    drink.Price *= 0.06m;
-                    total += drink.Price;
-                    
-                }
-                else
-                {
-                    drink.Price *= 0.21m;
-                    total += drink.Price;
-                    
+                    total += (drink.Vat * drink.Price) / 100;
                 }
 
-                return total;
             }
             return total;
 
