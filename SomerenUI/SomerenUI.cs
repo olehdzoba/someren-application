@@ -110,7 +110,7 @@ namespace SomerenUI
             ShowControl(allControls["timetable"]);
             TimetableControl timetableControl = (TimetableControl)allControls["timetable"];
             timetableControl.DisplayTimetable();
-        }   
+        }
 
         private void ShowVATControl()
         {
@@ -163,14 +163,19 @@ namespace SomerenUI
             ShowVATControl();
         }
 
-        private void supervisorsToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowSupervisorsControl();
-        }
+        //private void supervisorsToolStripMenuItem_Click(object sender, EventArgs e)
+        //{
+        //    ShowSupervisorsControl();
+        //}
 
         private void timetableToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowActivitiesTimetable();
+        }
+
+        private void supervisorsToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            ShowSupervisorsControl();
         }
     }
 }
