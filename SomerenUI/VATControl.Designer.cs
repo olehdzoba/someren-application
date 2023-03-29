@@ -28,226 +28,233 @@
         /// </summary>
         private void InitializeComponent()
         {
-            pnlDrinks = new System.Windows.Forms.Panel();
-            TotalVATlbl = new System.Windows.Forms.Label();
-            TotalVATHighlbl = new System.Windows.Forms.Label();
-            TotalVATlowlbl = new System.Windows.Forms.Label();
-            endOfQuarterBox = new System.Windows.Forms.TextBox();
-            quarterRunslbl2 = new System.Windows.Forms.Label();
-            quarterRunslbl = new System.Windows.Forms.Label();
-            TotalVATBox = new System.Windows.Forms.TextBox();
-            VAThighBox = new System.Windows.Forms.TextBox();
-            VATlowBox = new System.Windows.Forms.TextBox();
-            quarterBox = new System.Windows.Forms.ComboBox();
-            SelectQuarterlbl = new System.Windows.Forms.Label();
-            yearBox = new System.Windows.Forms.ComboBox();
-            SelectYearlbl = new System.Windows.Forms.Label();
-            beginOfQuarterBox = new System.Windows.Forms.TextBox();
-            pictureBoxVAT = new System.Windows.Forms.PictureBox();
-            VATlbl = new System.Windows.Forms.Label();
-            pnlDrinks.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxVAT).BeginInit();
-            SuspendLayout();
+            this.pnlDrinks = new System.Windows.Forms.Panel();
+            this.TotalVATlbl = new System.Windows.Forms.Label();
+            this.TotalVATHighlbl = new System.Windows.Forms.Label();
+            this.TotalVATlowlbl = new System.Windows.Forms.Label();
+            this.endOfQuarterBox = new System.Windows.Forms.TextBox();
+            this.quarterRunslbl2 = new System.Windows.Forms.Label();
+            this.quarterRunslbl = new System.Windows.Forms.Label();
+            this.TotalVATBox = new System.Windows.Forms.TextBox();
+            this.VAThighBox = new System.Windows.Forms.TextBox();
+            this.VATlowBox = new System.Windows.Forms.TextBox();
+            this.quarterBox = new System.Windows.Forms.ComboBox();
+            this.SelectQuarterlbl = new System.Windows.Forms.Label();
+            this.yearBox = new System.Windows.Forms.ComboBox();
+            this.SelectYearlbl = new System.Windows.Forms.Label();
+            this.beginOfQuarterBox = new System.Windows.Forms.TextBox();
+            this.pictureBoxVAT = new System.Windows.Forms.PictureBox();
+            this.VATlbl = new System.Windows.Forms.Label();
+            this.pnlDrinks.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxVAT)).BeginInit();
+            this.SuspendLayout();
             // 
             // pnlDrinks
             // 
-            pnlDrinks.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            pnlDrinks.Controls.Add(TotalVATlbl);
-            pnlDrinks.Controls.Add(TotalVATHighlbl);
-            pnlDrinks.Controls.Add(TotalVATlowlbl);
-            pnlDrinks.Controls.Add(endOfQuarterBox);
-            pnlDrinks.Controls.Add(quarterRunslbl2);
-            pnlDrinks.Controls.Add(quarterRunslbl);
-            pnlDrinks.Controls.Add(TotalVATBox);
-            pnlDrinks.Controls.Add(VAThighBox);
-            pnlDrinks.Controls.Add(VATlowBox);
-            pnlDrinks.Controls.Add(quarterBox);
-            pnlDrinks.Controls.Add(SelectQuarterlbl);
-            pnlDrinks.Controls.Add(yearBox);
-            pnlDrinks.Controls.Add(SelectYearlbl);
-            pnlDrinks.Controls.Add(beginOfQuarterBox);
-            pnlDrinks.Controls.Add(pictureBoxVAT);
-            pnlDrinks.Controls.Add(VATlbl);
-            pnlDrinks.Location = new System.Drawing.Point(5, 5);
-            pnlDrinks.Name = "pnlDrinks";
-            pnlDrinks.Size = new System.Drawing.Size(936, 465);
-            pnlDrinks.TabIndex = 5;
+            this.pnlDrinks.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.pnlDrinks.Controls.Add(this.TotalVATlbl);
+            this.pnlDrinks.Controls.Add(this.TotalVATHighlbl);
+            this.pnlDrinks.Controls.Add(this.TotalVATlowlbl);
+            this.pnlDrinks.Controls.Add(this.endOfQuarterBox);
+            this.pnlDrinks.Controls.Add(this.quarterRunslbl2);
+            this.pnlDrinks.Controls.Add(this.quarterRunslbl);
+            this.pnlDrinks.Controls.Add(this.TotalVATBox);
+            this.pnlDrinks.Controls.Add(this.VAThighBox);
+            this.pnlDrinks.Controls.Add(this.VATlowBox);
+            this.pnlDrinks.Controls.Add(this.quarterBox);
+            this.pnlDrinks.Controls.Add(this.SelectQuarterlbl);
+            this.pnlDrinks.Controls.Add(this.yearBox);
+            this.pnlDrinks.Controls.Add(this.SelectYearlbl);
+            this.pnlDrinks.Controls.Add(this.beginOfQuarterBox);
+            this.pnlDrinks.Controls.Add(this.pictureBoxVAT);
+            this.pnlDrinks.Controls.Add(this.VATlbl);
+            this.pnlDrinks.Location = new System.Drawing.Point(6, 7);
+            this.pnlDrinks.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.pnlDrinks.Name = "pnlDrinks";
+            this.pnlDrinks.Size = new System.Drawing.Size(1070, 620);
+            this.pnlDrinks.TabIndex = 5;
             // 
             // TotalVATlbl
             // 
-            TotalVATlbl.AutoSize = true;
-            TotalVATlbl.Location = new System.Drawing.Point(131, 279);
-            TotalVATlbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            TotalVATlbl.Name = "TotalVATlbl";
-            TotalVATlbl.Size = new System.Drawing.Size(146, 15);
-            TotalVATlbl.TabIndex = 16;
-            TotalVATlbl.Text = "Total VAT amount payable:";
+            this.TotalVATlbl.AutoSize = true;
+            this.TotalVATlbl.Location = new System.Drawing.Point(150, 372);
+            this.TotalVATlbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.TotalVATlbl.Name = "TotalVATlbl";
+            this.TotalVATlbl.Size = new System.Drawing.Size(186, 20);
+            this.TotalVATlbl.TabIndex = 16;
+            this.TotalVATlbl.Text = "Total VAT amount payable:";
             // 
             // TotalVATHighlbl
             // 
-            TotalVATHighlbl.AutoSize = true;
-            TotalVATHighlbl.Location = new System.Drawing.Point(131, 252);
-            TotalVATHighlbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            TotalVATHighlbl.Name = "TotalVATHighlbl";
-            TotalVATHighlbl.Size = new System.Drawing.Size(237, 15);
-            TotalVATHighlbl.TabIndex = 15;
-            TotalVATHighlbl.Text = "Total VAT (high tariff, 21%) amount payable:";
+            this.TotalVATHighlbl.AutoSize = true;
+            this.TotalVATHighlbl.Location = new System.Drawing.Point(150, 336);
+            this.TotalVATHighlbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.TotalVATHighlbl.Name = "TotalVATHighlbl";
+            this.TotalVATHighlbl.Size = new System.Drawing.Size(300, 20);
+            this.TotalVATHighlbl.TabIndex = 15;
+            this.TotalVATHighlbl.Text = "Total VAT (high tariff, 21%) amount payable:";
             // 
             // TotalVATlowlbl
             // 
-            TotalVATlowlbl.AutoSize = true;
-            TotalVATlowlbl.Location = new System.Drawing.Point(131, 219);
-            TotalVATlowlbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            TotalVATlowlbl.Name = "TotalVATlowlbl";
-            TotalVATlowlbl.Size = new System.Drawing.Size(226, 15);
-            TotalVATlowlbl.TabIndex = 14;
-            TotalVATlowlbl.Text = "Total VAT (low tariff, 6%) amount payable:";
+            this.TotalVATlowlbl.AutoSize = true;
+            this.TotalVATlowlbl.Location = new System.Drawing.Point(150, 292);
+            this.TotalVATlowlbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.TotalVATlowlbl.Name = "TotalVATlowlbl";
+            this.TotalVATlowlbl.Size = new System.Drawing.Size(287, 20);
+            this.TotalVATlowlbl.TabIndex = 14;
+            this.TotalVATlowlbl.Text = "Total VAT (low tariff, 6%) amount payable:";
             // 
             // endOfQuarterBox
             // 
-            endOfQuarterBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            endOfQuarterBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            endOfQuarterBox.Location = new System.Drawing.Point(394, 179);
-            endOfQuarterBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-            endOfQuarterBox.Name = "endOfQuarterBox";
-            endOfQuarterBox.ReadOnly = true;
-            endOfQuarterBox.Size = new System.Drawing.Size(120, 16);
-            endOfQuarterBox.TabIndex = 13;
+            this.endOfQuarterBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.endOfQuarterBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.endOfQuarterBox.Location = new System.Drawing.Point(450, 239);
+            this.endOfQuarterBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.endOfQuarterBox.Name = "endOfQuarterBox";
+            this.endOfQuarterBox.ReadOnly = true;
+            this.endOfQuarterBox.Size = new System.Drawing.Size(137, 20);
+            this.endOfQuarterBox.TabIndex = 13;
             // 
             // quarterRunslbl2
             // 
-            quarterRunslbl2.AutoSize = true;
-            quarterRunslbl2.Location = new System.Drawing.Point(359, 179);
-            quarterRunslbl2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            quarterRunslbl2.Name = "quarterRunslbl2";
-            quarterRunslbl2.Size = new System.Drawing.Size(21, 15);
-            quarterRunslbl2.TabIndex = 12;
-            quarterRunslbl2.Text = "to:";
+            this.quarterRunslbl2.AutoSize = true;
+            this.quarterRunslbl2.Location = new System.Drawing.Point(410, 239);
+            this.quarterRunslbl2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.quarterRunslbl2.Name = "quarterRunslbl2";
+            this.quarterRunslbl2.Size = new System.Drawing.Size(26, 20);
+            this.quarterRunslbl2.TabIndex = 12;
+            this.quarterRunslbl2.Text = "to:";
             // 
             // quarterRunslbl
             // 
-            quarterRunslbl.AutoSize = true;
-            quarterRunslbl.Location = new System.Drawing.Point(131, 179);
-            quarterRunslbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            quarterRunslbl.Name = "quarterRunslbl";
-            quarterRunslbl.Size = new System.Drawing.Size(105, 15);
-            quarterRunslbl.TabIndex = 11;
-            quarterRunslbl.Text = "Quarter runs from:";
+            this.quarterRunslbl.AutoSize = true;
+            this.quarterRunslbl.Location = new System.Drawing.Point(150, 239);
+            this.quarterRunslbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.quarterRunslbl.Name = "quarterRunslbl";
+            this.quarterRunslbl.Size = new System.Drawing.Size(129, 20);
+            this.quarterRunslbl.TabIndex = 11;
+            this.quarterRunslbl.Text = "Quarter runs from:";
             // 
             // TotalVATBox
             // 
-            TotalVATBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            TotalVATBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            TotalVATBox.Location = new System.Drawing.Point(394, 284);
-            TotalVATBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-            TotalVATBox.Name = "TotalVATBox";
-            TotalVATBox.Size = new System.Drawing.Size(173, 16);
-            TotalVATBox.TabIndex = 10;
+            this.TotalVATBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.TotalVATBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.TotalVATBox.Location = new System.Drawing.Point(450, 379);
+            this.TotalVATBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.TotalVATBox.Name = "TotalVATBox";
+            this.TotalVATBox.Size = new System.Drawing.Size(463, 20);
+            this.TotalVATBox.TabIndex = 10;
             // 
             // VAThighBox
             // 
-            VAThighBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            VAThighBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            VAThighBox.Location = new System.Drawing.Point(394, 252);
-            VAThighBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-            VAThighBox.Name = "VAThighBox";
-            VAThighBox.Size = new System.Drawing.Size(173, 16);
-            VAThighBox.TabIndex = 9;
+            this.VAThighBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.VAThighBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.VAThighBox.Location = new System.Drawing.Point(450, 336);
+            this.VAThighBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.VAThighBox.Name = "VAThighBox";
+            this.VAThighBox.Size = new System.Drawing.Size(463, 20);
+            this.VAThighBox.TabIndex = 9;
             // 
             // VATlowBox
             // 
-            VATlowBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            VATlowBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            VATlowBox.Location = new System.Drawing.Point(394, 219);
-            VATlowBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-            VATlowBox.Name = "VATlowBox";
-            VATlowBox.Size = new System.Drawing.Size(173, 16);
-            VATlowBox.TabIndex = 8;
+            this.VATlowBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.VATlowBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.VATlowBox.Location = new System.Drawing.Point(450, 292);
+            this.VATlowBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.VATlowBox.Name = "VATlowBox";
+            this.VATlowBox.Size = new System.Drawing.Size(463, 20);
+            this.VATlowBox.TabIndex = 8;
             // 
             // quarterBox
             // 
-            quarterBox.FormattingEnabled = true;
-            quarterBox.Items.AddRange(new object[] { "Quater 1", "Quater 2", "Quater 3", "Quater 4" });
-            quarterBox.Location = new System.Drawing.Point(305, 112);
-            quarterBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-            quarterBox.Name = "quarterBox";
-            quarterBox.Size = new System.Drawing.Size(132, 23);
-            quarterBox.TabIndex = 7;
-            quarterBox.SelectedIndexChanged += quarterBox_SelectedIndexChanged;
+            this.quarterBox.FormattingEnabled = true;
+            this.quarterBox.Items.AddRange(new object[] {
+            "Quater 1",
+            "Quater 2",
+            "Quater 3",
+            "Quater 4"});
+            this.quarterBox.Location = new System.Drawing.Point(349, 149);
+            this.quarterBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.quarterBox.Name = "quarterBox";
+            this.quarterBox.Size = new System.Drawing.Size(150, 28);
+            this.quarterBox.TabIndex = 7;
+            this.quarterBox.SelectedIndexChanged += new System.EventHandler(this.quarterBox_SelectedIndexChanged);
             // 
             // SelectQuarterlbl
             // 
-            SelectQuarterlbl.AutoSize = true;
-            SelectQuarterlbl.Location = new System.Drawing.Point(138, 115);
-            SelectQuarterlbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            SelectQuarterlbl.Name = "SelectQuarterlbl";
-            SelectQuarterlbl.Size = new System.Drawing.Size(82, 15);
-            SelectQuarterlbl.TabIndex = 6;
-            SelectQuarterlbl.Text = "Select quarter:";
+            this.SelectQuarterlbl.AutoSize = true;
+            this.SelectQuarterlbl.Location = new System.Drawing.Point(158, 153);
+            this.SelectQuarterlbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.SelectQuarterlbl.Name = "SelectQuarterlbl";
+            this.SelectQuarterlbl.Size = new System.Drawing.Size(104, 20);
+            this.SelectQuarterlbl.TabIndex = 6;
+            this.SelectQuarterlbl.Text = "Select quarter:";
             // 
             // yearBox
             // 
-            yearBox.FormattingEnabled = true;
-            yearBox.Location = new System.Drawing.Point(305, 74);
-            yearBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-            yearBox.Name = "yearBox";
-            yearBox.Size = new System.Drawing.Size(132, 23);
-            yearBox.TabIndex = 5;
-            yearBox.SelectedIndexChanged += yearBox_SelectedIndexChanged;
+            this.yearBox.FormattingEnabled = true;
+            this.yearBox.Location = new System.Drawing.Point(349, 99);
+            this.yearBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.yearBox.Name = "yearBox";
+            this.yearBox.Size = new System.Drawing.Size(150, 28);
+            this.yearBox.TabIndex = 5;
+            this.yearBox.SelectedIndexChanged += new System.EventHandler(this.yearBox_SelectedIndexChanged);
             // 
             // SelectYearlbl
             // 
-            SelectYearlbl.AutoSize = true;
-            SelectYearlbl.Location = new System.Drawing.Point(138, 78);
-            SelectYearlbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            SelectYearlbl.Name = "SelectYearlbl";
-            SelectYearlbl.Size = new System.Drawing.Size(66, 15);
-            SelectYearlbl.TabIndex = 4;
-            SelectYearlbl.Text = "Select year:";
+            this.SelectYearlbl.AutoSize = true;
+            this.SelectYearlbl.Location = new System.Drawing.Point(158, 104);
+            this.SelectYearlbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.SelectYearlbl.Name = "SelectYearlbl";
+            this.SelectYearlbl.Size = new System.Drawing.Size(84, 20);
+            this.SelectYearlbl.TabIndex = 4;
+            this.SelectYearlbl.Text = "Select year:";
             // 
             // beginOfQuarterBox
             // 
-            beginOfQuarterBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            beginOfQuarterBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            beginOfQuarterBox.Location = new System.Drawing.Point(248, 179);
-            beginOfQuarterBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-            beginOfQuarterBox.Name = "beginOfQuarterBox";
-            beginOfQuarterBox.ReadOnly = true;
-            beginOfQuarterBox.Size = new System.Drawing.Size(108, 16);
-            beginOfQuarterBox.TabIndex = 3;
+            this.beginOfQuarterBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.beginOfQuarterBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.beginOfQuarterBox.Location = new System.Drawing.Point(283, 239);
+            this.beginOfQuarterBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.beginOfQuarterBox.Name = "beginOfQuarterBox";
+            this.beginOfQuarterBox.ReadOnly = true;
+            this.beginOfQuarterBox.Size = new System.Drawing.Size(123, 20);
+            this.beginOfQuarterBox.TabIndex = 3;
             // 
             // pictureBoxVAT
             // 
-            pictureBoxVAT.Image = Properties.Resources.someren;
-            pictureBoxVAT.Location = new System.Drawing.Point(805, 0);
-            pictureBoxVAT.Name = "pictureBoxVAT";
-            pictureBoxVAT.Size = new System.Drawing.Size(129, 123);
-            pictureBoxVAT.TabIndex = 2;
-            pictureBoxVAT.TabStop = false;
+            this.pictureBoxVAT.Image = global::SomerenUI.Properties.Resources.someren;
+            this.pictureBoxVAT.Location = new System.Drawing.Point(920, 0);
+            this.pictureBoxVAT.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.pictureBoxVAT.Name = "pictureBoxVAT";
+            this.pictureBoxVAT.Size = new System.Drawing.Size(147, 164);
+            this.pictureBoxVAT.TabIndex = 2;
+            this.pictureBoxVAT.TabStop = false;
             // 
             // VATlbl
             // 
-            VATlbl.AutoSize = true;
-            VATlbl.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            VATlbl.Location = new System.Drawing.Point(13, 7);
-            VATlbl.Name = "VATlbl";
-            VATlbl.Size = new System.Drawing.Size(54, 32);
-            VATlbl.TabIndex = 0;
-            VATlbl.Text = "VAT";
+            this.VATlbl.AutoSize = true;
+            this.VATlbl.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.VATlbl.Location = new System.Drawing.Point(15, 9);
+            this.VATlbl.Name = "VATlbl";
+            this.VATlbl.Size = new System.Drawing.Size(68, 41);
+            this.VATlbl.TabIndex = 0;
+            this.VATlbl.Text = "VAT";
             // 
             // VATControl
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            AutoSize = true;
-            Controls.Add(pnlDrinks);
-            Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-            Name = "VATControl";
-            Size = new System.Drawing.Size(945, 473);
-            pnlDrinks.ResumeLayout(false);
-            pnlDrinks.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxVAT).EndInit();
-            ResumeLayout(false);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
+            this.Controls.Add(this.pnlDrinks);
+            this.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.Name = "VATControl";
+            this.Size = new System.Drawing.Size(1080, 631);
+            this.pnlDrinks.ResumeLayout(false);
+            this.pnlDrinks.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxVAT)).EndInit();
+            this.ResumeLayout(false);
+
         }
 
         #endregion
