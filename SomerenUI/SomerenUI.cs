@@ -3,6 +3,8 @@ using SomerenModel;
 using System.Windows.Forms;
 using System.Collections.Generic;
 using System;
+using System.Threading;
+using System.Globalization;
 
 namespace SomerenUI
 {
@@ -12,6 +14,10 @@ namespace SomerenUI
 
         public SomerenUI()
         {
+            CultureInfo culture = new CultureInfo("nl-NL");
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
+
             InitializeComponent();
             InitializeControls();
             ShowDashboardControl();
@@ -28,6 +34,7 @@ namespace SomerenUI
             allControls["drinks"] = new DrinksControl();
             allControls["revenue"] = new RevenueControl();
             allControls["VAT"] = new VATControl();
+            allControls["timetable"] = new TimetableControl();
 
             foreach (UserControl control in allControls.Values)
             {
@@ -98,6 +105,13 @@ namespace SomerenUI
             ShowControl(allControls["revenue"]);
         }
 
+        private void ShowActivitiesTimetable()
+        {
+            ShowControl(allControls["timetable"]);
+            TimetableControl timetableControl = (TimetableControl)allControls["timetable"];
+            timetableControl.DisplayTimetable();
+        }   
+
         private void ShowVATControl()
         {
             ShowControl(allControls["VAT"]);
@@ -152,6 +166,11 @@ namespace SomerenUI
         private void supervisorsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowSupervisorsControl();
+        }
+
+        private void timetableToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowActivitiesTimetable();
         }
     }
 }

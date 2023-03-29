@@ -69,7 +69,7 @@
             this.pnlDrinks.Controls.Add(this.pictureBoxVAT);
             this.pnlDrinks.Controls.Add(this.VATlbl);
             this.pnlDrinks.Location = new System.Drawing.Point(6, 7);
-            this.pnlDrinks.Margin = new System.Windows.Forms.Padding(4);
+            this.pnlDrinks.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.pnlDrinks.Name = "pnlDrinks";
             this.pnlDrinks.Size = new System.Drawing.Size(1070, 620);
             this.pnlDrinks.TabIndex = 5;
@@ -108,16 +108,17 @@
             // 
             this.endOfQuarterBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.endOfQuarterBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.endOfQuarterBox.Location = new System.Drawing.Point(450, 236);
-            this.endOfQuarterBox.Margin = new System.Windows.Forms.Padding(2);
+            this.endOfQuarterBox.Location = new System.Drawing.Point(450, 239);
+            this.endOfQuarterBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.endOfQuarterBox.Name = "endOfQuarterBox";
-            this.endOfQuarterBox.Size = new System.Drawing.Size(123, 20);
+            this.endOfQuarterBox.ReadOnly = true;
+            this.endOfQuarterBox.Size = new System.Drawing.Size(137, 20);
             this.endOfQuarterBox.TabIndex = 13;
             // 
             // quarterRunslbl2
             // 
             this.quarterRunslbl2.AutoSize = true;
-            this.quarterRunslbl2.Location = new System.Drawing.Point(410, 238);
+            this.quarterRunslbl2.Location = new System.Drawing.Point(410, 239);
             this.quarterRunslbl2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.quarterRunslbl2.Name = "quarterRunslbl2";
             this.quarterRunslbl2.Size = new System.Drawing.Size(26, 20);
@@ -127,7 +128,7 @@
             // quarterRunslbl
             // 
             this.quarterRunslbl.AutoSize = true;
-            this.quarterRunslbl.Location = new System.Drawing.Point(150, 238);
+            this.quarterRunslbl.Location = new System.Drawing.Point(150, 239);
             this.quarterRunslbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.quarterRunslbl.Name = "quarterRunslbl";
             this.quarterRunslbl.Size = new System.Drawing.Size(129, 20);
@@ -138,10 +139,10 @@
             // 
             this.TotalVATBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.TotalVATBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.TotalVATBox.Location = new System.Drawing.Point(450, 378);
-            this.TotalVATBox.Margin = new System.Windows.Forms.Padding(2);
+            this.TotalVATBox.Location = new System.Drawing.Point(450, 379);
+            this.TotalVATBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.TotalVATBox.Name = "TotalVATBox";
-            this.TotalVATBox.Size = new System.Drawing.Size(123, 20);
+            this.TotalVATBox.Size = new System.Drawing.Size(463, 20);
             this.TotalVATBox.TabIndex = 10;
             // 
             // VAThighBox
@@ -149,9 +150,9 @@
             this.VAThighBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.VAThighBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.VAThighBox.Location = new System.Drawing.Point(450, 336);
-            this.VAThighBox.Margin = new System.Windows.Forms.Padding(2);
+            this.VAThighBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.VAThighBox.Name = "VAThighBox";
-            this.VAThighBox.Size = new System.Drawing.Size(123, 20);
+            this.VAThighBox.Size = new System.Drawing.Size(463, 20);
             this.VAThighBox.TabIndex = 9;
             // 
             // VATlowBox
@@ -159,9 +160,9 @@
             this.VATlowBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.VATlowBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.VATlowBox.Location = new System.Drawing.Point(450, 292);
-            this.VATlowBox.Margin = new System.Windows.Forms.Padding(2);
+            this.VATlowBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.VATlowBox.Name = "VATlowBox";
-            this.VATlowBox.Size = new System.Drawing.Size(123, 20);
+            this.VATlowBox.Size = new System.Drawing.Size(463, 20);
             this.VATlowBox.TabIndex = 8;
             // 
             // quarterBox
@@ -172,8 +173,8 @@
             "Quater 2",
             "Quater 3",
             "Quater 4"});
-            this.quarterBox.Location = new System.Drawing.Point(348, 149);
-            this.quarterBox.Margin = new System.Windows.Forms.Padding(2);
+            this.quarterBox.Location = new System.Drawing.Point(349, 149);
+            this.quarterBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.quarterBox.Name = "quarterBox";
             this.quarterBox.Size = new System.Drawing.Size(150, 28);
             this.quarterBox.TabIndex = 7;
@@ -182,7 +183,7 @@
             // SelectQuarterlbl
             // 
             this.SelectQuarterlbl.AutoSize = true;
-            this.SelectQuarterlbl.Location = new System.Drawing.Point(158, 154);
+            this.SelectQuarterlbl.Location = new System.Drawing.Point(158, 153);
             this.SelectQuarterlbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.SelectQuarterlbl.Name = "SelectQuarterlbl";
             this.SelectQuarterlbl.Size = new System.Drawing.Size(104, 20);
@@ -192,8 +193,8 @@
             // yearBox
             // 
             this.yearBox.FormattingEnabled = true;
-            this.yearBox.Location = new System.Drawing.Point(348, 99);
-            this.yearBox.Margin = new System.Windows.Forms.Padding(2);
+            this.yearBox.Location = new System.Drawing.Point(349, 99);
+            this.yearBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.yearBox.Name = "yearBox";
             this.yearBox.Size = new System.Drawing.Size(150, 28);
             this.yearBox.TabIndex = 5;
@@ -213,9 +214,10 @@
             // 
             this.beginOfQuarterBox.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.beginOfQuarterBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.beginOfQuarterBox.Location = new System.Drawing.Point(284, 234);
-            this.beginOfQuarterBox.Margin = new System.Windows.Forms.Padding(2);
+            this.beginOfQuarterBox.Location = new System.Drawing.Point(283, 239);
+            this.beginOfQuarterBox.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.beginOfQuarterBox.Name = "beginOfQuarterBox";
+            this.beginOfQuarterBox.ReadOnly = true;
             this.beginOfQuarterBox.Size = new System.Drawing.Size(123, 20);
             this.beginOfQuarterBox.TabIndex = 3;
             // 
@@ -223,9 +225,9 @@
             // 
             this.pictureBoxVAT.Image = global::SomerenUI.Properties.Resources.someren;
             this.pictureBoxVAT.Location = new System.Drawing.Point(920, 0);
-            this.pictureBoxVAT.Margin = new System.Windows.Forms.Padding(4);
+            this.pictureBoxVAT.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.pictureBoxVAT.Name = "pictureBoxVAT";
-            this.pictureBoxVAT.Size = new System.Drawing.Size(148, 164);
+            this.pictureBoxVAT.Size = new System.Drawing.Size(147, 164);
             this.pictureBoxVAT.TabIndex = 2;
             this.pictureBoxVAT.TabStop = false;
             // 
@@ -234,7 +236,6 @@
             this.VATlbl.AutoSize = true;
             this.VATlbl.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.VATlbl.Location = new System.Drawing.Point(15, 9);
-            this.VATlbl.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.VATlbl.Name = "VATlbl";
             this.VATlbl.Size = new System.Drawing.Size(68, 41);
             this.VATlbl.TabIndex = 0;
@@ -246,7 +247,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.Controls.Add(this.pnlDrinks);
-            this.Margin = new System.Windows.Forms.Padding(2);
+            this.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.Name = "VATControl";
             this.Size = new System.Drawing.Size(1080, 631);
             this.pnlDrinks.ResumeLayout(false);
