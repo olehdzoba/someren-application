@@ -1,15 +1,6 @@
-﻿using Microsoft.VisualBasic;
-using SomerenModel;
-using SomerenService;
+﻿using SomerenService;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Diagnostics.Eventing.Reader;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace SomerenUI
@@ -27,7 +18,6 @@ namespace SomerenUI
 
         public void DisplayVAT()
         {
-            List<Order> orders = GetOrders();
             DateTime quaterStart = GetQuaterStart(selectedYear, selectedQuater);
             DateTime quaterEnd = GetQuaterEnd(selectedYear, selectedQuater);
 
@@ -49,33 +39,24 @@ namespace SomerenUI
                 decimal alcoholic = drinkService.CaclulatVatInRange(quaterStart, queterEnd, true);
                 decimal nonAlcoholic = drinkService.CaclulatVatInRange(quaterStart, queterEnd, false);
 
-                VAThighBox.Text = $"{alcoholic:C2}";
-                VATlowBox.Text = $"{nonAlcoholic:C2}";
-                TotalVATBox.Text = $"{alcoholic + nonAlcoholic:C2}";
+                VATlowBox.Text = $"{Math.Round(nonAlcoholic, 2):C2}";
+                VAThighBox.Text = $"{Math.Round(alcoholic, 2):C2}";
+                decimal totalVat = Math.Round(nonAlcoholic, 2) + Math.Round(alcoholic, 2);
 
-                if (alcoholic == 0)
-                {
-                    VAThighBox.Text = $"No alco was selled in this quart";
-                }
+                TotalVATBox.Text = $"{totalVat:C2}";
+
                 if (nonAlcoholic == 0)
                 {
-                    VATlowBox.Text = $"No noalco was selled in this quart";
+                    VATlowBox.Text = $"No non-alcoholic drinks were sold in this quater";
+                }
+                if (alcoholic == 0)
+                {
+                    VAThighBox.Text = $"No alcoholic drinks were sold in this quater";
                 }
                 if (nonAlcoholic == 0 && alcoholic == 0)
                 {
-                    TotalVATBox.Text = $"No vat has to be payed";
+                    TotalVATBox.Text = $"No VAT to be payed";
                 }
-                // verify with rubrics: 
-                /*
-                The VAT calculation is shown immediately after the menu button has been loaded. - 1
-                The report The report looks as the example given in the assignment. - 1
-                The query does not use SELECT * FROM. Once the date is changed (quarter and year selector), the rest of the screen
-                is automatically recalculated without the Form having to be reloaded. - 1
-                The application either does not allow the selection of invalid dates/periods or gives the user feedback if they have
-                chosen an invalid date and/or period. All figures are preceded by the euro symbol (€) and are rounded off to two
-                decimal places. All monetary amounts use periods (.) for decimals and commas (.) for thousands. The dates used are
-                displayed in order of size (dd-mm-yyyy). - 1
-                */
             }
             catch (Exception ex)
             {
@@ -86,20 +67,15 @@ namespace SomerenUI
         private DateTime GetQuaterStart(string selectedYear, string quater)
         {
             int year = int.Parse(selectedYear);
-
-            DateTime quarter1Start = new DateTime(year, 01, 01);
-            DateTime quarter2Start = new DateTime(year, 04, 01);
-            DateTime quarter3Start = new DateTime(year, 07, 01);
-            DateTime quarter4Start = new DateTime(year, 10, 01);
-
+            
             if (quater == "Quater 1")
-                return quarter1Start;
+                return new DateTime(year, 01, 01);
             else if (quater == "Quater 2")
-                return quarter2Start;
+                return new DateTime(year, 04, 01);
             else if (quater == "Quater 3")
-                return quarter3Start;
+                return new DateTime(year, 07, 01);
             else
-                return quarter4Start;
+                return new DateTime(year, 10, 01);
         }
 
         private DateTime GetQuaterEnd(string selectedYear, string quater)
@@ -107,19 +83,14 @@ namespace SomerenUI
 
             int year = int.Parse(selectedYear);
 
-            DateTime quarter1End = new DateTime(year, 03, 31);
-            DateTime quarter2End = new DateTime(year, 06, 30);
-            DateTime quarter3End = new DateTime(year, 09, 30);
-            DateTime quarter4End = new DateTime(year, 12, 31);
-
             if (quater == "Quater 1")
-                return quarter1End;
+                return new DateTime(year, 03, 31);
             else if (quater == "Quater 2")
-                return quarter2End;
+                return new DateTime(year, 06, 30);
             else if (quater == "Quater 3")
-                return quarter3End;
+                return new DateTime(year, 09, 30);
             else
-                return quarter4End;
+                return new DateTime(year, 12, 31);
         }
 
         private void FillYearOptions()
@@ -128,6 +99,7 @@ namespace SomerenUI
 
             List<int> years = GetOrderYears();
             years.Sort();
+
             foreach (int year in years)
             {
                 yearBox.Items.Add(year);
@@ -148,22 +120,7 @@ namespace SomerenUI
                 return null;
             }
         }
-
-        private List<Order> GetOrders()
-        {
-            try
-            {
-                OrderService orderService = new OrderService();
-                List<Order> orders = orderService.GetOrders();
-                return orders;
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show("Something went wrong while loading the drinks: " + e.Message);
-                return null;
-            }
-        }
-
+        
         private void yearBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             selectedYear = yearBox.GetItemText(yearBox.SelectedItem);

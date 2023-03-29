@@ -74,11 +74,10 @@ namespace SomerenService
             decimal total = 0;
             foreach (Drink drink in drinks)
             {
-                if (drink.Alcoholic == alcoholic) //no alco
+                if (drink.Alcoholic == alcoholic)
                 {
-                    total += (drink.Vat * drink.Price) / 100;
+                    total += drink.Vat * drink.Price / 100;
                 }
-
             }
             return total;
 
