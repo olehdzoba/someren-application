@@ -49,20 +49,32 @@ namespace SomerenUI
                 decimal alcoholic = drinkService.CaclulatVatInRange(quaterStart, queterEnd, true);
                 decimal nonAlcoholic = drinkService.CaclulatVatInRange(quaterStart, queterEnd, false);
 
-                VAThighBox.Text = $"{alcoholic:0.00}€";
-                VATlowBox.Text = $"{nonAlcoholic:0.00}€";
-                TotalVATBox.Text = $"{alcoholic+nonAlcoholic:0.00}€";
+                VAThighBox.Text = $"{alcoholic:C2}";
+                VATlowBox.Text = $"{nonAlcoholic:C2}";
+                TotalVATBox.Text = $"{alcoholic + nonAlcoholic:C2}";
 
+                if (alcoholic == 0)
+                {
+                    VAThighBox.Text = $"No alco was selled in this quart";
+                }
+                if (nonAlcoholic == 0)
+                {
+                    VATlowBox.Text = $"No noalco was selled in this quart";
+                }
+                if (nonAlcoholic == 0 && alcoholic == 0)
+                {
+                    TotalVATBox.Text = $"No vat has to be payed";
+                }
                 // verify with rubrics: 
                 /*
-                The VAT calculation is shown immediately after the menu button has been loaded.
-                The report The report looks as the example given in the assignment.
+                The VAT calculation is shown immediately after the menu button has been loaded. - 1
+                The report The report looks as the example given in the assignment. - 1
                 The query does not use SELECT * FROM. Once the date is changed (quarter and year selector), the rest of the screen
-                is automatically recalculated without the Form having to be reloaded.
+                is automatically recalculated without the Form having to be reloaded. - 1
                 The application either does not allow the selection of invalid dates/periods or gives the user feedback if they have
                 chosen an invalid date and/or period. All figures are preceded by the euro symbol (€) and are rounded off to two
                 decimal places. All monetary amounts use periods (.) for decimals and commas (.) for thousands. The dates used are
-                displayed in order of size (dd-mm-yyyy).
+                displayed in order of size (dd-mm-yyyy). - 1
                 */
             }
             catch (Exception ex)
@@ -115,6 +127,7 @@ namespace SomerenUI
             yearBox.Items.Clear();
 
             List<int> years = GetOrderYears();
+            years.Sort();
             foreach (int year in years)
             {
                 yearBox.Items.Add(year);
