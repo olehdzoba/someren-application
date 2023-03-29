@@ -18,5 +18,11 @@ namespace SomerenService
             List<Lecturer> lecturers = lecturerDao.GetAll();
             return lecturers;
         }
+
+        public List<Lecturer> GetSupervisors(Activity activity)
+        {
+            List<Lecturer> lecturers = lecturerDao.GetSupervisors(activity);
+            return lecturers;
+        }
     }
 }

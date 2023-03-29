@@ -37,7 +37,6 @@ namespace SomerenService
             drinkDao.Create(drink);
         }
 
-
         public void DeleteDrink(Drink drink)
         {
             drinkDao.Delete(drink);
@@ -68,5 +67,20 @@ namespace SomerenService
                 throw new Exception("VAT is invalid");
         }
 
+        public decimal CaclulatVatInRange(DateTime startTime, DateTime endTime, bool alcoholic = false)
+        {
+            List<Drink> drinks = drinkDao.GetInTimeRange(startTime, endTime);
+        
+            decimal total = 0;
+            foreach (Drink drink in drinks)
+            {
+                if (drink.Alcoholic == alcoholic)
+                {
+                    total += drink.Vat * drink.Price / 100;
+                }
+            }
+            return total;
+
+        }
     }
 }
