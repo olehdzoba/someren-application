@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -27,36 +28,86 @@ namespace SomerenUI
         public void DisplayVAT()
         {
             List<Order> orders = GetOrders();
-            DateTime quaterStart = GetQuaterStart(int.Parse(selectedYear), selectedQuater);
-            DateTime quaterEnd = GetQuaterEnd(int.Parse(selectedYear), selectedQuater);
+            DateTime quaterStart = GetQuaterStart(selectedYear, selectedQuater);
+            DateTime quaterEnd = GetQuaterEnd(selectedYear, selectedQuater);
 
             DisplayQuaterRange(quaterStart, quaterEnd);
-            DisplayVatValues();
-            MessageBox.Show($"Calculation for year: {selectedYear}, and quater: {selectedQuater}!");
+            DisplayVatValues(quaterStart, quaterEnd);
         }
 
         private void DisplayQuaterRange(DateTime quaterStart, DateTime queterEnd)
         {
-            beginOfQuarterBox.Text = quaterStart.ToString();
-            endOfQuarterBox.Text = queterEnd.ToString();
+            beginOfQuarterBox.Text = quaterStart.ToString("dd-MM-yyyy");
+            endOfQuarterBox.Text = queterEnd.ToString("dd-MM-yyyy");
         }
 
-        private void DisplayVatValues()
+        private void DisplayVatValues(DateTime quaterStart, DateTime queterEnd)
         {
-            // here you have to use other sql queries to join orders with drinks
-            // and calcuate all three vat values
+            try
+            {
+                DrinkService drinkService = new DrinkService();
+                decimal alcoholic = drinkService.CaclulatVatInRange(quaterStart, queterEnd, true);
+                decimal nonAlcoholic = drinkService.CaclulatVatInRange(quaterStart, queterEnd, false);
+
+                VAThighBox.Text = $"{alcoholic:0.00}€";
+                VATlowBox.Text = $"{nonAlcoholic:0.00}€";
+                TotalVATBox.Text = $"{alcoholic+nonAlcoholic:0.00}€";
+
+                // verify with rubrics: 
+                /*
+                The VAT calculation is shown immediately after the menu button has been loaded.
+                The report The report looks as the example given in the assignment.
+                The query does not use SELECT * FROM. Once the date is changed (quarter and year selector), the rest of the screen
+                is automatically recalculated without the Form having to be reloaded.
+                The application either does not allow the selection of invalid dates/periods or gives the user feedback if they have
+                chosen an invalid date and/or period. All figures are preceded by the euro symbol (€) and are rounded off to two
+                decimal places. All monetary amounts use periods (.) for decimals and commas (.) for thousands. The dates used are
+                displayed in order of size (dd-mm-yyyy).
+                */
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Something went wrong while calculating VAT: " + ex.Message);
+            }
         }
 
-        private DateTime GetQuaterStart(int year, string quater)
+        private DateTime GetQuaterStart(string selectedYear, string quater)
         {
-            // implement...
-            return new DateTime();
+            int year = int.Parse(selectedYear);
+
+            DateTime quarter1Start = new DateTime(year, 01, 01);
+            DateTime quarter2Start = new DateTime(year, 04, 01);
+            DateTime quarter3Start = new DateTime(year, 07, 01);
+            DateTime quarter4Start = new DateTime(year, 10, 01);
+
+            if (quater == "Quater 1")
+                return quarter1Start;
+            else if (quater == "Quater 2")
+                return quarter2Start;
+            else if (quater == "Quater 3")
+                return quarter3Start;
+            else
+                return quarter4Start;
         }
 
-        private DateTime GetQuaterEnd(int year, string quater)
+        private DateTime GetQuaterEnd(string selectedYear, string quater)
         {
-            // implement...
-            return new DateTime();
+
+            int year = int.Parse(selectedYear);
+
+            DateTime quarter1End = new DateTime(year, 03, 31);
+            DateTime quarter2End = new DateTime(year, 06, 30);
+            DateTime quarter3End = new DateTime(year, 09, 30);
+            DateTime quarter4End = new DateTime(year, 12, 31);
+
+            if (quater == "Quater 1")
+                return quarter1End;
+            else if (quater == "Quater 2")
+                return quarter2End;
+            else if (quater == "Quater 3")
+                return quarter3End;
+            else
+                return quarter4End;
         }
 
         private void FillYearOptions()
