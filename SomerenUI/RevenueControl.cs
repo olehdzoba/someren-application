@@ -31,7 +31,7 @@ namespace SomerenUI
                 return revenueService.GetRevenue(startTime, endTime);
             } catch (Exception e)
             {
-                MessageBox.Show("Something went wrong while loading the rooms: " + e.Message);
+                MessageBox.Show("Something went wrong while calculating the revenue: " + e.Message);
                 return null;
             }
         }
