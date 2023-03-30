@@ -3,19 +3,28 @@ using SomerenModel;
 using System.Windows.Forms;
 using System.Collections.Generic;
 using System;
+using System.Threading;
+using System.Globalization;
 
 namespace SomerenUI
 {
     public partial class SomerenUI : Form
     {
-        private Dictionary<string, UserControl> allControls;
+        private Dictionary<string, UserControl> allControls = new Dictionary<string, UserControl>();
 
         public SomerenUI()
         {
+            CultureInfo culture = new CultureInfo("nl-NL");
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
+
             InitializeComponent();
+            InitializeControls();
+            ShowDashboardControl();
+        }
 
-            allControls = new Dictionary<string, UserControl>();
-
+        private void InitializeControls()
+        {
             allControls["dashboard"] = new DashboardControl();
             allControls["students"] = new StudentsControl();
             allControls["lecturers"] = new LecturersControl();
@@ -23,14 +32,14 @@ namespace SomerenUI
             allControls["rooms"] = new RoomsControl();
             allControls["drinks"] = new DrinksControl();
             allControls["revenue"] = new RevenueControl();
+            allControls["VAT"] = new VATControl();
+            allControls["timetable"] = new TimetableControl();
 
             foreach (UserControl control in allControls.Values)
             {
                 Controls.Add(control);
                 control.Dock = DockStyle.Fill;
             }
-
-            ShowDashboardControl();
         }
 
         private void ShowControl(UserControl control)
@@ -86,8 +95,19 @@ namespace SomerenUI
         private void ShowRevenueControl()
         {
             ShowControl(allControls["revenue"]);
-            RevenueControl revenueControl = (RevenueControl)allControls["revenue"];
-            //revenueControl.DisplayDrinks();
+        }
+
+        private void ShowActivitiesTimetable()
+        {
+            ShowControl(allControls["timetable"]);
+            TimetableControl timetableControl = (TimetableControl)allControls["timetable"];
+            timetableControl.DisplayTimetable();
+        }   
+
+        private void ShowVATControl()
+        {
+            ShowControl(allControls["VAT"]);
+            VATControl vatControl = (VATControl)allControls["VAT"];
         }
 
 
@@ -129,6 +149,16 @@ namespace SomerenUI
         private void revenueToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             ShowRevenueControl();
+        }
+
+        private void vatCalculationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowVATControl();
+        }
+
+        private void timetableToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowActivitiesTimetable();
         }
     }
 }

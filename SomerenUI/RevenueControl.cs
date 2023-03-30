@@ -1,6 +1,14 @@
 ﻿using SomerenModel;
 using SomerenService;
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Globalization;
 
@@ -29,15 +37,15 @@ namespace SomerenUI
         }
 
         private void DatePickerStartDate_ValueChanged(object sender, EventArgs e)
-        {
+            {
             DatePickerEndDate.MinDate = DatePickerStartDate.Value;
-        }
+            }
 
         private void DatePickerEndDate_ValueChanged(object sender, EventArgs e)
-        {
+            {
             DateTime startDate = DatePickerStartDate.Value.Date;
             DateTime endDate = DatePickerEndDate.Value.Date;
-            
+
             Revenue revenue = GetRevenue(startDate, endDate);
             if (revenue == null) return; 
 

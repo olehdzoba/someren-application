@@ -11,16 +11,32 @@ namespace SomerenDAL
     public class LecturerDao : BaseDao
     {
 
-        public List<Lecturer> GetAllLecturers()
+        public List<Lecturer> GetAll()
         {
             string query = "SELECT LecturerNumber, FirstName, LastName, TelephoneNumber, BirthDate FROM Lecturers";
-            SqlParameter[] sqlParameters = new SqlParameter[0];
+            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
+        }
+
+        public List<Lecturer> GetSupervisors(Activity activity)
+        {
+            string query = @"SELECT Lecturers.LecturerNumber, FirstName, LastName, TelephoneNumber, BirthDate
+	                            FROM LecturerActivity 
+		                            JOIN Lecturers ON LecturerActivity.LecturerNumber = Lecturers.LecturerNumber
+		                            JOIN Activities ON LecturerActivity.ActivityID = Activities.ActivityID
+	                            WHERE Activities.ActivityID = @ActivityID";
+
+            SqlParameter[] sqlParameters = new SqlParameter[]
+            {
+                new SqlParameter("@ActivityID", activity.ActivityID)
+            };
+
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
         }
 
         private List<Lecturer> ReadTables(DataTable dataTable)
         {
             List<Lecturer> lecturers = new List<Lecturer>();
+
             foreach (DataRow row in dataTable.Rows)
             {
                 Lecturer lecturer = new Lecturer()
@@ -33,6 +49,7 @@ namespace SomerenDAL
                 };
                 lecturers.Add(lecturer);
             }
+
             return lecturers;
         }
     }

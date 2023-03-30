@@ -43,11 +43,20 @@ namespace SomerenDAL
             }).Rows[0]["TotalCustomers"];
 
             return new Revenue()
-            {
+                {
                 Sales = sales,
                 Turnover = turnover,
                 TotalCustomer = totalCustomer
-            };
+                };
+            }
+            catch (Exception ex)
+            {
+                revenue = new Revenue();
+            }
+
+            return revenue;
+
         }
+
     }
 }

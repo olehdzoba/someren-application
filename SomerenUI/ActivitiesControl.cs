@@ -15,22 +15,23 @@ namespace SomerenUI
 
         public void DisplayActivities()
         {
-            try
-            {
-                List<Activity> activities = GetActivities();
-                RenderActivitiesList(activities);
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show("Something went wrong while loading the activities: " + e.Message);
-            }
+            List<Activity> activities = GetActivities();
+            if (activities != null) RenderActivitiesList(activities);
         }
 
         private List<Activity> GetActivities()
         {
-            ActivityService activityService = new ActivityService();
-            List<Activity> activities = activityService.GetActivities();
-            return activities;
+            try
+            {
+                ActivityService activityService = new ActivityService();
+                List<Activity> activities = activityService.GetActivities();
+                return activities;
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while loading the activities: " + e.Message);
+                return null;
+            }
         }
 
         private void RenderActivitiesList(List<Activity> activities)
@@ -46,7 +47,6 @@ namespace SomerenUI
             foreach (Activity activity in activities)
             {
                 ListViewItem li = new ListViewItem(activity.ActivityID.ToString());
-
 
                 li.SubItems.Add(activity.Title);
                 li.SubItems.Add(activity.StartTime.ToString());
