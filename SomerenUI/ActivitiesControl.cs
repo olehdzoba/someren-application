@@ -37,19 +37,17 @@ namespace SomerenUI
         private void RenderActivitiesList(List<Activity> activities)
         {
 
-            listViewActivities.Clear();
-
-            listViewActivities.View = View.Details;
-            listViewActivities.Columns.Add("Activity ID", 150);
-            listViewActivities.Columns.Add("Title", 200);
-            listViewActivities.Columns.Add("Start Time", 200);
+            listViewActivities.Items.Clear();
 
             foreach (Activity activity in activities)
             {
-                ListViewItem li = new ListViewItem(activity.ActivityID.ToString());
+                ListViewItem li = new ListViewItem(new string[]
+                {
+                    activity.ActivityID.ToString(),
+                    activity.Title,
+                    activity.StartTime.ToString("dd-MM-yyy HH:ss")
+                });
 
-                li.SubItems.Add(activity.Title);
-                li.SubItems.Add(activity.StartTime.ToString());
 
                 li.Tag = activity;
                 listViewActivities.Items.Add(li);

@@ -80,31 +80,21 @@ namespace SomerenUI
         private void RenderDrinksList(List<Drink> drinks)
         {
 
-            listViewDrinks.Clear();
-
-            listViewDrinks.View = View.Details;
-            listViewDrinks.Columns.Add("Drink Id", 150);
-            listViewDrinks.Columns.Add("Title", 150);
-            listViewDrinks.Columns.Add("Alcoholic", 150);
-            listViewDrinks.Columns.Add("Price", 200);
-            listViewDrinks.Columns.Add("Stock Quantity", 200);
-            listViewDrinks.Columns.Add("Stock Status", 200);
-            listViewDrinks.Columns.Add("Items Sold", 100);
-            listViewDrinks.Columns.Add("VAT", 200);
+            listViewDrinks.Items.Clear();
 
             foreach (Drink drink in drinks)
             {
-                ListViewItem li = new ListViewItem(drink.DrinkID.ToString());
-
-                li.SubItems.Add(drink.Title);
-                li.SubItems.Add(drink.Alcoholic ? "Yes" : "No");
-                li.SubItems.Add(drink.Price.ToString("F2"));
-                li.SubItems.Add(drink.StockQuantity.ToString());
-                li.SubItems.Add(drink.StockQuantity < 10 ? drink.StockQuantity == 0 ? "Depleted" : "Stock nearly depleted" : "Stock sufficient");
-
-                // TODO: fix later, feels hacky a little bit
-                li.SubItems.Add(drink.ItemsSold.ToString());
-                li.SubItems.Add(drink.Vat.ToString());
+                ListViewItem li = new ListViewItem(new string[]
+                {
+                    drink.DrinkID.ToString(),
+                    drink.Title,
+                    drink.Alcoholic ? "Yes" : "No",
+                    drink.Price.ToString("F2"),
+                    drink.StockQuantity.ToString(),
+                    drink.StockQuantity < 10 ? drink.StockQuantity == 0 ? "Depleted" : "Stock nearly depleted" : "Stock sufficient",
+                    drink.ItemsSold.ToString(),
+                    drink.Vat.ToString()
+                });
 
                 li.Tag = drink;
                 listViewDrinks.Items.Add(li);
@@ -171,10 +161,9 @@ namespace SomerenUI
             if (listViewDrinks.SelectedItems.Count > 0)
             {
                 Drink drink = (Drink)listViewDrinks.SelectedItems[0].Tag;
-                // TODO: verify if it is required behaviour
-                if (drink.ItemsSold == 0)
+                if (drink.ItemsSold > 0)
                 {
-                    MessageBox.Show("Items have been already sold!");
+                    MessageBox.Show("Cannot delete the item which was previously sold!");
                 } else
                 {
                     DeleteDrink(drink);
@@ -185,11 +174,6 @@ namespace SomerenUI
             {
                 MessageBox.Show("No selected items to delete!");
             }
-        }
-
-        private void pnlDrinks_Paint(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

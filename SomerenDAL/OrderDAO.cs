@@ -10,7 +10,7 @@ namespace SomerenDAL
     {
         public List<Order> GetAll()
         {
-            string query1 = "SELECT OrderID, DrinkID, VoucherID, LecturerNumber, SellDate, Quantity FROM Orders";
+            string query1 = "SELECT OrderID, DrinkID, VoucherID, LecturerNumber, SellDate FROM Orders";
             List<Order> orders = ReadTables(ExecuteSelectQuery(query1, new SqlParameter[0]));
 
             return orders;
@@ -29,7 +29,6 @@ namespace SomerenDAL
                     VoucherID = DBNull.Value.Equals(row["VoucherID"]) ? null : (int)row["VoucherID"],
                     LecturerNumber = DBNull.Value.Equals(row["LecturerNumber"]) ? null : (int)row["LecturerNumber"],
                     SellDate = (DateTime)row["SellDate"],
-                    Quantity = (int)row["Quantity"],
                 };
                 orders.Add(order);
             }
