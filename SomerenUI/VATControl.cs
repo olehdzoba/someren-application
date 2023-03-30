@@ -38,25 +38,22 @@ namespace SomerenUI
                 DrinkService drinkService = new DrinkService();
                 decimal alcoholic = drinkService.CaclulatVatInRange(quaterStart, queterEnd, true);
                 decimal nonAlcoholic = drinkService.CaclulatVatInRange(quaterStart, queterEnd, false);
+                decimal totalVat = nonAlcoholic + alcoholic;
 
-                VATlowBox.Text = $"{Math.Round(nonAlcoholic, 2):C2}";
-                VAThighBox.Text = $"{Math.Round(alcoholic, 2):C2}";
-                decimal totalVat = Math.Round(nonAlcoholic, 2) + Math.Round(alcoholic, 2);
-
-                TotalVATBox.Text = $"{totalVat:C2}";
-
-                if (nonAlcoholic == 0)
-                {
+                if (nonAlcoholic > 0)
+                    VATlowBox.Text = $"{nonAlcoholic:C2}";
+                else
                     VATlowBox.Text = $"No non-alcoholic drinks were sold in this quater";
-                }
-                if (alcoholic == 0)
-                {
+
+                if (alcoholic > 0)
+                    VAThighBox.Text = $"{alcoholic:C2}";
+                else
                     VAThighBox.Text = $"No alcoholic drinks were sold in this quater";
-                }
-                if (nonAlcoholic == 0 && alcoholic == 0)
-                {
+
+                if (nonAlcoholic != 0 || alcoholic != 0)
+                    TotalVATBox.Text = $"{totalVat:C2}";
+                else
                     TotalVATBox.Text = $"No VAT to be payed";
-                }
             }
             catch (Exception ex)
             {
@@ -67,7 +64,7 @@ namespace SomerenUI
         private DateTime GetQuaterStart(string selectedYear, string quater)
         {
             int year = int.Parse(selectedYear);
-            
+
             if (quater == "Quater 1")
                 return new DateTime(year, 01, 01);
             else if (quater == "Quater 2")
@@ -120,7 +117,7 @@ namespace SomerenUI
                 return null;
             }
         }
-        
+
         private void yearBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             selectedYear = yearBox.GetItemText(yearBox.SelectedItem);
