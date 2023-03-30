@@ -27,14 +27,20 @@ namespace SomerenDAL
 	                                JOIN Vouchers ON Vouchers.VoucherID = Orders.VoucherID
                                 WHERE Orders.SellDate BETWEEN @StartDate AND @EndDate";
 
-            SqlParameter[] sqlParameters = new SqlParameter[] {
+            int sales = (int)ExecuteSelectQuery(query1, new SqlParameter[] {
                 new SqlParameter("@StartDate", startDate),
                 new SqlParameter("@EndDate", endDate)
-            };
+            }).Rows[0]["Sales"];
 
-            int sales = (int)ExecuteSelectQuery(query2, sqlParameters).Rows[0]["Sales"];
-            decimal turnover = (decimal)ExecuteSelectQuery(query1, sqlParameters).Rows[0]["Turnover"];
-            int totalCustomer = (int)ExecuteSelectQuery(query3, sqlParameters).Rows[0]["TotalCustomers"];
+            decimal turnover = (decimal)ExecuteSelectQuery(query2, new SqlParameter[] {
+                new SqlParameter("@StartDate", startDate),
+                new SqlParameter("@EndDate", endDate)
+            }).Rows[0]["Turnover"];
+            
+            int totalCustomer = (int)ExecuteSelectQuery(query3, new SqlParameter[] {
+                new SqlParameter("@StartDate", startDate),
+                new SqlParameter("@EndDate", endDate)
+            }).Rows[0]["TotalCustomers"];
 
             return new Revenue()
             {
