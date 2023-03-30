@@ -8,47 +8,39 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
 using System.Runtime.CompilerServices;
+using System.Threading;
 
 namespace SomerenDAL
 {
     public class DrinkDao : BaseDao
     {
-        public List<Drink> GetAllDrinks()
+        public List<Drink> GetAll(bool sorted = true)
         {
-            string query1 = "SELECT DrinkID, Title, Alcoholic, Price, StockQuantity, VAT FROM Drinks";
-            List<Drink> drinks = ReadDrinksTable(ExecuteSelectQuery(query1, new SqlParameter[0]));
-
-            string query2 = @"SELECT Drinks.DrinkID, COUNT(*) AS ItemsSold
-                                FROM Orders
-	                                JOIN Drinks ON Drinks.DrinkID = Orders.DrinkID
-                                GROUP BY Drinks.DrinkID";
-
-            Dictionary<int, int> itemsSold = ReadItemsSold(ExecuteSelectQuery(query2, new SqlParameter[0]));
-
-            foreach (Drink drink in drinks)
+            string query;
+            if (sorted)
             {
-                if (itemsSold.ContainsKey(drink.DrinkID))
-                {
-                    drink.ItemsSold = itemsSold[drink.DrinkID];
-                } else
-                {
-                    drink.ItemsSold = 0;
-                }
+                query = "SELECT DrinkID, Title, Alcoholic, Price, StockQuantity, VAT FROM Drinks ORDER BY Title";
             }
+            else
+            {
+                query = "SELECT DrinkID, Title, Alcoholic, Price, StockQuantity, VAT FROM Drinks";
+            }   
 
+            List<Drink> drinks = ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
+            FillItemsSold(drinks);
             return drinks;
         }
 
-        public void CreateNew(string title, bool alcoholic, decimal price, int stockQuantity, int vat)
+        public void Create(Drink drink)
         {
             string query = @"INSERT INTO Drinks (Title, Alcoholic, Price, StockQuantity, VAT)
                                 VALUES (@Title, @Alcoholic, @Price, @StockQuantity, @VAT)";
             SqlParameter[] sqlParameters = new SqlParameter[] {
-                new SqlParameter("@Title", title),
-                new SqlParameter("@Alcoholic", alcoholic ? 1 : 0),
-                new SqlParameter("@Price", price),
-                new SqlParameter("@StockQuantity", stockQuantity),
-                new SqlParameter("@VAT", vat),
+                new SqlParameter("@Title", drink.Title),
+                new SqlParameter("@Alcoholic", drink.Alcoholic ? 1 : 0),
+                new SqlParameter("@Price", drink.Price),
+                new SqlParameter("@StockQuantity", drink.StockQuantity),
+                new SqlParameter("@VAT", drink.Vat),
             };
 
             ExecuteEditQuery(query, sqlParameters);
@@ -72,40 +64,84 @@ namespace SomerenDAL
             ExecuteEditQuery(query, sqlParameters);
         }
 
-        public void DeleteById(int id)
+        public void Update(Drink drink)
+        {
+            UpdateById(drink.DrinkID, drink.Title, drink.Alcoholic, drink.Price, drink.StockQuantity, drink.Vat);
+        }
+
+        public void Delete(Drink drink)
         {
             string query = "DELETE FROM Drinks WHERE DrinkID = @Id";
-            SqlParameter[] sqlParameters = new SqlParameter[] { new SqlParameter("@Id", id) };
+            SqlParameter[] sqlParameters = new SqlParameter[] { new SqlParameter("@Id", drink.DrinkID) };
             ExecuteEditQuery(query, sqlParameters);
         }
 
-        private List<Drink> ReadDrinksTable(DataTable dataTable)
+        public List<Drink> GetInTimeRange(DateTime startTime, DateTime endTime)
+        {
+            string query = @"SELECT Drinks.DrinkID, Title, Alcoholic, Price, StockQuantity, VAT 
+                                FROM Drinks
+	                                JOIN Orders ON Drinks.DrinkID = Orders.DrinkID
+	                                WHERE Orders.SellDate BETWEEN @StartTime AND @EndTime";
+
+            SqlParameter[] sqlParameters = new SqlParameter[]
+            {
+                new SqlParameter("@StartTime", startTime),
+                new SqlParameter("@EndTime", endTime)
+            };
+
+            List<Drink> drinks = ReadTables(ExecuteSelectQuery(query, sqlParameters));
+            FillItemsSold(drinks);
+
+            return drinks;
+        }
+
+        private void FillItemsSold(List<Drink> drinks)
+        {
+            string query = @"SELECT Drinks.DrinkID, SUM(Orders.Quantity) AS ItemsSold
+                                FROM Orders
+	                                JOIN Drinks ON Drinks.DrinkID = Orders.DrinkID
+                                GROUP BY Drinks.DrinkID";
+
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[0]);
+            Dictionary<int, int> itemsSold = new Dictionary<int, int>();
+            
+            foreach (DataRow row in dataTable.Rows)
+            {
+                itemsSold[(int)row["DrinkID"]] = (int)row["ItemsSold"];
+            }
+
+            foreach (Drink drink in drinks)
+            {
+                if (itemsSold.ContainsKey(drink.DrinkID))
+                {
+                    drink.ItemsSold = itemsSold[drink.DrinkID];
+                }
+                else
+                {
+                    drink.ItemsSold = 0;
+                }
+            }
+        }
+
+        private List<Drink> ReadTables(DataTable dataTable)
         {
             List<Drink> drinks = new List<Drink>();
+
             foreach (DataRow row in dataTable.Rows)
             {
                 Drink drink = new Drink()
                 {
                     DrinkID = (int)row["DrinkID"],
                     Title = (string)row["Title"],
-                    IsAlcoholic = (bool)row["Alcoholic"],
+                    Alcoholic = (bool)row["Alcoholic"],
                     Price = (decimal)row["Price"],
                     StockQuantity = (int)row["StockQuantity"],
                     Vat = (int)row["VAT"],
                 };
                 drinks.Add(drink);
             }
+            
             return drinks;
-        }
-
-        private Dictionary<int, int> ReadItemsSold(DataTable dataTable)
-        {
-            Dictionary<int, int> itemsSold = new Dictionary<int, int>();
-            foreach (DataRow row in dataTable.Rows)
-            {
-                itemsSold[(int)row["DrinkID"]] = (int)row["ItemsSold"];
-            }
-            return itemsSold;
         }
     }
 }

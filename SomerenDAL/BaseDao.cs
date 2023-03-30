@@ -2,18 +2,18 @@
 using System.Data.SqlClient;
 using System.Configuration;
 using System.Data;
-using System.Configuration;
+
 
 namespace SomerenDAL
 {
     public abstract class BaseDao
     {
         private SqlDataAdapter adapter;
-        private SqlConnection conn;
+        private SqlConnection connection;
 
         public BaseDao()
         {
-            conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SomerenDatabase"].ConnectionString);
+            connection = new SqlConnection(ConfigurationManager.ConnectionStrings["SomerenDatabase"].ConnectionString);
             adapter = new SqlDataAdapter();
         }
 
@@ -21,47 +21,24 @@ namespace SomerenDAL
         {
             try
             {
-                if (conn.State == ConnectionState.Closed || conn.State == ConnectionState.Broken)
+                if (connection.State == ConnectionState.Closed || connection.State == ConnectionState.Broken)
                 {
-                    conn.Open();
+                    connection.Open();
                 }
             }
-            catch (Exception e)
+            catch
             {
-                //Print.ErrorLog(e);
+                // TODO: handle error here
                 throw;
             }
-            return conn;
+            return connection;
         }
 
         private void CloseConnection()
         {
-            conn.Close();
+            connection.Close();
         }
 
-        /* For Insert/Update/Delete Queries with transaction */
-        protected void ExecuteEditTranQuery(string query, SqlParameter[] sqlParameters, SqlTransaction sqlTransaction)
-        {
-            SqlCommand command = new SqlCommand(query, conn, sqlTransaction);
-
-            try
-            {
-                command.Parameters.AddRange(sqlParameters);
-                adapter.InsertCommand = command;
-                command.ExecuteNonQuery();
-            }
-            catch (Exception e)
-            {
-                //Print.ErrorLog(e);
-                throw;
-            }
-            finally
-            {
-                CloseConnection();
-            }
-        }
-
-        /* For Insert/Update/Delete Queries */
         protected void ExecuteEditQuery(string query, SqlParameter[] sqlParameters)
         {
             SqlCommand command = new SqlCommand();
@@ -74,9 +51,9 @@ namespace SomerenDAL
                 adapter.InsertCommand = command;
                 command.ExecuteNonQuery();
             }
-            catch (SqlException e)
+            catch
             {
-                // Print.ErrorLog(e);
+                // TODO: handle error here
                 throw;
             }
             finally
@@ -85,7 +62,6 @@ namespace SomerenDAL
             }
         }
 
-        /* For Select Queries */
         protected DataTable ExecuteSelectQuery(string query, params SqlParameter[] sqlParameters)
         {
             SqlCommand command = new SqlCommand();
@@ -102,9 +78,9 @@ namespace SomerenDAL
                 adapter.Fill(dataSet);
                 dataTable = dataSet.Tables[0];
             }
-            catch (SqlException e)
+            catch 
             {
-                // Print.ErrorLog(e);
+                // TODO: handle error here
                 throw;
             }
             finally

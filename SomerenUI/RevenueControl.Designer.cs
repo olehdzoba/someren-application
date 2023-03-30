@@ -88,6 +88,17 @@
             label4.TabIndex = 14;
             label4.Text = "Start Date";
             // 
+            // buttonGetRevenue
+            // 
+            this.buttonGetRevenue.Location = new System.Drawing.Point(47, 175);
+            this.buttonGetRevenue.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.buttonGetRevenue.Name = "buttonGetRevenue";
+            this.buttonGetRevenue.Size = new System.Drawing.Size(82, 22);
+            this.buttonGetRevenue.TabIndex = 13;
+            this.buttonGetRevenue.Text = "Generate";
+            this.buttonGetRevenue.UseVisualStyleBackColor = true;
+            this.buttonGetRevenue.Click += new System.EventHandler(this.buttonGetRevenue_Click);
+            // 
             // DisplayNumberpeople
             // 
             DisplayNumberpeople.AutoSize = true;
@@ -223,6 +234,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button buttonGetRevenue;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
     }

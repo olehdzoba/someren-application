@@ -28,6 +28,22 @@ Solaiman Hossain was responsible for the part C. He created the rooms panel with
 Part D
 Rienat Zhuravlov was responsible for the part D. He created the activities panel with all required functionalities.
 
+Assignment 3
+
+Assignment 3 did not include any group part and contained only individual parts.
+
+Part A
+Oleh Dzoba was responsible for the part A. He created the drinks supplies panel with all required functionalities.
+
+Part B
+Abdullah Ba Abbad was responsible for the part B. He did not deliver his part on time.
+
+Part C
+Solaiman Hossain was responsible for the part C. He delivered his part of the assignment.
+
+Part D
+Rienat Zhuravlov was responsible for the part D. He delivered his part of the assignment.
+
 Footnote:
-Required functionalities are described in the manual to the assignment 2
+Required functionalities are described in the appropriate manuals for each assignment.
 Oleh Dzoba was responsible for coordinating team work and submitting the assignment on time.

@@ -12,14 +12,14 @@ namespace SomerenModel
 
         public string Title { get; set; }
 
-        public bool IsAlcoholic { get; set; }
+        public bool Alcoholic { get; set; }
 
         public decimal Price { get; set; }
 
         public int StockQuantity { get; set; }
         
-        public int Vat { get; set; }
-
         public int ItemsSold { get; set; }
+
+        public int Vat { get; set; }
     }
 }

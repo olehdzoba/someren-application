@@ -8,11 +8,10 @@ namespace SomerenDAL
 {
     public class StudentDao : BaseDao
     {
-        public List<Student> GetAllStudents()
+        public List<Student> GetAll()
         {
             string query = "SELECT StudentNumber, FirstName, LastName, TelephoneNumber, Class FROM Students";
-            SqlParameter[] sqlParameters = new SqlParameter[0];
-            return ReadTables(ExecuteSelectQuery(query, sqlParameters));
+            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
         private List<Student> ReadTables(DataTable dataTable)
@@ -32,6 +31,7 @@ namespace SomerenDAL
 
                 students.Add(student);
             }
+
             return students;
         }
     }

@@ -8,11 +8,10 @@ namespace SomerenDAL
 {
     public class RoomDao : BaseDao
     {
-        public List<Room> GetAllRoom()
+        public List<Room> GetAll()
         {
             string query = "SELECT RoomID, RoomNumber, Floor, Building, Capacity FROM Rooms";
-            SqlParameter[] sqlParameters = new SqlParameter[0];
-            return ReadTables(ExecuteSelectQuery(query, sqlParameters));
+            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
         private List<Room> ReadTables(DataTable dataTable)
@@ -23,8 +22,8 @@ namespace SomerenDAL
             {
                 Room room = new Room()
                 {
-                    Id = (int)dr["RoomID"],
-                    Number = (int)dr["RoomNumber"],
+                    RoomID = (int)dr["RoomID"],
+                    RoomNumber = (int)dr["RoomNumber"],
                     Capacity = (int)dr["Capacity"],
                     Floor = (int)dr["Floor"],
                     Building = (string)dr["Building"]
@@ -32,6 +31,7 @@ namespace SomerenDAL
 
                 rooms.Add(room);
             }
+
             return rooms;
         }
     }

@@ -11,17 +11,16 @@ namespace SomerenDAL
 {
     public class ActivityDao : BaseDao
     {
-        public List<Activity> GetAllActivities()
+        public List<Activity> GetAll()
         {
-            string query = "SELECT ActivityID, Title, StartTime FROM Activities";
-            SqlParameter[] sqlParameters = new SqlParameter[0];
-            return ReadTables(ExecuteSelectQuery(query, sqlParameters));
+            string query = "SELECT ActivityID, Title, StartTime FROM Activities ORDER BY StartTime";
+            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
         private List<Activity> ReadTables(DataTable dataTable)
         {
             List<Activity> activities = new List<Activity>();
-
+            
             foreach (DataRow dr in dataTable.Rows)
             {
                 Activity activity = new Activity()
@@ -33,6 +32,7 @@ namespace SomerenDAL
 
                 activities.Add(activity);
             }
+            
             return activities;
         }
     }
