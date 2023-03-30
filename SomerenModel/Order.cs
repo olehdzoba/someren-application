@@ -14,8 +14,5 @@ namespace SomerenModel
         public int? VoucherID { get; set; }
         public int? LecturerNumber { get; set; }
         public DateTime SellDate { get; set; }
-        public int Quantity { get; set; }
-
-        
     }
 }

@@ -36,23 +36,19 @@ namespace SomerenUI
 
         private void RenderRoomsList(List<Room> rooms)
         {
-            listViewRooms.Clear();
-
-            listViewRooms.View = View.Details;
-            listViewRooms.Columns.Add("Room ID", 100);
-            listViewRooms.Columns.Add("Room Number", 100);
-            listViewRooms.Columns.Add("Floor", 100);
-            listViewRooms.Columns.Add("Building", 200);
-            listViewRooms.Columns.Add("Capacity", 100);
+            listViewRooms.Items.Clear();
 
             foreach (var room in rooms)
             {
 
-                ListViewItem li = new ListViewItem(room.RoomID.ToString());
-                li.SubItems.Add(room.RoomNumber.ToString());
-                li.SubItems.Add(room.Floor.ToString());
-                li.SubItems.Add(room.Building.ToString());
-                li.SubItems.Add(room.Capacity.ToString());
+                ListViewItem li = new ListViewItem(new string[]
+                {
+                    room.RoomID.ToString(),
+                    room.RoomNumber.ToString(),
+                    room.Floor.ToString(),
+                    room.Building.ToString(),
+                    room.Capacity.ToString()
+                });
 
                 li.Tag = room;
                 listViewRooms.Items.Add(li);
