@@ -28,7 +28,6 @@ namespace SomerenDAL
             }
             catch
             {
-                // TODO: handle error here
                 throw;
             }
             return connection;
@@ -53,7 +52,6 @@ namespace SomerenDAL
             }
             catch
             {
-                // TODO: handle error here
                 throw;
             }
             finally
@@ -80,7 +78,6 @@ namespace SomerenDAL
             }
             catch 
             {
-                // TODO: handle error here
                 throw;
             }
             finally
