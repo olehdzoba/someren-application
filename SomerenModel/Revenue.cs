@@ -8,8 +8,8 @@ namespace SomerenModel
 {
     public class Revenue
     {
-        public decimal TotalSales { get; set; }
-        public decimal TurnOver { get; set; }
+        public int Sales { get; set; }
+        public decimal Turnover { get; set; }
         public int TotalCustomer { get; set; }
     }
 
