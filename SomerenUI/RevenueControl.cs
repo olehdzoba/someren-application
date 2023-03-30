@@ -34,8 +34,8 @@ namespace SomerenUI
             var data = new RevenueService().GetRevenue(startDate, endDate);
             var culture = new CultureInfo("nl-NL");
 
-            displayTotalsales.Text = data.TotalSales.ToString();
-            DisplayTurnover.Text = data.TurnOver.ToString("C", culture);
+            displayTotalsales.Text = data.Sales.ToString();
+            DisplayTurnover.Text = data.Turnover.ToString("C", culture);
             DisplayNumberpeople.Text = data.TotalCustomer.ToString();
         }
     }
