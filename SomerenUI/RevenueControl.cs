@@ -1,14 +1,8 @@
-﻿using SomerenService;
+﻿using SomerenModel;
+using SomerenService;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Globalization;
 
 namespace SomerenUI
 {
@@ -21,6 +15,19 @@ namespace SomerenUI
             DatePickerEndDate.MaxDate = DateTime.Now;
         }
 
+        private Revenue GetRevenue(DateTime startTime, DateTime endTime)
+        {
+            try
+            {
+                RevenueService revenueService = new RevenueService();
+                return revenueService.GetRevenue(startTime, endTime);
+            } catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while loading the rooms: " + e.Message);
+                return null;
+            }
+        }
+
         private void DatePickerStartDate_ValueChanged(object sender, EventArgs e)
         {
             DatePickerEndDate.MinDate = DatePickerStartDate.Value;
@@ -30,13 +37,13 @@ namespace SomerenUI
         {
             DateTime startDate = DatePickerStartDate.Value.Date;
             DateTime endDate = DatePickerEndDate.Value.Date;
+            
+            Revenue revenue = GetRevenue(startDate, endDate);
+            if (revenue == null) return; 
 
-            var data = new RevenueService().GetRevenue(startDate, endDate);
-            var culture = new CultureInfo("nl-NL");
-
-            displayTotalsales.Text = data.Sales.ToString();
-            DisplayTurnover.Text = data.Turnover.ToString("C", culture);
-            DisplayNumberpeople.Text = data.TotalCustomer.ToString();
+            displayTotalsales.Text = revenue.Sales.ToString();
+            DisplayTurnover.Text = revenue.Turnover.ToString("C2", CultureInfo.CurrentCulture);
+            DisplayNumberpeople.Text = revenue.TotalCustomer.ToString();
         }
     }
 }
