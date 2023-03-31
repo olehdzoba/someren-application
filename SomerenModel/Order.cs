@@ -9,13 +9,8 @@ namespace SomerenModel
     public class Order
     {
         public int OrderID { get; set; }
-
         public int DrinkID { get; set; }
-        public int? VoucherID { get; set; }
-        public int? LecturerNumber { get; set; }
+        public int StudentNumber { get; set; }
         public DateTime SellDate { get; set; }
-        public int Quantity { get; set; }
-
-        
     }
 }

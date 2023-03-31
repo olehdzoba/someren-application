@@ -32,6 +32,9 @@
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.listViewActivities = new System.Windows.Forms.ListView();
             this.label2 = new System.Windows.Forms.Label();
+            this.activityIdHeader = new System.Windows.Forms.ColumnHeader();
+            this.activityTitleHeader = new System.Windows.Forms.ColumnHeader();
+            this.activityStartTimeHeader = new System.Windows.Forms.ColumnHeader();
             this.pnlActivities.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
@@ -60,12 +63,17 @@
             // 
             // listViewActivities
             // 
+            this.listViewActivities.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.activityIdHeader,
+            this.activityTitleHeader,
+            this.activityStartTimeHeader});
             this.listViewActivities.Location = new System.Drawing.Point(18, 56);
             this.listViewActivities.Margin = new System.Windows.Forms.Padding(4);
             this.listViewActivities.Name = "listViewActivities";
             this.listViewActivities.Size = new System.Drawing.Size(875, 408);
             this.listViewActivities.TabIndex = 1;
             this.listViewActivities.UseCompatibleStateImageBehavior = false;
+            this.listViewActivities.View = System.Windows.Forms.View.Details;
             // 
             // label2
             // 
@@ -77,6 +85,21 @@
             this.label2.Size = new System.Drawing.Size(135, 41);
             this.label2.TabIndex = 0;
             this.label2.Text = "Activities";
+            // 
+            // activityIdHeader
+            // 
+            this.activityIdHeader.Text = "Activity ID";
+            this.activityIdHeader.Width = 100;
+            // 
+            // activityTitleHeader
+            // 
+            this.activityTitleHeader.Text = "Title";
+            this.activityTitleHeader.Width = 160;
+            // 
+            // activityStartTimeHeader
+            // 
+            this.activityStartTimeHeader.Text = "Start Time";
+            this.activityStartTimeHeader.Width = 140;
             // 
             // ActivitiesControl
             // 
@@ -99,5 +122,8 @@
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.ListView listViewActivities;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.ColumnHeader activityIdHeader;
+        private System.Windows.Forms.ColumnHeader activityTitleHeader;
+        private System.Windows.Forms.ColumnHeader activityStartTimeHeader;
     }
 }

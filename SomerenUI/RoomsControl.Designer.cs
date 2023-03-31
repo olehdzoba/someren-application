@@ -32,6 +32,11 @@
             this.pictureBoxRoom = new System.Windows.Forms.PictureBox();
             this.listViewRooms = new System.Windows.Forms.ListView();
             this.lvlRooms = new System.Windows.Forms.Label();
+            this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader4 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader5 = new System.Windows.Forms.ColumnHeader();
             this.pnlRooms.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxRoom)).BeginInit();
             this.SuspendLayout();
@@ -60,6 +65,12 @@
             // 
             // listViewRooms
             // 
+            this.listViewRooms.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader1,
+            this.columnHeader2,
+            this.columnHeader3,
+            this.columnHeader4,
+            this.columnHeader5});
             this.listViewRooms.Location = new System.Drawing.Point(18, 56);
             this.listViewRooms.Margin = new System.Windows.Forms.Padding(4);
             this.listViewRooms.Name = "listViewRooms";
@@ -78,6 +89,31 @@
             this.lvlRooms.Size = new System.Drawing.Size(110, 41);
             this.lvlRooms.TabIndex = 0;
             this.lvlRooms.Text = "Rooms";
+            // 
+            // columnHeader1
+            // 
+            this.columnHeader1.Text = "Room ID";
+            this.columnHeader1.Width = 100;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "Room Number";
+            this.columnHeader2.Width = 140;
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "Floor";
+            this.columnHeader3.Width = 80;
+            // 
+            // columnHeader4
+            // 
+            this.columnHeader4.Text = "Building";
+            this.columnHeader4.Width = 100;
+            // 
+            // columnHeader5
+            // 
+            this.columnHeader5.Text = "Capacity";
+            this.columnHeader5.Width = 100;
             // 
             // RoomsControl
             // 
@@ -100,5 +136,10 @@
         private System.Windows.Forms.PictureBox pictureBoxRoom;
         private System.Windows.Forms.ListView listViewRooms;
         private System.Windows.Forms.Label lvlRooms;
+        private System.Windows.Forms.ColumnHeader columnHeader1;
+        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader columnHeader3;
+        private System.Windows.Forms.ColumnHeader columnHeader4;
+        private System.Windows.Forms.ColumnHeader columnHeader5;
     }
 }

@@ -59,7 +59,7 @@
             this.activitiesListView.Location = new System.Drawing.Point(17, 44);
             this.activitiesListView.MultiSelect = false;
             this.activitiesListView.Name = "activitiesListView";
-            this.activitiesListView.Size = new System.Drawing.Size(577, 396);
+            this.activitiesListView.Size = new System.Drawing.Size(577, 355);
             this.activitiesListView.TabIndex = 1;
             this.activitiesListView.UseCompatibleStateImageBehavior = false;
             this.activitiesListView.View = System.Windows.Forms.View.Details;
@@ -86,7 +86,7 @@
             this.pnlDay.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlDay.Location = new System.Drawing.Point(0, 0);
             this.pnlDay.Name = "pnlDay";
-            this.pnlDay.Size = new System.Drawing.Size(605, 454);
+            this.pnlDay.Size = new System.Drawing.Size(605, 414);
             this.pnlDay.TabIndex = 2;
             // 
             // pnlNoActivities
@@ -96,7 +96,7 @@
             this.pnlNoActivities.Controls.Add(this.noActivitiesLabel);
             this.pnlNoActivities.Location = new System.Drawing.Point(17, 41);
             this.pnlNoActivities.Name = "pnlNoActivities";
-            this.pnlNoActivities.Size = new System.Drawing.Size(577, 399);
+            this.pnlNoActivities.Size = new System.Drawing.Size(577, 358);
             this.pnlNoActivities.TabIndex = 2;
             // 
             // noActivitiesLabel
@@ -112,11 +112,11 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.pnlDay);
             this.Controls.Add(this.pnlNoActivities);
+            this.Controls.Add(this.pnlDay);
             this.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
             this.Name = "TimetableDayPanel";
-            this.Size = new System.Drawing.Size(605, 460);
+            this.Size = new System.Drawing.Size(605, 413);
             this.pnlDay.ResumeLayout(false);
             this.pnlDay.PerformLayout();
             this.pnlNoActivities.ResumeLayout(false);

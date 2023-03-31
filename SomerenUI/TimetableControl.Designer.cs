@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.pnlTimetable = new System.Windows.Forms.Panel();
+            this.nextWeekButton = new System.Windows.Forms.Button();
+            this.previousWeekButton = new System.Windows.Forms.Button();
             this.daysFlowLayoutPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.pictureBoxTimetable = new System.Windows.Forms.PictureBox();
             this.timetableLabel = new System.Windows.Forms.Label();
@@ -39,6 +41,8 @@
             // pnlTimetable
             // 
             this.pnlTimetable.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.pnlTimetable.Controls.Add(this.nextWeekButton);
+            this.pnlTimetable.Controls.Add(this.previousWeekButton);
             this.pnlTimetable.Controls.Add(this.daysFlowLayoutPanel);
             this.pnlTimetable.Controls.Add(this.pictureBoxTimetable);
             this.pnlTimetable.Controls.Add(this.timetableLabel);
@@ -48,6 +52,26 @@
             this.pnlTimetable.Size = new System.Drawing.Size(1070, 620);
             this.pnlTimetable.TabIndex = 6;
             // 
+            // nextWeekButton
+            // 
+            this.nextWeekButton.Location = new System.Drawing.Point(732, 566);
+            this.nextWeekButton.Name = "nextWeekButton";
+            this.nextWeekButton.Size = new System.Drawing.Size(163, 29);
+            this.nextWeekButton.TabIndex = 5;
+            this.nextWeekButton.Text = "Next week >>";
+            this.nextWeekButton.UseVisualStyleBackColor = true;
+            this.nextWeekButton.Click += new System.EventHandler(this.nextWeekButton_Click);
+            // 
+            // previousWeekButton
+            // 
+            this.previousWeekButton.Location = new System.Drawing.Point(15, 566);
+            this.previousWeekButton.Name = "previousWeekButton";
+            this.previousWeekButton.Size = new System.Drawing.Size(163, 29);
+            this.previousWeekButton.TabIndex = 4;
+            this.previousWeekButton.Text = "<< Previous week";
+            this.previousWeekButton.UseVisualStyleBackColor = true;
+            this.previousWeekButton.Click += new System.EventHandler(this.previousWeekButton_Click);
+            // 
             // daysFlowLayoutPanel
             // 
             this.daysFlowLayoutPanel.AutoScroll = true;
@@ -55,7 +79,7 @@
             this.daysFlowLayoutPanel.Location = new System.Drawing.Point(15, 67);
             this.daysFlowLayoutPanel.Name = "daysFlowLayoutPanel";
             this.daysFlowLayoutPanel.Padding = new System.Windows.Forms.Padding(15);
-            this.daysFlowLayoutPanel.Size = new System.Drawing.Size(880, 516);
+            this.daysFlowLayoutPanel.Size = new System.Drawing.Size(880, 470);
             this.daysFlowLayoutPanel.TabIndex = 3;
             this.daysFlowLayoutPanel.WrapContents = false;
             // 
@@ -101,5 +125,7 @@
         private System.Windows.Forms.PictureBox pictureBoxTimetable;
         private System.Windows.Forms.Label timetableLabel;
         private System.Windows.Forms.FlowLayoutPanel daysFlowLayoutPanel;
+        private System.Windows.Forms.Button nextWeekButton;
+        private System.Windows.Forms.Button previousWeekButton;
     }
 }

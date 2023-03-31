@@ -43,25 +43,19 @@ namespace SomerenUI
 
         private void RenderLecturersList(List<Lecturer> lecturers)
         {
-
-            listViewLecturers.Clear();
-
-            listViewLecturers.View = View.Details;
-            listViewLecturers.Columns.Add("Lecturer Number", 150);
-            listViewLecturers.Columns.Add("First Name", 150);
-            listViewLecturers.Columns.Add("Last Name", 150);
-            listViewLecturers.Columns.Add("Telephone Number", 200);
-            listViewLecturers.Columns.Add("Birth Date", 200);
-
+            listViewLecturers.Items.Clear();
+            
             foreach (Lecturer lecturer in lecturers)
             {
-                ListViewItem li = new ListViewItem(lecturer.LecturerNumber.ToString());
+                ListViewItem li = new ListViewItem(new string[]
+                {
+                    lecturer.LecturerNumber.ToString(),
+                    lecturer.FirstName,
+                    lecturer.LastName,
+                    lecturer.TelephoneNumber,
+                    lecturer.BirthDate.ToString("dd-MM-yyyy")
+                });
 
-
-                li.SubItems.Add(lecturer.FirstName);
-                li.SubItems.Add(lecturer.LastName);
-                li.SubItems.Add(lecturer.TelephoneNumber);
-                li.SubItems.Add(lecturer.BirthDate.ToString());
                 li.Tag = lecturer;
                 listViewLecturers.Items.Add(li);
             }
