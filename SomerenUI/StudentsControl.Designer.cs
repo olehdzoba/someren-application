@@ -42,28 +42,29 @@
             this.pnlStudents.Controls.Add(this.pictureBoxStudents);
             this.pnlStudents.Controls.Add(this.listViewStudents);
             this.pnlStudents.Controls.Add(this.studentsLabel);
-            this.pnlStudents.Location = new System.Drawing.Point(12, 17);
-            this.pnlStudents.Margin = new System.Windows.Forms.Padding(4);
+            this.pnlStudents.Location = new System.Drawing.Point(15, 21);
+            this.pnlStudents.Margin = new System.Windows.Forms.Padding(5);
             this.pnlStudents.Name = "pnlStudents";
-            this.pnlStudents.Size = new System.Drawing.Size(1070, 620);
+            this.pnlStudents.Size = new System.Drawing.Size(1338, 775);
             this.pnlStudents.TabIndex = 3;
+            this.pnlStudents.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlStudents_Paint);
             // 
             // pictureBoxStudents
             // 
             this.pictureBoxStudents.Image = global::SomerenUI.Properties.Resources.someren;
-            this.pictureBoxStudents.Location = new System.Drawing.Point(920, 0);
-            this.pictureBoxStudents.Margin = new System.Windows.Forms.Padding(4);
+            this.pictureBoxStudents.Location = new System.Drawing.Point(1150, 0);
+            this.pictureBoxStudents.Margin = new System.Windows.Forms.Padding(5);
             this.pictureBoxStudents.Name = "pictureBoxStudents";
-            this.pictureBoxStudents.Size = new System.Drawing.Size(148, 164);
+            this.pictureBoxStudents.Size = new System.Drawing.Size(185, 205);
             this.pictureBoxStudents.TabIndex = 2;
             this.pictureBoxStudents.TabStop = false;
             // 
             // listViewStudents
             // 
-            this.listViewStudents.Location = new System.Drawing.Point(18, 56);
-            this.listViewStudents.Margin = new System.Windows.Forms.Padding(4);
+            this.listViewStudents.Location = new System.Drawing.Point(128, 151);
+            this.listViewStudents.Margin = new System.Windows.Forms.Padding(5);
             this.listViewStudents.Name = "listViewStudents";
-            this.listViewStudents.Size = new System.Drawing.Size(875, 408);
+            this.listViewStudents.Size = new System.Drawing.Size(987, 428);
             this.listViewStudents.TabIndex = 1;
             this.listViewStudents.UseCompatibleStateImageBehavior = false;
             this.listViewStudents.View = System.Windows.Forms.View.Details;
@@ -72,21 +73,23 @@
             // 
             this.studentsLabel.AutoSize = true;
             this.studentsLabel.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.studentsLabel.Location = new System.Drawing.Point(15, 9);
-            this.studentsLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.studentsLabel.Location = new System.Drawing.Point(147, 62);
+            this.studentsLabel.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.studentsLabel.Name = "studentsLabel";
-            this.studentsLabel.Size = new System.Drawing.Size(134, 41);
+            this.studentsLabel.Size = new System.Drawing.Size(157, 48);
             this.studentsLabel.TabIndex = 0;
             this.studentsLabel.Text = "Students";
             // 
             // StudentsControl
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.Controls.Add(this.pnlStudents);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "StudentsControl";
-            this.Size = new System.Drawing.Size(1086, 641);
+            this.Size = new System.Drawing.Size(1358, 801);
+            this.Load += new System.EventHandler(this.StudentsControl_Load);
             this.pnlStudents.ResumeLayout(false);
             this.pnlStudents.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxStudents)).EndInit();
