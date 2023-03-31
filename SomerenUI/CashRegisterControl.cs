@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.LinkLabel;
 
 namespace SomerenUI
 {
@@ -103,22 +104,6 @@ namespace SomerenUI
                     return null;
                 }
             }
-
-            private void CreateDrink(string title, bool alcoholic, decimal price, int stockQuantity, int vat)
-            {
-                try
-                {
-                    DrinkService drinkService = new DrinkService();
-
-                    drinkService.ValidateDrinkProperties(title, price, stockQuantity, vat);
-                    drinkService.CreateDrink(title, alcoholic, price, stockQuantity, vat);
-                }
-                catch (Exception e)
-                {
-                    MessageBox.Show("Something went wrong while creating a drink: " + e.Message);
-                }
-            }
-
    
             private void RenderDrinksList(List<Drink> drinks)
             {
@@ -143,10 +128,10 @@ namespace SomerenUI
                     li.SubItems.Add(drink.Alcoholic ? "Yes" : "No");
                     li.SubItems.Add(drink.Price.ToString("F2"));
                     li.SubItems.Add(drink.StockQuantity.ToString());
-                    li.SubItems.Add(drink.StockQuantity < 10 ? drink.StockQuantity == 0 ? "Depleted" : "Stock nearly depleted" : "Stock sufficient");
+                   // li.SubItems.Add(drink.StockQuantity < 10 ? drink.StockQuantity == 0 ? "Depleted" : "Stock nearly depleted" : "Stock sufficient");
 
                     // TODO: fix later, feels hacky a little bit
-                    li.SubItems.Add(drink.ItemsSold.ToString());
+                   //li.SubItems.Add(drink.ItemsSold.ToString());
                     li.SubItems.Add(drink.Vat.ToString());
 
                     li.Tag = drink;
@@ -159,7 +144,10 @@ namespace SomerenUI
         {
             if (listViewStudents.SelectedItems.Count > 0 && listViewDrinks.SelectedItems.Count > 0)
             {
-                labelAmount.Text = "Amount to be paid: " + listViewDrinks.SelectedItems[0].SubItems[3].Text;
+                Drink drink = (Drink)listViewDrinks.SelectedItems[0].Tag;
+
+
+                labelAmount.Text = "Amount to be paid: " + (drink.Price+(drink.Price*drink.Vat/100));
 
                 labelAmount.Visible = true;
                 buttonCheckout.Visible = true;
@@ -176,7 +164,10 @@ namespace SomerenUI
         {
             if (listViewStudents.SelectedItems.Count > 0 && listViewDrinks.SelectedItems.Count > 0)
             {
-                labelAmount.Text = "Amount to be paid: " + listViewDrinks.SelectedItems[0].SubItems[3].Text;
+                Drink drink = (Drink)listViewDrinks.SelectedItems[0].Tag;
+
+
+                labelAmount.Text = "Amount to be paid: " +  (drink.Price + (drink.Price * drink.Vat / 100));
                 labelAmount.Visible = true;
                 buttonCheckout.Visible = true;
             }
@@ -189,36 +180,31 @@ namespace SomerenUI
 
         private void buttonCheckout_Click(object sender, EventArgs e)
         {
-            decimal val;
-            int buyerid;
-           int stock;
-            int drinkid;
-            string title = listViewDrinks.SelectedItems[0].SubItems[1].Text;
-            bool alcoholic;
-            decimal vat= Convert.ToDecimal(listViewDrinks.SelectedItems[0].SubItems[7].Text);
-            stock = Convert.ToInt32(listViewDrinks.SelectedItems[0].SubItems[4].Text);
-            val = Convert.ToDecimal(listViewDrinks.SelectedItems[0].SubItems[3].Text);
-            buyerid= Convert.ToInt32(listViewStudents.SelectedItems[0].SubItems[0].Text);
-            drinkid = Convert.ToInt32(listViewDrinks.SelectedItems[0].SubItems[0].Text);
-
-            if (listViewDrinks.SelectedItems[0].SubItems[2].Text == "No") { alcoholic = false; }
-            else { alcoholic = true; }
+            Drink drink = (Drink)listViewDrinks.SelectedItems[0].Tag;
+            Student student = (Student)listViewStudents.SelectedItems[0].Tag;
+ 
 
 
-            if (stock == 0)
+            if (drink.StockQuantity == 0)
             {
-                MessageBox.Show("Stock is 0");
+                MessageBox.Show("Drinks are out of stock!");
             }
             else
             {
-                CreateVoucher(val, buyerid);
-               // CreateOrder(drinkid, null, null, DateTime.Now, 1);
-               // UpdateDrink(drinkid, title, alcoholic, val, stock - 1, vat);
+                CreateOrder(drink.DrinkID, student.StudentNumber);
+                UpdateDrink(drink.DrinkID, drink.Title, drink.Alcoholic, drink.Price, drink.StockQuantity - 1, drink.Vat);
+                DisplayCashRegister_Drinks();
+                labelAmount.Visible = false;
+                buttonCheckout.Visible = false;
+                MessageBox.Show("The purchase has been completed successfully!");
+
+                // CreateOrder(drinkid, null, null, DateTime.Now, 1);
+                // UpdateDrink(drinkid, title, alcoholic, val, stock - 1, vat);
 
             }
         }
 
-        private void CreateVoucher(decimal value, int buyerid)
+        /* private void CreateOrder(int orderid, int )
         {
             try
             {
@@ -230,18 +216,18 @@ namespace SomerenUI
             {
                 MessageBox.Show("Something went wrong while creating a drink: " + e.Message);
             }
-        }
-        private void CreateOrder(int drinkid,int voucheid, int lecturernumber, DateTime selldate,int quantity)
+        } */
+        private void CreateOrder(int drinkid, int studentnumber)
         {
             try
             {
                 OrderService orderService = new OrderService();
 
-                orderService.CreateOrder(drinkid, voucheid, lecturernumber, selldate,  quantity);
+                orderService.CreateOrder( drinkid, studentnumber);
             }
             catch (Exception e)
             {
-                MessageBox.Show("Something went wrong while creating a drink: " + e.Message);
+                MessageBox.Show("Something went wrong while creating an order: " + e.Message);
             }
         }
         private void UpdateDrink(int id, string title, bool alcoholic, decimal price, int stockQuantity, int vat)
@@ -257,6 +243,16 @@ namespace SomerenUI
             {
                 MessageBox.Show("Something went wrong while creating a drink: " + e.Message);
             }
+        }
+
+        private void pnlStudents_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void CashRegisterControl_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
