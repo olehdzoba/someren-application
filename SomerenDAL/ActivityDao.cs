@@ -13,7 +13,7 @@ namespace SomerenDAL
     {
         public List<Activity> GetAll()
         {
-            string query = "SELECT ActivityID, Title, StartTime FROM Activities";
+            string query = "SELECT ActivityID, Title, StartTime FROM Activities ORDER BY StartTime";
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
