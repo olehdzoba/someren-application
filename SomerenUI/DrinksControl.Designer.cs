@@ -34,6 +34,14 @@
             this.deleteDrinkButton = new System.Windows.Forms.Button();
             this.pictureBoxDrinks = new System.Windows.Forms.PictureBox();
             this.listViewDrinks = new System.Windows.Forms.ListView();
+            this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader4 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader5 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader6 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader7 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader8 = new System.Windows.Forms.ColumnHeader();
             this.drinksLabel = new System.Windows.Forms.Label();
             this.pnlDrinks.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxDrinks)).BeginInit();
@@ -57,10 +65,10 @@
             // 
             // addDrinkButton
             // 
-            this.addDrinkButton.Location = new System.Drawing.Point(22, 668);
-            this.addDrinkButton.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.addDrinkButton.Location = new System.Drawing.Point(18, 534);
+            this.addDrinkButton.Margin = new System.Windows.Forms.Padding(5);
             this.addDrinkButton.Name = "addDrinkButton";
-            this.addDrinkButton.Size = new System.Drawing.Size(191, 58);
+            this.addDrinkButton.Size = new System.Drawing.Size(153, 46);
             this.addDrinkButton.TabIndex = 3;
             this.addDrinkButton.Text = "Add";
             this.addDrinkButton.UseVisualStyleBackColor = true;
@@ -80,10 +88,10 @@
             // 
             // deleteDrinkButton
             // 
-            this.deleteDrinkButton.Location = new System.Drawing.Point(925, 668);
-            this.deleteDrinkButton.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.deleteDrinkButton.Location = new System.Drawing.Point(740, 534);
+            this.deleteDrinkButton.Margin = new System.Windows.Forms.Padding(5);
             this.deleteDrinkButton.Name = "deleteDrinkButton";
-            this.deleteDrinkButton.Size = new System.Drawing.Size(191, 58);
+            this.deleteDrinkButton.Size = new System.Drawing.Size(153, 46);
             this.deleteDrinkButton.TabIndex = 5;
             this.deleteDrinkButton.Text = "Delete";
             this.deleteDrinkButton.UseVisualStyleBackColor = true;
@@ -101,6 +109,15 @@
             // 
             // listViewDrinks
             // 
+            this.listViewDrinks.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader1,
+            this.columnHeader2,
+            this.columnHeader3,
+            this.columnHeader4,
+            this.columnHeader5,
+            this.columnHeader6,
+            this.columnHeader7,
+            this.columnHeader8});
             this.listViewDrinks.FullRowSelect = true;
             this.listViewDrinks.Location = new System.Drawing.Point(22, 70);
             this.listViewDrinks.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
@@ -110,6 +127,45 @@
             this.listViewDrinks.UseCompatibleStateImageBehavior = false;
             this.listViewDrinks.View = System.Windows.Forms.View.Details;
             this.listViewDrinks.SelectedIndexChanged += new System.EventHandler(this.listViewDrinks_SelectedIndexChanged);
+            // 
+            // columnHeader1
+            // 
+            this.columnHeader1.Text = "Drink ID";
+            this.columnHeader1.Width = 80;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "Title";
+            this.columnHeader2.Width = 160;
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "Alcoholic";
+            this.columnHeader3.Width = 100;
+            // 
+            // columnHeader4
+            // 
+            this.columnHeader4.Text = "Price";
+            this.columnHeader4.Width = 100;
+            // 
+            // columnHeader5
+            // 
+            this.columnHeader5.Text = "Stock Quantity";
+            this.columnHeader5.Width = 120;
+            // 
+            // columnHeader6
+            // 
+            this.columnHeader6.Text = "Stock Status";
+            this.columnHeader6.Width = 140;
+            // 
+            // columnHeader7
+            // 
+            this.columnHeader7.Text = "Items Sold";
+            this.columnHeader7.Width = 100;
+            // 
+            // columnHeader8
+            // 
+            this.columnHeader8.Text = "VAT";
             // 
             // drinksLabel
             // 
@@ -147,5 +203,13 @@
         private System.Windows.Forms.Button deleteDrinkButton;
         private System.Windows.Forms.Button editDrinkButton;
         private System.Windows.Forms.Button addDrinkButton;
+        private System.Windows.Forms.ColumnHeader columnHeader1;
+        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader columnHeader3;
+        private System.Windows.Forms.ColumnHeader columnHeader4;
+        private System.Windows.Forms.ColumnHeader columnHeader5;
+        private System.Windows.Forms.ColumnHeader columnHeader6;
+        private System.Windows.Forms.ColumnHeader columnHeader7;
+        private System.Windows.Forms.ColumnHeader columnHeader8;
     }
 }

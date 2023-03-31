@@ -32,6 +32,9 @@
             this.pictureBoxStudents = new System.Windows.Forms.PictureBox();
             this.listViewStudents = new System.Windows.Forms.ListView();
             this.studentsLabel = new System.Windows.Forms.Label();
+            this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
             this.pnlStudents.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxStudents)).BeginInit();
             this.SuspendLayout();
@@ -61,8 +64,12 @@
             // 
             // listViewStudents
             // 
-            this.listViewStudents.Location = new System.Drawing.Point(128, 151);
-            this.listViewStudents.Margin = new System.Windows.Forms.Padding(5);
+            this.listViewStudents.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader1,
+            this.columnHeader2,
+            this.columnHeader3});
+            this.listViewStudents.Location = new System.Drawing.Point(18, 56);
+            this.listViewStudents.Margin = new System.Windows.Forms.Padding(4);
             this.listViewStudents.Name = "listViewStudents";
             this.listViewStudents.Size = new System.Drawing.Size(987, 428);
             this.listViewStudents.TabIndex = 1;
@@ -79,6 +86,21 @@
             this.studentsLabel.Size = new System.Drawing.Size(157, 48);
             this.studentsLabel.TabIndex = 0;
             this.studentsLabel.Text = "Students";
+            // 
+            // columnHeader1
+            // 
+            this.columnHeader1.Text = "Student Number";
+            this.columnHeader1.Width = 140;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "First Name";
+            this.columnHeader2.Width = 140;
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "Last Name";
+            this.columnHeader3.Width = 140;
             // 
             // StudentsControl
             // 
@@ -103,5 +125,8 @@
         private System.Windows.Forms.PictureBox pictureBoxStudents;
         private System.Windows.Forms.ListView listViewStudents;
         private System.Windows.Forms.Label studentsLabel;
+        private System.Windows.Forms.ColumnHeader columnHeader1;
+        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader columnHeader3;
     }
 }
