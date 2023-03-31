@@ -32,6 +32,11 @@
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.listViewLecturers = new System.Windows.Forms.ListView();
             this.label3 = new System.Windows.Forms.Label();
+            this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader4 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader5 = new System.Windows.Forms.ColumnHeader();
             this.pnlLecturers.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.SuspendLayout();
@@ -60,6 +65,12 @@
             // 
             // listViewLecturers
             // 
+            this.listViewLecturers.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader1,
+            this.columnHeader2,
+            this.columnHeader3,
+            this.columnHeader4,
+            this.columnHeader5});
             this.listViewLecturers.Location = new System.Drawing.Point(18, 56);
             this.listViewLecturers.Margin = new System.Windows.Forms.Padding(4);
             this.listViewLecturers.Name = "listViewLecturers";
@@ -78,6 +89,31 @@
             this.label3.Size = new System.Drawing.Size(138, 41);
             this.label3.TabIndex = 0;
             this.label3.Text = "Lecturers";
+            // 
+            // columnHeader1
+            // 
+            this.columnHeader1.Text = "Lecturer Number";
+            this.columnHeader1.Width = 140;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "First Name";
+            this.columnHeader2.Width = 140;
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "Last Name";
+            this.columnHeader3.Width = 140;
+            // 
+            // columnHeader4
+            // 
+            this.columnHeader4.Text = "Telephone Number";
+            this.columnHeader4.Width = 150;
+            // 
+            // columnHeader5
+            // 
+            this.columnHeader5.Text = "Birth Date";
+            this.columnHeader5.Width = 140;
             // 
             // LecturersControl
             // 
@@ -100,5 +136,10 @@
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.ListView listViewLecturers;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.ColumnHeader columnHeader1;
+        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader columnHeader3;
+        private System.Windows.Forms.ColumnHeader columnHeader4;
+        private System.Windows.Forms.ColumnHeader columnHeader5;
     }
 }

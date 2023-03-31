@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
 using System.Runtime.CompilerServices;
+using System.Threading;
 
 namespace SomerenDAL
 {
@@ -75,9 +76,28 @@ namespace SomerenDAL
             ExecuteEditQuery(query, sqlParameters);
         }
 
+        public List<Drink> GetInTimeRange(DateTime startTime, DateTime endTime)
+        {
+            string query = @"SELECT Drinks.DrinkID, Title, Alcoholic, Price, StockQuantity, VAT 
+                                FROM Drinks
+	                                JOIN Orders ON Drinks.DrinkID = Orders.DrinkID
+	                                WHERE Orders.SellDate BETWEEN @StartTime AND @EndTime";
+
+            SqlParameter[] sqlParameters = new SqlParameter[]
+            {
+                new SqlParameter("@StartTime", startTime),
+                new SqlParameter("@EndTime", endTime)
+            };
+
+            List<Drink> drinks = ReadTables(ExecuteSelectQuery(query, sqlParameters));
+            FillItemsSold(drinks);
+
+            return drinks;
+        }
+
         private void FillItemsSold(List<Drink> drinks)
         {
-            string query = @"SELECT Drinks.DrinkID, SUM(Orders.Quantity) AS ItemsSold
+            string query = @"SELECT Drinks.DrinkID, COUNT(*) AS ItemsSold
                                 FROM Orders
 	                                JOIN Drinks ON Drinks.DrinkID = Orders.DrinkID
                                 GROUP BY Drinks.DrinkID";

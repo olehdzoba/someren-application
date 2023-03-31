@@ -36,19 +36,16 @@ namespace SomerenUI
         
         private void RenderStudentsList(List<Student> students)
         { 
-            listViewStudents.Clear();
-
-            listViewStudents.View = View.Details;
-            listViewStudents.Columns.Add("Student Number", 150);
-            listViewStudents.Columns.Add("First Name", 200);
-            listViewStudents.Columns.Add("Last Name", 200);
+            listViewStudents.Items.Clear();
 
             foreach (Student student in students)
             {
-
-                ListViewItem li = new ListViewItem(student.StudentNumber.ToString());
-                li.SubItems.Add(student.FirstName);
-                li.SubItems.Add(student.LastName);
+                ListViewItem li = new ListViewItem(new string[]
+                {
+                    student.StudentNumber.ToString(),
+                    student.FirstName,
+                    student.LastName
+                });
 
                 li.Tag = student;
                 listViewStudents.Items.Add(li);
