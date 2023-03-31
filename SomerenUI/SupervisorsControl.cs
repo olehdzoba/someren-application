@@ -27,6 +27,13 @@ namespace SomerenUI
             if (lecturers != null) RenderLecturersList(lecturers);
         }
 
+        public void DisplaySupervisors(Activity activity)
+        {
+            LecturerService lecturerService = new LecturerService();
+            List<Lecturer> supervisors = lecturerService.GetSupervisors(activity);
+            if (supervisors != null) RenderLecturersList(supervisors);
+        }
+
         private void FillActivityOptions()
         {
             ActivityBox.Items.Clear();
@@ -35,7 +42,7 @@ namespace SomerenUI
             List<Activity> activities = activityService.GetActivities();
             foreach (Activity activity in activities)
             {
-                ActivityBox.Items.Add(activity.Title);
+                ActivityBox.Items.Add(activity);
             }
         }
 
@@ -82,8 +89,10 @@ namespace SomerenUI
 
         private void ActivityBox_SelectedIndexChanged(object sender, EventArgs e)
         {
+            Activity selectedActivity = ActivityBox.SelectedItem as Activity;
             listViewSupervisors.Items.Clear();
-            //DisplayLecturers();
+            DisplaySupervisors(selectedActivity);
+            
         }
     }
 }

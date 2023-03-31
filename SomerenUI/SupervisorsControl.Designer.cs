@@ -29,12 +29,13 @@
         private void InitializeComponent()
         {
             pnlSupervisors = new System.Windows.Forms.Panel();
+            listViewNotSupervisor = new System.Windows.Forms.ListView();
             SelectionActivitylbl = new System.Windows.Forms.Label();
             ActivityBox = new System.Windows.Forms.ComboBox();
             pictureBox3 = new System.Windows.Forms.PictureBox();
             listViewSupervisors = new System.Windows.Forms.ListView();
             Supervisorlbl = new System.Windows.Forms.Label();
-            listViewNotSupervisor = new System.Windows.Forms.ListView();
+            label1 = new System.Windows.Forms.Label();
             pnlSupervisors.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             SuspendLayout();
@@ -42,6 +43,7 @@
             // pnlSupervisors
             // 
             pnlSupervisors.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            pnlSupervisors.Controls.Add(label1);
             pnlSupervisors.Controls.Add(listViewNotSupervisor);
             pnlSupervisors.Controls.Add(SelectionActivitylbl);
             pnlSupervisors.Controls.Add(ActivityBox);
@@ -53,6 +55,16 @@
             pnlSupervisors.Name = "pnlSupervisors";
             pnlSupervisors.Size = new System.Drawing.Size(1739, 992);
             pnlSupervisors.TabIndex = 6;
+            // 
+            // listViewNotSupervisor
+            // 
+            listViewNotSupervisor.Location = new System.Drawing.Point(694, 90);
+            listViewNotSupervisor.Margin = new System.Windows.Forms.Padding(6);
+            listViewNotSupervisor.Name = "listViewNotSupervisor";
+            listViewNotSupervisor.Size = new System.Drawing.Size(618, 650);
+            listViewNotSupervisor.TabIndex = 5;
+            listViewNotSupervisor.UseCompatibleStateImageBehavior = false;
+            listViewNotSupervisor.View = System.Windows.Forms.View.Details;
             // 
             // SelectionActivitylbl
             // 
@@ -104,15 +116,16 @@
             Supervisorlbl.TabIndex = 0;
             Supervisorlbl.Text = "Supervisors";
             // 
-            // listViewNotSupervisor
+            // label1
             // 
-            listViewNotSupervisor.Location = new System.Drawing.Point(694, 90);
-            listViewNotSupervisor.Margin = new System.Windows.Forms.Padding(6);
-            listViewNotSupervisor.Name = "listViewNotSupervisor";
-            listViewNotSupervisor.Size = new System.Drawing.Size(618, 650);
-            listViewNotSupervisor.TabIndex = 5;
-            listViewNotSupervisor.UseCompatibleStateImageBehavior = false;
-            listViewNotSupervisor.View = System.Windows.Forms.View.Details;
+            label1.AutoSize = true;
+            label1.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            label1.Location = new System.Drawing.Point(694, 19);
+            label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(349, 65);
+            label1.TabIndex = 6;
+            label1.Text = "Usual Lecturers";
             // 
             // SupervisorsControl
             // 
@@ -137,5 +150,6 @@
         private System.Windows.Forms.Label SelectionActivitylbl;
         private System.Windows.Forms.ComboBox ActivityBox;
         private System.Windows.Forms.ListView listViewNotSupervisor;
+        private System.Windows.Forms.Label label1;
     }
 }
