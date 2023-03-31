@@ -36,5 +36,20 @@ namespace SomerenDAL
 
             return orders;
         }
+        public void Create(Order order)
+        {
+            string query = @"INSERT INTO Orders (DrinkID,VoucherID,LecuturerNumber,sellDate,Quantity)
+                                VALUES (@DrinkID,@VoucherID,@LecuturerNumber,@sellDate,@Quantity)";
+            SqlParameter[] sqlParameters = new SqlParameter[] {
+                new SqlParameter("@DrinkID", order.DrinkID),
+                new SqlParameter("@VoucherID", order.VoucherID),
+                new SqlParameter("@LecturerNumber", order.LecturerNumber),
+                new SqlParameter("@sellDate", order.SellDate),
+                new SqlParameter("@Quantity", order.Quantity),
+
+            };
+
+            ExecuteEditQuery(query, sqlParameters);
+        }
     }
 }

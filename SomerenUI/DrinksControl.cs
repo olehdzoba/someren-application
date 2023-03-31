@@ -191,5 +191,15 @@ namespace SomerenUI
         {
 
         }
+
+        private void listViewDrinks_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pnlDrinks_Paint_1(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

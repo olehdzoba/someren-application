@@ -32,5 +32,19 @@ namespace SomerenService
 
             return years.Distinct().ToList();
         }
+        public void CreateOrder(int drinkid, int voucherid,int lecturernumber, DateTime selldate,int quantity)
+        {
+            Order order = new Order()
+            {
+                DrinkID = drinkid,
+                VoucherID = voucherid,
+                LecturerNumber=lecturernumber,
+                SellDate=selldate,
+                Quantity=quantity,
+
+            };
+
+            ordersdb.Create(order);
+        }
     }
 }
