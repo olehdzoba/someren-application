@@ -32,14 +32,20 @@
             this.buttonCheckout = new System.Windows.Forms.Button();
             this.labelAmount = new System.Windows.Forms.Label();
             this.listViewDrinks = new System.Windows.Forms.ListView();
+            this.columnHeader4 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader5 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader6 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader7 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader8 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader9 = new System.Windows.Forms.ColumnHeader();
             this.drinksLabel = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.pictureBoxStudents = new System.Windows.Forms.PictureBox();
             this.listViewStudents = new System.Windows.Forms.ListView();
-            this.studentsLabel = new System.Windows.Forms.Label();
             this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
+            this.studentsLabel = new System.Windows.Forms.Label();
             this.pnlStudents.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxStudents)).BeginInit();
             this.SuspendLayout();
@@ -60,6 +66,7 @@
             this.pnlStudents.Name = "pnlStudents";
             this.pnlStudents.Size = new System.Drawing.Size(1338, 775);
             this.pnlStudents.TabIndex = 4;
+            this.pnlStudents.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlStudents_Paint);
             // 
             // buttonCheckout
             // 
@@ -86,6 +93,13 @@
             // 
             // listViewDrinks
             // 
+            this.listViewDrinks.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader4,
+            this.columnHeader5,
+            this.columnHeader6,
+            this.columnHeader7,
+            this.columnHeader8,
+            this.columnHeader9});
             this.listViewDrinks.FullRowSelect = true;
             this.listViewDrinks.Location = new System.Drawing.Point(628, 138);
             this.listViewDrinks.Margin = new System.Windows.Forms.Padding(5);
@@ -95,6 +109,36 @@
             this.listViewDrinks.UseCompatibleStateImageBehavior = false;
             this.listViewDrinks.View = System.Windows.Forms.View.Details;
             this.listViewDrinks.SelectedIndexChanged += new System.EventHandler(this.listViewDrinks_SelectedIndexChanged_1);
+            // 
+            // columnHeader4
+            // 
+            this.columnHeader4.Text = "DrinkID";
+            this.columnHeader4.Width = 70;
+            // 
+            // columnHeader5
+            // 
+            this.columnHeader5.Text = "Title";
+            this.columnHeader5.Width = 110;
+            // 
+            // columnHeader6
+            // 
+            this.columnHeader6.Text = "Alcoholic";
+            this.columnHeader6.Width = 110;
+            // 
+            // columnHeader7
+            // 
+            this.columnHeader7.Text = "Price";
+            this.columnHeader7.Width = 110;
+            // 
+            // columnHeader8
+            // 
+            this.columnHeader8.Text = "Stock Quantity";
+            this.columnHeader8.Width = 110;
+            // 
+            // columnHeader9
+            // 
+            this.columnHeader9.Text = "VAT";
+            this.columnHeader9.Width = 140;
             // 
             // drinksLabel
             // 
@@ -144,6 +188,21 @@
             this.listViewStudents.View = System.Windows.Forms.View.Details;
             this.listViewStudents.SelectedIndexChanged += new System.EventHandler(this.listViewStudents_SelectedIndexChanged);
             // 
+            // columnHeader1
+            // 
+            this.columnHeader1.Text = "Student number";
+            this.columnHeader1.Width = 180;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "First name";
+            this.columnHeader2.Width = 180;
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "Last name";
+            this.columnHeader3.Width = 180;
+            // 
             // studentsLabel
             // 
             this.studentsLabel.AutoSize = true;
@@ -155,10 +214,6 @@
             this.studentsLabel.TabIndex = 0;
             this.studentsLabel.Text = "Students";
             // 
-            // columnHeader1
-            // 
-            this.columnHeader1.Text = "s number";
-            // 
             // CashRegisterControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
@@ -166,6 +221,7 @@
             this.Controls.Add(this.pnlStudents);
             this.Name = "CashRegisterControl";
             this.Size = new System.Drawing.Size(1358, 801);
+            this.Load += new System.EventHandler(this.CashRegisterControl_Load);
             this.pnlStudents.ResumeLayout(false);
             this.pnlStudents.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxStudents)).EndInit();
@@ -187,5 +243,11 @@
         private System.Windows.Forms.ColumnHeader columnHeader1;
         private System.Windows.Forms.ColumnHeader columnHeader2;
         private System.Windows.Forms.ColumnHeader columnHeader3;
+        private System.Windows.Forms.ColumnHeader columnHeader4;
+        private System.Windows.Forms.ColumnHeader columnHeader5;
+        private System.Windows.Forms.ColumnHeader columnHeader6;
+        private System.Windows.Forms.ColumnHeader columnHeader7;
+        private System.Windows.Forms.ColumnHeader columnHeader8;
+        private System.Windows.Forms.ColumnHeader columnHeader9;
     }
 }
