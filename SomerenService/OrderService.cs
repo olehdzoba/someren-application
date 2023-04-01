@@ -10,21 +10,21 @@ namespace SomerenService
 {
     public class OrderService
     {
-        private OrderDAO ordersdb;
+        private OrderDAO orderDao;
         public OrderService()
         {
-            ordersdb = new OrderDAO();
+            orderDao = new OrderDAO();
         }
         public List<Order> GetOrders()
         {
-            List<Order> orders = ordersdb.GetAll();
+            List<Order> orders = orderDao.GetAll();
             return orders;
         }
 
         public List<int> GetPossibleYears()
         {
-            List<Order> orders = ordersdb.GetAll();
-            List<int> years = new List<int>(); 
+            List<Order> orders = orderDao.GetAll();
+            List<int> years = new List<int>();
             foreach (Order order in orders)
             {
                 years.Add(order.SellDate.Year);
@@ -32,16 +32,16 @@ namespace SomerenService
 
             return years.Distinct().ToList();
         }
-        public void CreateOrder(int drinkid, int studentNumber)
+        public void CreateOrder(int drinkId, int studentNumber)
         {
             Order order = new Order()
             {
-                DrinkID = drinkid,
-                StudentNumber= studentNumber,
+                DrinkID = drinkId,
+                StudentNumber = studentNumber,
                 SellDate = DateTime.Now,
             };
 
-            ordersdb.Create(order);
+            orderDao.Create(order);
         }
     }
 }

@@ -64,12 +64,12 @@ namespace SomerenUI
             StudentsControl studentsControl = (StudentsControl)allControls["students"];
             studentsControl.DisplayStudents();
         }
+
         private void ShowCashRegisterControl()
         {
             ShowControl(allControls["cashregister"]);
             CashRegisterControl cashregisterControl = (CashRegisterControl)allControls["cashregister"];
-            cashregisterControl.DisplayCashRegister_Students();
-            cashregisterControl.DisplayCashRegister_Drinks();
+            cashregisterControl.DisplayCashRegister();
 
         }
 
@@ -79,8 +79,6 @@ namespace SomerenUI
             LecturersControl lecturersControl = (LecturersControl)allControls["lecturers"];
             lecturersControl.DisplayLecturers();
         }
-
-
 
         private void ShowActivitiesControl()
         {

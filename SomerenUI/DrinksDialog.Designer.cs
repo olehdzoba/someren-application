@@ -61,7 +61,6 @@
             this.pnlDialogDrinks.Name = "pnlDialogDrinks";
             this.pnlDialogDrinks.Size = new System.Drawing.Size(545, 418);
             this.pnlDialogDrinks.TabIndex = 16;
-            this.pnlDialogDrinks.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlDialogDrinks_Paint);
             // 
             // vatLabel
             // 

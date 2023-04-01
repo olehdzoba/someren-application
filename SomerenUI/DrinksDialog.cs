@@ -115,10 +115,5 @@ namespace SomerenUI
             Submitted = true;
             Close();
         }
-
-        private void pnlDialogDrinks_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
     }
 }

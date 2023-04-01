@@ -61,19 +61,19 @@
             this.pnlStudents.Controls.Add(this.pictureBoxStudents);
             this.pnlStudents.Controls.Add(this.listViewStudents);
             this.pnlStudents.Controls.Add(this.studentsLabel);
-            this.pnlStudents.Location = new System.Drawing.Point(10, 13);
-            this.pnlStudents.Margin = new System.Windows.Forms.Padding(5);
+            this.pnlStudents.Location = new System.Drawing.Point(8, 10);
+            this.pnlStudents.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlStudents.Name = "pnlStudents";
-            this.pnlStudents.Size = new System.Drawing.Size(1338, 775);
+            this.pnlStudents.Size = new System.Drawing.Size(1070, 620);
             this.pnlStudents.TabIndex = 4;
-            this.pnlStudents.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlStudents_Paint);
             // 
             // buttonCheckout
             // 
-            this.buttonCheckout.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.buttonCheckout.Location = new System.Drawing.Point(1061, 700);
+            this.buttonCheckout.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.buttonCheckout.Location = new System.Drawing.Point(849, 549);
+            this.buttonCheckout.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.buttonCheckout.Name = "buttonCheckout";
-            this.buttonCheckout.Size = new System.Drawing.Size(249, 46);
+            this.buttonCheckout.Size = new System.Drawing.Size(199, 37);
             this.buttonCheckout.TabIndex = 7;
             this.buttonCheckout.Text = "Check Out";
             this.buttonCheckout.UseVisualStyleBackColor = true;
@@ -83,12 +83,13 @@
             // labelAmount
             // 
             this.labelAmount.AutoSize = true;
-            this.labelAmount.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.labelAmount.Location = new System.Drawing.Point(15, 708);
+            this.labelAmount.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.labelAmount.Location = new System.Drawing.Point(12, 549);
+            this.labelAmount.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelAmount.Name = "labelAmount";
-            this.labelAmount.Size = new System.Drawing.Size(290, 38);
+            this.labelAmount.Size = new System.Drawing.Size(218, 31);
             this.labelAmount.TabIndex = 6;
-            this.labelAmount.Text = "Amount to be paid : ";
+            this.labelAmount.Text = "Amount to be paid: ";
             this.labelAmount.Visible = false;
             // 
             // listViewDrinks
@@ -101,10 +102,10 @@
             this.columnHeader8,
             this.columnHeader9});
             this.listViewDrinks.FullRowSelect = true;
-            this.listViewDrinks.Location = new System.Drawing.Point(628, 138);
-            this.listViewDrinks.Margin = new System.Windows.Forms.Padding(5);
+            this.listViewDrinks.Location = new System.Drawing.Point(502, 110);
+            this.listViewDrinks.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.listViewDrinks.Name = "listViewDrinks";
-            this.listViewDrinks.Size = new System.Drawing.Size(696, 536);
+            this.listViewDrinks.Size = new System.Drawing.Size(558, 402);
             this.listViewDrinks.TabIndex = 5;
             this.listViewDrinks.UseCompatibleStateImageBehavior = false;
             this.listViewDrinks.View = System.Windows.Forms.View.Details;
@@ -144,10 +145,10 @@
             // 
             this.drinksLabel.AutoSize = true;
             this.drinksLabel.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.drinksLabel.Location = new System.Drawing.Point(628, 85);
-            this.drinksLabel.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.drinksLabel.Location = new System.Drawing.Point(502, 68);
+            this.drinksLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.drinksLabel.Name = "drinksLabel";
-            this.drinksLabel.Size = new System.Drawing.Size(120, 48);
+            this.drinksLabel.Size = new System.Drawing.Size(101, 41);
             this.drinksLabel.TabIndex = 4;
             this.drinksLabel.Text = "Drinks";
             // 
@@ -155,20 +156,20 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.label1.Location = new System.Drawing.Point(5, 24);
-            this.label1.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.label1.Location = new System.Drawing.Point(4, 19);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(234, 48);
+            this.label1.Size = new System.Drawing.Size(197, 41);
             this.label1.TabIndex = 3;
             this.label1.Text = "Cash Register";
             // 
             // pictureBoxStudents
             // 
             this.pictureBoxStudents.Image = global::SomerenUI.Properties.Resources.someren;
-            this.pictureBoxStudents.Location = new System.Drawing.Point(1150, 0);
-            this.pictureBoxStudents.Margin = new System.Windows.Forms.Padding(5);
+            this.pictureBoxStudents.Location = new System.Drawing.Point(920, 0);
+            this.pictureBoxStudents.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBoxStudents.Name = "pictureBoxStudents";
-            this.pictureBoxStudents.Size = new System.Drawing.Size(185, 205);
+            this.pictureBoxStudents.Size = new System.Drawing.Size(148, 164);
             this.pictureBoxStudents.TabIndex = 2;
             this.pictureBoxStudents.TabStop = false;
             // 
@@ -179,10 +180,10 @@
             this.columnHeader2,
             this.columnHeader3});
             this.listViewStudents.FullRowSelect = true;
-            this.listViewStudents.Location = new System.Drawing.Point(15, 138);
-            this.listViewStudents.Margin = new System.Windows.Forms.Padding(5);
+            this.listViewStudents.Location = new System.Drawing.Point(12, 110);
+            this.listViewStudents.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.listViewStudents.Name = "listViewStudents";
-            this.listViewStudents.Size = new System.Drawing.Size(572, 536);
+            this.listViewStudents.Size = new System.Drawing.Size(458, 402);
             this.listViewStudents.TabIndex = 1;
             this.listViewStudents.UseCompatibleStateImageBehavior = false;
             this.listViewStudents.View = System.Windows.Forms.View.Details;
@@ -207,21 +208,21 @@
             // 
             this.studentsLabel.AutoSize = true;
             this.studentsLabel.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.studentsLabel.Location = new System.Drawing.Point(5, 85);
-            this.studentsLabel.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.studentsLabel.Location = new System.Drawing.Point(4, 68);
+            this.studentsLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.studentsLabel.Name = "studentsLabel";
-            this.studentsLabel.Size = new System.Drawing.Size(157, 48);
+            this.studentsLabel.Size = new System.Drawing.Size(134, 41);
             this.studentsLabel.TabIndex = 0;
             this.studentsLabel.Text = "Students";
             // 
             // CashRegisterControl
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.pnlStudents);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "CashRegisterControl";
-            this.Size = new System.Drawing.Size(1358, 801);
-            this.Load += new System.EventHandler(this.CashRegisterControl_Load);
+            this.Size = new System.Drawing.Size(1086, 641);
             this.pnlStudents.ResumeLayout(false);
             this.pnlStudents.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxStudents)).EndInit();
