@@ -135,42 +135,26 @@ namespace SomerenUI
             }
         }
 
+        private void TriggerCheckout()
+        {
+            Drink drink = (Drink)listViewDrinks.SelectedItems[0].Tag;
+
+            decimal totalAmount = drink.Price + (drink.Price * drink.Vat / 100);
+            labelAmount.Text = $"Amount to be paid: {totalAmount:C2} (incl. VAT)";
+            labelAmount.Visible = true;
+            buttonCheckout.Visible = true;
+        }
+
         private void listViewStudents_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (listViewStudents.SelectedItems.Count > 0 && listViewDrinks.SelectedItems.Count > 0)
-            {
-                Drink drink = (Drink)listViewDrinks.SelectedItems[0].Tag;
-
-
-                labelAmount.Text = "Amount to be paid: " + (drink.Price + (drink.Price * drink.Vat / 100));
-
-                labelAmount.Visible = true;
-                buttonCheckout.Visible = true;
-            }
-            else
-            {
-                labelAmount.Visible = false;
-                buttonCheckout.Visible = false;
-            }
-
+                TriggerCheckout();
         }
 
         private void listViewDrinks_SelectedIndexChanged_1(object sender, EventArgs e)
         {
             if (listViewStudents.SelectedItems.Count > 0 && listViewDrinks.SelectedItems.Count > 0)
-            {
-                Drink drink = (Drink)listViewDrinks.SelectedItems[0].Tag;
-
-                decimal totalAmount = drink.Price + (drink.Price * drink.Vat / 100);
-                labelAmount.Text = $"Amount to be paid: {totalAmount:C2} (incl. VAT)";
-                labelAmount.Visible = true;
-                buttonCheckout.Visible = true;
-            }
-            else
-            {
-                labelAmount.Visible = false;
-                buttonCheckout.Visible = false;
-            }
+                TriggerCheckout();
         }
 
         private void buttonCheckout_Click(object sender, EventArgs e)
