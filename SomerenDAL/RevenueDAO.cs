@@ -22,9 +22,8 @@ namespace SomerenDAL
                                 FROM Drinks JOIN Orders ON Drinks.DrinkID = Orders.DrinkID 
                                 WHERE SellDate BETWEEN @StartDate AND @EndDate";
 
-            string query3 = @"SELECT COUNT(DISTINCT Vouchers.BuyerID) AS TotalCustomers 
+            string query3 = @"SELECT COUNT(DISTINCT StudentNumber) AS TotalCustomers 
                                 FROM Orders
-	                                JOIN Vouchers ON Vouchers.VoucherID = Orders.VoucherID
                                 WHERE Orders.SellDate BETWEEN @StartDate AND @EndDate";
 
             int sales = (int)ExecuteSelectQuery(query1, new SqlParameter[] {
