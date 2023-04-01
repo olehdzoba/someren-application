@@ -16,6 +16,21 @@ namespace SomerenDAL
             return orders;
         }
 
+        public void Create(Order order)
+        {
+            string query = @"INSERT INTO Orders (DrinkID, StudentNumber, SellDate)
+                                VALUES (@DrinkID, @StudentNumber, @SellDate)";
+
+            SqlParameter[] sqlParameters = new SqlParameter[] {
+                new SqlParameter("@DrinkID", order.DrinkID),
+                new SqlParameter("@StudentNumber", order.StudentNumber),
+                new SqlParameter("@SellDate", order.SellDate),
+
+            };
+
+            ExecuteEditQuery(query, sqlParameters);
+        }
+
         private List<Order> ReadTables(DataTable dataTable)
         {
             List<Order> orders = new List<Order>();
@@ -34,18 +49,6 @@ namespace SomerenDAL
 
             return orders;
         }
-        public void Create(Order order)
-        {
-            string query = @"INSERT INTO Orders (DrinkID, StudentNumber, sellDate)
-                                VALUES (@DrinkID,@StudentNumber,@sellDate)";
-            SqlParameter[] sqlParameters = new SqlParameter[] {
-                new SqlParameter("@DrinkID", order.DrinkID),
-                new SqlParameter("@StudentNumber", order.StudentNumber),
-                new SqlParameter("@sellDate", order.SellDate),
 
-            };
-
-            ExecuteEditQuery(query, sqlParameters);
-        }
     }
 }

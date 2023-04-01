@@ -56,19 +56,18 @@
             this.pnlDrinks.Controls.Add(this.pictureBoxDrinks);
             this.pnlDrinks.Controls.Add(this.listViewDrinks);
             this.pnlDrinks.Controls.Add(this.drinksLabel);
-            this.pnlDrinks.Location = new System.Drawing.Point(10, 12);
-            this.pnlDrinks.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.pnlDrinks.Location = new System.Drawing.Point(8, 10);
+            this.pnlDrinks.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlDrinks.Name = "pnlDrinks";
-            this.pnlDrinks.Size = new System.Drawing.Size(1338, 775);
+            this.pnlDrinks.Size = new System.Drawing.Size(1070, 620);
             this.pnlDrinks.TabIndex = 4;
-            this.pnlDrinks.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlDrinks_Paint_1);
             // 
             // addDrinkButton
             // 
-            this.addDrinkButton.Location = new System.Drawing.Point(18, 534);
-            this.addDrinkButton.Margin = new System.Windows.Forms.Padding(5);
+            this.addDrinkButton.Location = new System.Drawing.Point(18, 531);
+            this.addDrinkButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.addDrinkButton.Name = "addDrinkButton";
-            this.addDrinkButton.Size = new System.Drawing.Size(153, 46);
+            this.addDrinkButton.Size = new System.Drawing.Size(160, 40);
             this.addDrinkButton.TabIndex = 3;
             this.addDrinkButton.Text = "Add";
             this.addDrinkButton.UseVisualStyleBackColor = true;
@@ -77,10 +76,10 @@
             // editDrinkButton
             // 
             this.editDrinkButton.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.editDrinkButton.Location = new System.Drawing.Point(721, 668);
-            this.editDrinkButton.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.editDrinkButton.Location = new System.Drawing.Point(564, 534);
+            this.editDrinkButton.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.editDrinkButton.Name = "editDrinkButton";
-            this.editDrinkButton.Size = new System.Drawing.Size(191, 58);
+            this.editDrinkButton.Size = new System.Drawing.Size(160, 40);
             this.editDrinkButton.TabIndex = 4;
             this.editDrinkButton.Text = "Edit";
             this.editDrinkButton.UseVisualStyleBackColor = false;
@@ -88,10 +87,10 @@
             // 
             // deleteDrinkButton
             // 
-            this.deleteDrinkButton.Location = new System.Drawing.Point(740, 534);
-            this.deleteDrinkButton.Margin = new System.Windows.Forms.Padding(5);
+            this.deleteDrinkButton.Location = new System.Drawing.Point(733, 534);
+            this.deleteDrinkButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.deleteDrinkButton.Name = "deleteDrinkButton";
-            this.deleteDrinkButton.Size = new System.Drawing.Size(153, 46);
+            this.deleteDrinkButton.Size = new System.Drawing.Size(160, 40);
             this.deleteDrinkButton.TabIndex = 5;
             this.deleteDrinkButton.Text = "Delete";
             this.deleteDrinkButton.UseVisualStyleBackColor = true;
@@ -100,10 +99,10 @@
             // pictureBoxDrinks
             // 
             this.pictureBoxDrinks.Image = global::SomerenUI.Properties.Resources.someren;
-            this.pictureBoxDrinks.Location = new System.Drawing.Point(1150, 0);
-            this.pictureBoxDrinks.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.pictureBoxDrinks.Location = new System.Drawing.Point(920, 0);
+            this.pictureBoxDrinks.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBoxDrinks.Name = "pictureBoxDrinks";
-            this.pictureBoxDrinks.Size = new System.Drawing.Size(185, 205);
+            this.pictureBoxDrinks.Size = new System.Drawing.Size(148, 164);
             this.pictureBoxDrinks.TabIndex = 2;
             this.pictureBoxDrinks.TabStop = false;
             // 
@@ -119,14 +118,13 @@
             this.columnHeader7,
             this.columnHeader8});
             this.listViewDrinks.FullRowSelect = true;
-            this.listViewDrinks.Location = new System.Drawing.Point(22, 70);
-            this.listViewDrinks.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.listViewDrinks.Location = new System.Drawing.Point(18, 56);
+            this.listViewDrinks.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.listViewDrinks.Name = "listViewDrinks";
-            this.listViewDrinks.Size = new System.Drawing.Size(1093, 509);
+            this.listViewDrinks.Size = new System.Drawing.Size(875, 408);
             this.listViewDrinks.TabIndex = 1;
             this.listViewDrinks.UseCompatibleStateImageBehavior = false;
             this.listViewDrinks.View = System.Windows.Forms.View.Details;
-            this.listViewDrinks.SelectedIndexChanged += new System.EventHandler(this.listViewDrinks_SelectedIndexChanged);
             // 
             // columnHeader1
             // 
@@ -171,22 +169,21 @@
             // 
             this.drinksLabel.AutoSize = true;
             this.drinksLabel.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.drinksLabel.Location = new System.Drawing.Point(19, 11);
-            this.drinksLabel.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.drinksLabel.Location = new System.Drawing.Point(15, 9);
+            this.drinksLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.drinksLabel.Name = "drinksLabel";
-            this.drinksLabel.Size = new System.Drawing.Size(120, 48);
+            this.drinksLabel.Size = new System.Drawing.Size(101, 41);
             this.drinksLabel.TabIndex = 0;
             this.drinksLabel.Text = "Drinks";
             // 
             // DrinksControl
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.Controls.Add(this.pnlDrinks);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "DrinksControl";
-            this.Size = new System.Drawing.Size(1353, 792);
+            this.Size = new System.Drawing.Size(1082, 634);
             this.pnlDrinks.ResumeLayout(false);
             this.pnlDrinks.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxDrinks)).EndInit();
