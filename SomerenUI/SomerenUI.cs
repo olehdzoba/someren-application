@@ -164,13 +164,13 @@ namespace SomerenUI
             ShowVATControl();
         }
 
-        
+
         private void timetableToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowActivitiesTimetable();
         }
 
-        private void supervisorsToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void supervisorsToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             ShowSupervisorsControl();
         }
