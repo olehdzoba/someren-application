@@ -21,18 +21,28 @@ namespace SomerenUI
             FillActivityOptions();
         }
 
-        public void DisplayLecturers()
-        {
-            List<Lecturer> lecturers = GetLecturers();
-            if (lecturers != null) RenderLecturersList(lecturers);
-        }
+        //public void DisplayLecturers()
+        //{
+        //    List<Lecturer> lecturers = GetLecturers();
+            
+        //    if (lecturers != null) RenderLecturersList(lecturers);
 
-        public void DisplaySupervisors(Activity activity)
-        {
-            LecturerService lecturerService = new LecturerService();
-            List<Lecturer> supervisors = lecturerService.GetSupervisors(activity);
-            if (supervisors != null) RenderLecturersList(supervisors);
-        }
+        //}
+
+        //public void DisplaySupervisors(Activity activity)
+        //{
+        //    LecturerService lecturerService = new LecturerService();
+        //    List<Lecturer> supervisors = lecturerService.GetSupervisors(activity);
+        //    List<Lecturer> allLecturers = GetLecturers();
+        //    if (supervisors != null) RenderSupervisorsList(supervisors);
+
+        //    foreach(Lecturer supervisor in allLecturers)
+        //    {
+        //        allLecturers.Remove(supervisor);
+        //        if (allLecturers != null) RenderLecturersList(allLecturers);
+        //    }
+            
+        //}
 
         private void FillActivityOptions()
         {
@@ -61,9 +71,9 @@ namespace SomerenUI
             }
         }
 
-        private void RenderLecturersList(List<Lecturer> lecturers)
+        private void RenderSupervisorsList(List<Lecturer> lecturers)
         {
-
+            
             listViewSupervisors.Clear();
 
             listViewSupervisors.View = View.Details;
@@ -87,12 +97,51 @@ namespace SomerenUI
             }
         }
 
+        private void RenderLecturersList(List<Lecturer> lecturers)
+        {
+            
+            listViewNotSupervisor.Clear();
+
+            listViewNotSupervisor.View = View.Details;
+            listViewNotSupervisor.Columns.Add("Lecturer Number", 150);
+            listViewNotSupervisor.Columns.Add("First Name", 150);
+            listViewNotSupervisor.Columns.Add("Last Name", 150);
+            listViewNotSupervisor.Columns.Add("Telephone Number", 200);
+            listViewNotSupervisor.Columns.Add("Birth Date", 200);
+
+            foreach (Lecturer lecturer in lecturers)
+            {
+                ListViewItem li = new ListViewItem(lecturer.LecturerNumber.ToString());
+
+                li.SubItems.Add(lecturer.FirstName);
+                li.SubItems.Add(lecturer.LastName);
+                li.SubItems.Add(lecturer.TelephoneNumber);
+                li.SubItems.Add(lecturer.BirthDate.ToString());
+                li.Tag = lecturer;
+                listViewSupervisors.Items.Add(li);
+            }
+        }
+
         private void ActivityBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             Activity selectedActivity = ActivityBox.SelectedItem as Activity;
             listViewSupervisors.Items.Clear();
-            DisplaySupervisors(selectedActivity);
-            
+            LecturerService lecturerService = new LecturerService();
+            List<Lecturer> supervisors = lecturerService.GetSupervisors(selectedActivity);
+            List<Lecturer> allLecturers = GetLecturers();
+            foreach(Lecturer lecturer in allLecturers)
+            {
+                if(!supervisors.Contains(lecturer))
+                {
+                    RenderLecturersList(allLecturers);
+                }
+                else
+                {
+                    allLecturers.Remove(lecturer);
+                }
+            }
+
+            RenderSupervisorsList(supervisors);
         }
     }
 }
