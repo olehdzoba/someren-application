@@ -29,13 +29,15 @@
         private void InitializeComponent()
         {
             pnlSupervisors = new System.Windows.Forms.Panel();
+            label1 = new System.Windows.Forms.Label();
             listViewNotSupervisor = new System.Windows.Forms.ListView();
             SelectionActivitylbl = new System.Windows.Forms.Label();
             ActivityBox = new System.Windows.Forms.ComboBox();
             pictureBox3 = new System.Windows.Forms.PictureBox();
             listViewSupervisors = new System.Windows.Forms.ListView();
             Supervisorlbl = new System.Windows.Forms.Label();
-            label1 = new System.Windows.Forms.Label();
+            AddButton_Supervisors = new System.Windows.Forms.Button();
+            RemoveButton_Supervisor = new System.Windows.Forms.Button();
             pnlSupervisors.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             SuspendLayout();
@@ -43,6 +45,8 @@
             // pnlSupervisors
             // 
             pnlSupervisors.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            pnlSupervisors.Controls.Add(RemoveButton_Supervisor);
+            pnlSupervisors.Controls.Add(AddButton_Supervisors);
             pnlSupervisors.Controls.Add(label1);
             pnlSupervisors.Controls.Add(listViewNotSupervisor);
             pnlSupervisors.Controls.Add(SelectionActivitylbl);
@@ -55,6 +59,17 @@
             pnlSupervisors.Name = "pnlSupervisors";
             pnlSupervisors.Size = new System.Drawing.Size(1739, 992);
             pnlSupervisors.TabIndex = 6;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            label1.Location = new System.Drawing.Point(694, 19);
+            label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(349, 65);
+            label1.TabIndex = 6;
+            label1.Text = "Usual Lecturers";
             // 
             // listViewNotSupervisor
             // 
@@ -116,16 +131,23 @@
             Supervisorlbl.TabIndex = 0;
             Supervisorlbl.Text = "Supervisors";
             // 
-            // label1
+            // AddButton_Supervisors
             // 
-            label1.AutoSize = true;
-            label1.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            label1.Location = new System.Drawing.Point(694, 19);
-            label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            label1.Name = "label1";
-            label1.Size = new System.Drawing.Size(349, 65);
-            label1.TabIndex = 6;
-            label1.Text = "Usual Lecturers";
+            AddButton_Supervisors.Location = new System.Drawing.Point(1366, 488);
+            AddButton_Supervisors.Name = "AddButton_Supervisors";
+            AddButton_Supervisors.Size = new System.Drawing.Size(150, 46);
+            AddButton_Supervisors.TabIndex = 7;
+            AddButton_Supervisors.Text = "Add";
+            AddButton_Supervisors.UseVisualStyleBackColor = true;
+            // 
+            // RemoveButton_Supervisor
+            // 
+            RemoveButton_Supervisor.Location = new System.Drawing.Point(1364, 573);
+            RemoveButton_Supervisor.Name = "RemoveButton_Supervisor";
+            RemoveButton_Supervisor.Size = new System.Drawing.Size(150, 46);
+            RemoveButton_Supervisor.TabIndex = 8;
+            RemoveButton_Supervisor.Text = "Remove";
+            RemoveButton_Supervisor.UseVisualStyleBackColor = true;
             // 
             // SupervisorsControl
             // 
@@ -151,5 +173,7 @@
         private System.Windows.Forms.ComboBox ActivityBox;
         private System.Windows.Forms.ListView listViewNotSupervisor;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button RemoveButton_Supervisor;
+        private System.Windows.Forms.Button AddButton_Supervisors;
     }
 }

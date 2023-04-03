@@ -76,7 +76,7 @@ namespace SomerenUI
         {
             ShowControl(allControls["supervisors"]);
             SupervisorsControl supervisorsControl = (SupervisorsControl)allControls["supervisors"];
-            supervisorsControl.DisplayLecturers();
+            //supervisorsControl.DisplayLecturers();
         }
 
         private void ShowActivitiesControl()
