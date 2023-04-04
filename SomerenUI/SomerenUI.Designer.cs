@@ -42,7 +42,7 @@ namespace SomerenUI
             revenueToolStripMenuItem1 = new ToolStripMenuItem();
             vatCalculationToolStripMenuItem = new ToolStripMenuItem();
             timetableToolStripMenuItem = new ToolStripMenuItem();
-            supervisorsToolStripMenuItem = new ToolStripMenuItem();
+            //supervisorsToolStripMenuItem = new ToolStripMenuItem();
             supervisorsToolStripMenuItem1 = new ToolStripMenuItem();
             menuStrip.SuspendLayout();
             SuspendLayout();
@@ -173,7 +173,7 @@ namespace SomerenUI
         private ToolStripMenuItem revenueToolStripMenuItem1;
         private ToolStripMenuItem vatCalculationToolStripMenuItem;
         private ToolStripMenuItem timetableToolStripMenuItem;
-        private ToolStripMenuItem supervisorsToolStripMenuItem;
+        //private ToolStripMenuItem supervisorsToolStripMenuItem;
         private ToolStripMenuItem supervisorsToolStripMenuItem1;
     }
 }

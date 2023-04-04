@@ -97,7 +97,7 @@ namespace SomerenDAL
 
         private void FillItemsSold(List<Drink> drinks)
         {
-            string query = @"SELECT Drinks.DrinkID, COUNT(*) AS ItemsSold
+            string query = @"SELECT Drinks.DrinkID, SUM(Orders.Quantity) AS ItemsSold
                                 FROM Orders
 	                                JOIN Drinks ON Drinks.DrinkID = Orders.DrinkID
                                 GROUP BY Drinks.DrinkID";
