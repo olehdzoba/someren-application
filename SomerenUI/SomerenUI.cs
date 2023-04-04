@@ -183,5 +183,10 @@ namespace SomerenUI
         {
             ShowCashRegisterControl();
         }
+
+        private void supervisorsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowSupervisorsControl();
+        }
     }
 }

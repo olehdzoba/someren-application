@@ -109,7 +109,7 @@ namespace SomerenUI
             listViewSupervisors.Items.Clear();
             listViewNotSupervisor.Items.Clear();
 
-            //List<Lecturer> allLecturers = GetLecturers(); - useless now with GetNonSupervisors method
+            
 
             List<Lecturer> supervisors = GetSupervisors(selectedActivity);
 
