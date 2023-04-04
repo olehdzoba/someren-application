@@ -31,5 +31,13 @@ namespace SomerenService
             return nonSupervisors;
             
         }
+
+        public void CreateSupervisor(int lecturerNumber, int activityID)
+        {
+
+            //Lecturer supervisor = new Lecturer();
+            //supervisor.LecturerNumber = lecturerNumber;
+
+        }
     }
 }

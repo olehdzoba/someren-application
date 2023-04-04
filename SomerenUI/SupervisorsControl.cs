@@ -106,10 +106,10 @@ namespace SomerenUI
         {
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
             LecturerService lecturerService = new LecturerService();
-            //listViewSupervisors.Items.Clear();
-            //listViewNotSupervisor.Items.Clear();
+            listViewSupervisors.Items.Clear();
+            listViewNotSupervisor.Items.Clear();
 
-            //List<Lecturer> allLecturers = GetLecturers();
+            //List<Lecturer> allLecturers = GetLecturers(); - useless now with GetNonSupervisors method
 
             List<Lecturer> supervisors = GetSupervisors(selectedActivity);
 
