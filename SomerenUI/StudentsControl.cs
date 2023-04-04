@@ -44,7 +44,9 @@ namespace SomerenUI
                 {
                     student.StudentNumber.ToString(),
                     student.FirstName,
-                    student.LastName
+                    student.LastName,
+                    student.TelephoneNumber,
+                    student.Class
                 });
 
                 li.Tag = student;

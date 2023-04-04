@@ -35,6 +35,7 @@ namespace SomerenUI
             allControls["revenue"] = new RevenueControl();
             allControls["VAT"] = new VATControl();
             allControls["timetable"] = new TimetableControl();
+            allControls["cashregister"] = new CashRegisterControl();
 
             foreach (UserControl control in allControls.Values)
             {
@@ -63,6 +64,14 @@ namespace SomerenUI
             ShowControl(allControls["students"]);
             StudentsControl studentsControl = (StudentsControl)allControls["students"];
             studentsControl.DisplayStudents();
+        }
+
+        private void ShowCashRegisterControl()
+        {
+            ShowControl(allControls["cashregister"]);
+            CashRegisterControl cashregisterControl = (CashRegisterControl)allControls["cashregister"];
+            cashregisterControl.DisplayCashRegister();
+
         }
 
         private void ShowLecturersControl()
@@ -170,9 +179,9 @@ namespace SomerenUI
             ShowActivitiesTimetable();
         }
 
-        private void supervisorsToolStripMenuItem1_Click(object sender, EventArgs e)
+        private void cashRegisterToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowSupervisorsControl();
+            ShowCashRegisterControl();
         }
     }
 }

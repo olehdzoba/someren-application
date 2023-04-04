@@ -30,33 +30,42 @@ namespace SomerenUI
         /// </summary>
         private void InitializeComponent()
         {
-            menuStrip = new MenuStrip();
-            dashboardToolStripMenuList = new ToolStripMenuItem();
-            dashboardToolStripMenuItem = new ToolStripMenuItem();
-            exitToolStripMenuItem = new ToolStripMenuItem();
-            studentsToolStripMenuItem = new ToolStripMenuItem();
-            lecturersToolStripMenuItem = new ToolStripMenuItem();
-            activitiesToolStripMenuItem = new ToolStripMenuItem();
-            roomsToolStripMenuItem = new ToolStripMenuItem();
-            drinkSuppliesToolStripMenuItem = new ToolStripMenuItem();
-            revenueToolStripMenuItem1 = new ToolStripMenuItem();
-            vatCalculationToolStripMenuItem = new ToolStripMenuItem();
-            timetableToolStripMenuItem = new ToolStripMenuItem();
-            //supervisorsToolStripMenuItem = new ToolStripMenuItem();
-            supervisorsToolStripMenuItem1 = new ToolStripMenuItem();
-            menuStrip.SuspendLayout();
-            SuspendLayout();
+            this.menuStrip = new System.Windows.Forms.MenuStrip();
+            this.dashboardToolStripMenuList = new System.Windows.Forms.ToolStripMenuItem();
+            this.dashboardToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.studentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.lecturersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.activitiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.roomsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.drinkSuppliesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.revenueToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.vatCalculationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.timetableToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cashRegisterToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuStrip.SuspendLayout();
+            this.SuspendLayout();
             // 
             // menuStrip
             // 
-            menuStrip.ImageScalingSize = new System.Drawing.Size(32, 32);
-            menuStrip.Items.AddRange(new ToolStripItem[] { dashboardToolStripMenuList, studentsToolStripMenuItem, lecturersToolStripMenuItem, activitiesToolStripMenuItem, roomsToolStripMenuItem, drinkSuppliesToolStripMenuItem, revenueToolStripMenuItem1, vatCalculationToolStripMenuItem, timetableToolStripMenuItem });
-            menuStrip.Location = new System.Drawing.Point(0, 0);
-            menuStrip.Name = "menuStrip";
-            menuStrip.Padding = new Padding(11, 3, 0, 3);
-            menuStrip.Size = new System.Drawing.Size(1788, 44);
-            menuStrip.TabIndex = 0;
-            menuStrip.Text = "menuStrip1";
+            this.menuStrip.ImageScalingSize = new System.Drawing.Size(32, 32);
+            this.menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.dashboardToolStripMenuList,
+            this.studentsToolStripMenuItem,
+            this.lecturersToolStripMenuItem,
+            this.activitiesToolStripMenuItem,
+            this.roomsToolStripMenuItem,
+            this.drinkSuppliesToolStripMenuItem,
+            this.revenueToolStripMenuItem1,
+            this.vatCalculationToolStripMenuItem,
+            this.timetableToolStripMenuItem,
+            this.cashRegisterToolStripMenuItem});
+            this.menuStrip.Location = new System.Drawing.Point(0, 0);
+            this.menuStrip.Name = "menuStrip";
+            this.menuStrip.Padding = new System.Windows.Forms.Padding(9, 2, 0, 2);
+            this.menuStrip.Size = new System.Drawing.Size(1375, 33);
+            this.menuStrip.TabIndex = 0;
+            this.menuStrip.Text = "menuStrip1";
             // 
             // dashboardToolStripMenuList
             // 
@@ -122,26 +131,33 @@ namespace SomerenUI
             revenueToolStripMenuItem1.Text = "Revenue";
             revenueToolStripMenuItem1.Click += revenueToolStripMenuItem1_Click;
             // 
+            // revenueToolStripMenuItem1
+            // 
+            this.revenueToolStripMenuItem1.Name = "revenueToolStripMenuItem1";
+            this.revenueToolStripMenuItem1.Size = new System.Drawing.Size(94, 29);
+            this.revenueToolStripMenuItem1.Text = "Revenue";
+            this.revenueToolStripMenuItem1.Click += new System.EventHandler(this.revenueToolStripMenuItem1_Click);
+            // 
             // vatCalculationToolStripMenuItem
             // 
-            vatCalculationToolStripMenuItem.Name = "vatCalculationToolStripMenuItem";
-            vatCalculationToolStripMenuItem.Size = new System.Drawing.Size(199, 38);
-            vatCalculationToolStripMenuItem.Text = "VAT Calculation";
-            vatCalculationToolStripMenuItem.Click += vatCalculationToolStripMenuItem_Click;
+            this.vatCalculationToolStripMenuItem.Name = "vatCalculationToolStripMenuItem";
+            this.vatCalculationToolStripMenuItem.Size = new System.Drawing.Size(149, 29);
+            this.vatCalculationToolStripMenuItem.Text = "VAT Calculation";
+            this.vatCalculationToolStripMenuItem.Click += new System.EventHandler(this.vatCalculationToolStripMenuItem_Click);
             // 
             // timetableToolStripMenuItem
             // 
-            timetableToolStripMenuItem.Name = "timetableToolStripMenuItem";
-            timetableToolStripMenuItem.Size = new System.Drawing.Size(140, 38);
-            timetableToolStripMenuItem.Text = "Timetable";
-            timetableToolStripMenuItem.Click += timetableToolStripMenuItem_Click;
+            this.timetableToolStripMenuItem.Name = "timetableToolStripMenuItem";
+            this.timetableToolStripMenuItem.Size = new System.Drawing.Size(105, 29);
+            this.timetableToolStripMenuItem.Text = "Timetable";
+            this.timetableToolStripMenuItem.Click += new System.EventHandler(this.timetableToolStripMenuItem_Click);
             // 
-            // supervisorsToolStripMenuItem1
+            // cashRegisterToolStripMenuItem
             // 
-            supervisorsToolStripMenuItem1.Name = "supervisorsToolStripMenuItem1";
-            supervisorsToolStripMenuItem1.Size = new System.Drawing.Size(359, 44);
-            supervisorsToolStripMenuItem1.Text = "Supervisors";
-            supervisorsToolStripMenuItem1.Click += supervisorsToolStripMenuItem1_Click;
+            this.cashRegisterToolStripMenuItem.Name = "cashRegisterToolStripMenuItem";
+            this.cashRegisterToolStripMenuItem.Size = new System.Drawing.Size(134, 29);
+            this.cashRegisterToolStripMenuItem.Text = "Cash Register";
+            this.cashRegisterToolStripMenuItem.Click += new System.EventHandler(this.cashRegisterToolStripMenuItem_Click);
             // 
             // SomerenUI
             // 
@@ -173,7 +189,6 @@ namespace SomerenUI
         private ToolStripMenuItem revenueToolStripMenuItem1;
         private ToolStripMenuItem vatCalculationToolStripMenuItem;
         private ToolStripMenuItem timetableToolStripMenuItem;
-        //private ToolStripMenuItem supervisorsToolStripMenuItem;
-        private ToolStripMenuItem supervisorsToolStripMenuItem1;
+        private ToolStripMenuItem cashRegisterToolStripMenuItem;
     }
 }
