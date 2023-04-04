@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-
+using System.Linq;
 
 namespace SomerenDAL
 {
@@ -31,6 +31,15 @@ namespace SomerenDAL
             };
 
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
+        }
+
+        public List<Lecturer> SupervisorCheck(Activity activity)
+        {
+            List<Lecturer> allLecturers = GetAll();
+            List<Lecturer> supervisors = GetSupervisors(activity);
+
+            List<Lecturer> nonSupervisors = allLecturers.Where(lecturer => !supervisors.Any(supervisor => supervisor.LecturerNumber == lecturer.LecturerNumber)).ToList();
+            return nonSupervisors;
         }
 
         private List<Lecturer> ReadTables(DataTable dataTable)

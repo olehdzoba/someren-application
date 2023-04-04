@@ -24,5 +24,12 @@ namespace SomerenService
             List<Lecturer> lecturers = lecturerDao.GetSupervisors(activity);
             return lecturers;
         }
+
+        public List<Lecturer> GetNonSupervisors(Activity activity)
+        {
+            List<Lecturer> nonSupervisors = lecturerDao.SupervisorCheck(activity);
+            return nonSupervisors;
+            
+        }
     }
 }

@@ -105,16 +105,16 @@ namespace SomerenUI
         private void ActivityBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
-            
-            listViewSupervisors.Items.Clear();
-            listViewNotSupervisor.Items.Clear();
+            LecturerService lecturerService = new LecturerService();
+            //listViewSupervisors.Items.Clear();
+            //listViewNotSupervisor.Items.Clear();
 
-            List<Lecturer> allLecturers = GetLecturers();
+            //List<Lecturer> allLecturers = GetLecturers();
 
             List<Lecturer> supervisors = GetSupervisors(selectedActivity);
+
             
-            // extract this logic into its own function in dao/service
-            List<Lecturer> nonSupervisors = allLecturers.Where(lecturer => !supervisors.Any(supervisor => supervisor.LecturerNumber == lecturer.LecturerNumber)).ToList();
+            List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
 
             RenderLecturersList(supervisors, true);
             RenderLecturersList(nonSupervisors, false);
