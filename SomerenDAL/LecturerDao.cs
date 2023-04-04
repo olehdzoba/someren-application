@@ -33,6 +33,18 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
         }
 
+        public void AddSupervisor(Lecturer lecturer, Activity activity)
+        {
+            string query = @"INSERT INTO LecturerActivity (LecturerNumber, ActivityID)
+                                VALUES (@LecturerNumber, @ActivityID)";
+            SqlParameter[] sqlParameters = new SqlParameter[] {
+                new SqlParameter("@LecturerNumber", lecturer.LecturerNumber),
+                new SqlParameter("@ActivityID", activity.ActivityID),
+            };
+
+            ExecuteEditQuery(query, sqlParameters);
+        }
+
         public List<Lecturer> SupervisorCheck(Activity activity)
         {
             List<Lecturer> allLecturers = GetAll();
