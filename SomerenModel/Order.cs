@@ -8,8 +8,8 @@ namespace SomerenModel
 {
     public class Order
     {
-        public int OrderID { get; set; }
-        public int DrinkID { get; set; }
+        public int OrderId { get; set; }
+        public int DrinkId { get; set; }
         public int StudentNumber { get; set; }
         public DateTime SellDate { get; set; }
     }

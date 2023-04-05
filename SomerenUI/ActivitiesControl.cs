@@ -43,7 +43,7 @@ namespace SomerenUI
             {
                 ListViewItem li = new ListViewItem(new string[]
                 {
-                    activity.ActivityID.ToString(),
+                    activity.ActivityId.ToString(),
                     activity.Title,
                     activity.StartTime.ToString("dd-MM-yyy HH:ss")
                 });

@@ -122,7 +122,7 @@ namespace SomerenUI
             {
                 ListViewItem li = new ListViewItem(new string[]
                 {
-                    drink.DrinkID.ToString(),
+                    drink.DrinkId.ToString(),
                     drink.Title,
                     drink.Alcoholic ? "Yes" : "No",
                     drink.Price.ToString("F2"),
@@ -168,8 +168,8 @@ namespace SomerenUI
             }
             else
             {
-                CreateOrder(drink.DrinkID, student.StudentNumber);
-                UpdateDrink(drink.DrinkID, drink.Title, drink.Alcoholic, drink.Price, drink.StockQuantity - 1, drink.Vat);
+                CreateOrder(drink.DrinkId, student.StudentNumber);
+                UpdateDrink(drink.DrinkId, drink.Title, drink.Alcoholic, drink.Price, drink.StockQuantity - 1, drink.Vat);
                 DisplayDrinks();
                 labelAmount.Visible = false;
                 buttonCheckout.Visible = false;

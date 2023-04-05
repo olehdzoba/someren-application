@@ -10,7 +10,7 @@ namespace SomerenDAL
     {
         public List<Order> GetAll()
         {
-            string query1 = "SELECT OrderID, DrinkID, StudentNumber, SellDate FROM Orders";
+            string query1 = "SELECT OrderId, DrinkId, StudentNumber, SellDate FROM Orders";
             List<Order> orders = ReadTables(ExecuteSelectQuery(query1, new SqlParameter[0]));
 
             return orders;
@@ -18,11 +18,11 @@ namespace SomerenDAL
 
         public void Create(Order order)
         {
-            string query = @"INSERT INTO Orders (DrinkID, StudentNumber, SellDate)
-                                VALUES (@DrinkID, @StudentNumber, @SellDate)";
+            string query = @"INSERT INTO Orders (DrinkId, StudentNumber, SellDate)
+                                VALUES (@DrinkId, @StudentNumber, @SellDate)";
 
             SqlParameter[] sqlParameters = new SqlParameter[] {
-                new SqlParameter("@DrinkID", order.DrinkID),
+                new SqlParameter("@DrinkId", order.DrinkId),
                 new SqlParameter("@StudentNumber", order.StudentNumber),
                 new SqlParameter("@SellDate", order.SellDate),
 
@@ -39,8 +39,8 @@ namespace SomerenDAL
             {
                 Order order = new Order()
                 {
-                    OrderID = (int)row["OrderID"],
-                    DrinkID = (int)row["DrinkID"],
+                    OrderId = (int)row["OrderId"],
+                    DrinkId = (int)row["DrinkId"],
                     StudentNumber = (int)row["StudentNumber"],
                     SellDate = (DateTime)row["SellDate"],
                 };
