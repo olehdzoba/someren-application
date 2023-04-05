@@ -1,4 +1,5 @@
-﻿using SomerenModel;
+﻿using SomerenDAL;
+using SomerenModel;
 using SomerenService;
 using System;
 using System.Collections.Generic;
@@ -19,13 +20,13 @@ namespace SomerenUI
             InitializeComponent();
             FillActivityOptions();
         }
-        
+
         private void FillActivityOptions()
         {
             ActivityBox.Items.Clear();
 
             List<Activity> activities = GetActivities();
-            
+
             foreach (Activity activity in activities)
             {
                 ActivityBox.Items.Add(activity);
@@ -54,7 +55,8 @@ namespace SomerenUI
                 ActivityService activityService = new ActivityService();
                 List<Activity> activities = activityService.GetActivities();
                 return activities;
-            } catch (Exception e)
+            }
+            catch (Exception e)
             {
                 MessageBox.Show("Something went wrong while loading the activities: " + e.Message);
                 return null;
@@ -83,11 +85,11 @@ namespace SomerenUI
             lecturersList.Clear();
 
             lecturersList.View = View.Details;
-            lecturersList.Columns.Add("Lecturer Number", 150);
-            lecturersList.Columns.Add("First Name", 150);
-            lecturersList.Columns.Add("Last Name", 150);
-            lecturersList.Columns.Add("Telephone Number", 200);
-            lecturersList.Columns.Add("Birth Date", 200);
+            lecturersList.Columns.Add("Lecturer Number", 100);
+            lecturersList.Columns.Add("First Name", 100);
+            lecturersList.Columns.Add("Last Name", 100);
+            lecturersList.Columns.Add("Telephone Number", 150);
+            lecturersList.Columns.Add("Birth Date", 150);
 
             foreach (Lecturer lecturer in lecturers)
             {
@@ -102,26 +104,9 @@ namespace SomerenUI
             }
         }
 
-        private void ActivityBox_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
-            LecturerService lecturerService = new LecturerService();
-            listViewSupervisors.Items.Clear();
-            listViewNotSupervisor.Items.Clear();
-
-            
-
-            List<Lecturer> supervisors = GetSupervisors(selectedActivity);
-
-            
-            List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
-
-            RenderLecturersList(supervisors, true);
-            RenderLecturersList(nonSupervisors, false);
-        }
-
         private void AddButton_Supervisors_Click(object sender, EventArgs e)
         {
+            LecturerDao lecturerDao = new LecturerDao();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
             if (selectedActivity == null)
             {
@@ -137,16 +122,24 @@ namespace SomerenUI
 
             Lecturer lecturer = (Lecturer)listViewNotSupervisor.SelectedItems[0].Tag;
 
-            // implement in appropriate daos and services the following logic:
-            // this function should create a new record in LecturerActivity table with id of activity and id of supervisor
+            
+            LecturerService lecturerService = new LecturerService();
+            lecturerDao.AddSupervisor(lecturer, selectedActivity);
 
-            // MakeLecturerSupervisor(lecturer, selectedActivity)
+            List<Lecturer> supervisors = GetSupervisors(selectedActivity);
+            List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
 
-            // display (refresh) both lists
+            listViewSupervisors.Items.Clear();
+            listViewNotSupervisor.Items.Clear();
+
+            RenderLecturersList(supervisors, true);
+            RenderLecturersList(nonSupervisors, false);
+            
         }
 
         private void RemoveButton_Supervisor_Click(object sender, EventArgs e)
         {
+            LecturerDao lecturerDao = new LecturerDao();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
             if (selectedActivity == null)
             {
@@ -162,12 +155,37 @@ namespace SomerenUI
 
             Lecturer lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
 
-            // implement in appropriate daos and services the following logic:
-            // this function should search for a record with id of activity and id of supervisor in the LecturerActivity table and delete this record
+            
+            LecturerService lecturerService = new LecturerService();
+            lecturerDao.DeleteSupervisor(lecturer);
 
-            // RemoveSupervisor(lecturer, selectedActivity)
+            List<Lecturer> supervisors = GetSupervisors(selectedActivity);
+            List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
 
-            // display (refresh) both lists
+            listViewSupervisors.Items.Clear();
+            listViewNotSupervisor.Items.Clear();
+
+            RenderLecturersList(supervisors, true);
+            RenderLecturersList(nonSupervisors, false);
+            
+        }
+
+        private void ActivityBox_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
+            LecturerService lecturerService = new LecturerService();
+            listViewSupervisors.Items.Clear();
+            listViewNotSupervisor.Items.Clear();
+
+
+
+            List<Lecturer> supervisors = GetSupervisors(selectedActivity);
+
+
+            List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
+
+            RenderLecturersList(supervisors, true);
+            RenderLecturersList(nonSupervisors, false);
         }
     }
 }

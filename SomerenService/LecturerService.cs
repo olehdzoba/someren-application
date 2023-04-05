@@ -32,12 +32,20 @@ namespace SomerenService
             
         }
 
-        public void CreateSupervisor(int lecturerNumber, int activityID)
+        public void CreateSupervisor(Lecturer lecturer, Activity activity)
         {
 
-            //Lecturer supervisor = new Lecturer();
-            //supervisor.LecturerNumber = lecturerNumber;
+            Lecturer newSupervisor = lecturer;
+            Activity selectedActivity = activity;
+            lecturerDao.AddSupervisor(newSupervisor, selectedActivity);
+        }
 
+        public void DeleteSupervisor(Lecturer lecturer)
+        {
+
+            Lecturer unSupervised = lecturer;
+            //Activity selectedActivity = activity;
+            lecturerDao.DeleteSupervisor(unSupervised);
         }
     }
 }
