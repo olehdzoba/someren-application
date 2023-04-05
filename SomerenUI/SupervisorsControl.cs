@@ -141,6 +141,13 @@ namespace SomerenUI
         {
             LecturerDao lecturerDao = new LecturerDao();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
+            Lecturer lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
+            
+            LecturerService lecturerService = new LecturerService();
+            List<Lecturer> supervisors = GetSupervisors(selectedActivity);
+            List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
+
+
             if (selectedActivity == null)
             {
                 MessageBox.Show("Please select an activity from the list");
@@ -153,20 +160,44 @@ namespace SomerenUI
                 return;
             }
 
-            Lecturer lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
+            DialogResult supervisorResult = MessageBox.Show("Are you sure you want to delete this supervisor?","Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if(supervisorResult == DialogResult.Yes)
+            {
+                lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
+
+
+                lecturerService = new LecturerService();
+                lecturerDao.DeleteSupervisor(lecturer);
+
+                supervisors = GetSupervisors(selectedActivity);
+                nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
+
+                listViewSupervisors.Items.Clear();
+                listViewNotSupervisor.Items.Clear();
+
+                RenderLecturersList(supervisors, true);
+                RenderLecturersList(nonSupervisors, false);
+            }
+            else
+            {
+                MessageBox.Show("You chose no!");
+            }
+
+
+            //Lecturer lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
 
             
-            LecturerService lecturerService = new LecturerService();
-            lecturerDao.DeleteSupervisor(lecturer);
+            //LecturerService lecturerService = new LecturerService();
+            //lecturerDao.DeleteSupervisor(lecturer);
 
-            List<Lecturer> supervisors = GetSupervisors(selectedActivity);
-            List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
+            //List<Lecturer> supervisors = GetSupervisors(selectedActivity);
+            //List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
 
-            listViewSupervisors.Items.Clear();
-            listViewNotSupervisor.Items.Clear();
+            //listViewSupervisors.Items.Clear();
+            //listViewNotSupervisor.Items.Clear();
 
-            RenderLecturersList(supervisors, true);
-            RenderLecturersList(nonSupervisors, false);
+            //RenderLecturersList(supervisors, true);
+            //RenderLecturersList(nonSupervisors, false);
             
         }
 
