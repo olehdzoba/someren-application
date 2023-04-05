@@ -9,6 +9,29 @@ namespace SomerenService
 {
     public class TimetableService
     {
+        public DateTime ValidateInputDate(DateTime start, DateTime end, DateTime input)
+        {
+            if (input < start)
+            {
+                return start;
+            }
+            else if (input > end)
+            {
+                return end;
+            }
+            else
+            {
+                return input;
+            }
+        }
+
+        public int CountWeeksBetween(DateTime start, DateTime end)
+        {
+            TimeSpan timeSpan = end - start;
+            int totalWeeks = (int)Math.Floor(timeSpan.Days / 7f);
+            return totalWeeks;
+        }
+
         public int GetWeekNumber(DateTime date)
         {
             return CultureInfo.InvariantCulture.Calendar.GetWeekOfYear(date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
@@ -18,11 +41,6 @@ namespace SomerenService
         {
             DateTime monday = date.AddDays(-(int)date.DayOfWeek + (int)DayOfWeek.Monday);
             return monday;
-        }
-
-        public DateTime GetDateWithOffset(DateTime anchorDate, int weekOffset)
-        {
-            return anchorDate.AddDays(7 * weekOffset);
         }
 
         public List<DateTime> GetWeekDays(DateTime date)
