@@ -19,7 +19,7 @@ namespace SomerenDAL
                                 WHERE SellDate BETWEEN @StartDate AND @EndDate";
 
             string query2 = @"SELECT SUM(Drinks.Price) AS Turnover 
-                                FROM Drinks JOIN Orders ON Drinks.DrinkID = Orders.DrinkID 
+                                FROM Drinks JOIN Orders ON Drinks.DrinkId = Orders.DrinkId 
                                 WHERE SellDate BETWEEN @StartDate AND @EndDate";
 
             string query3 = @"SELECT COUNT(DISTINCT StudentNumber) AS TotalCustomers 
