@@ -27,20 +27,21 @@ namespace SomerenUI
             ClearTimetable();
 
             List<Activity> activities = GetActivities();
+            TimetableService timetableService = new TimetableService();
 
-            int lastActivityWeek = GetWeekNumber(activities[activities.Count - 1].StartTime);
-            int displayedWeek = lastActivityWeek + weekOffset;
-            DateTime displayedWeekStart = GetWeekStart(activities[activities.Count - 1].StartTime.AddDays(weekOffset * 7));
+            DateTime lastActivityTime = activities[activities.Count - 1].StartTime;
+            int displayedWeek = timetableService.GetWeekNumber(lastActivityTime) + weekOffset;
+            DateTime displayedDate = timetableService.GetDateWithOffset(lastActivityTime, weekOffset);
+
+            UpdateTimetableDates(displayedDate);
 
             foreach (Activity activity in activities)
             {
-                if (GetWeekNumber(activity.StartTime) == displayedWeek)
+                if (timetableService.GetWeekNumber(activity.StartTime) == displayedWeek)
                 {
                     FillTimetableActivity(activity);
                 }
             }
-
-            UpdateTimetableDates(displayedWeekStart);
         }
 
         private void InitializeTimetable()
@@ -91,7 +92,9 @@ namespace SomerenUI
 
         private void UpdateTimetableDates(DateTime date)
         {
-            List<DateTime> weekdays = GetWeekDays(date);
+            TimetableService timetableService = new TimetableService();
+            List<DateTime> weekdays = timetableService.GetWeekDays(date);
+
             foreach (DateTime weekday in weekdays)
             {
                 switch (weekday.DayOfWeek)
@@ -113,35 +116,6 @@ namespace SomerenUI
                         break;
                 }
             }
-        }
-
-        private int GetWeekNumber(DateTime date)
-        {
-            return CultureInfo.InvariantCulture.Calendar.GetWeekOfYear(date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
-        }
-        public static DateTime GetWeekStart(DateTime date)
-        {
-            // Calculate the Monday of the week
-            DateTime monday = date.AddDays(-(int)date.DayOfWeek + (int)DayOfWeek.Monday);
-
-            return monday;
-        }
-
-        public static List<DateTime> GetWeekDays(DateTime date)
-        {
-            List<DateTime> weekdays = new List<DateTime>();
-
-            // Calculate the Monday of the week
-            DateTime monday = date.AddDays(-(int)date.DayOfWeek + (int)DayOfWeek.Monday);
-
-            // Add the dates for all weekdays of the week
-            weekdays.Add(monday); // Monday
-            weekdays.Add(monday.AddDays(1)); // Tuesday
-            weekdays.Add(monday.AddDays(2)); // Wednesday
-            weekdays.Add(monday.AddDays(3)); // Thursday
-            weekdays.Add(monday.AddDays(4)); // Friday
-
-            return weekdays;
         }
 
         private List<Activity> GetActivities()
