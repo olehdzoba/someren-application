@@ -28,6 +28,7 @@ namespace SomerenUI
             allControls["dashboard"] = new DashboardControl();
             allControls["students"] = new StudentsControl();
             allControls["lecturers"] = new LecturersControl();
+            allControls["participants"] = new ParticipantsControl();
             allControls["activities"] = new ActivitiesControl();
             allControls["rooms"] = new RoomsControl();
             allControls["drinks"] = new DrinksControl();
@@ -63,6 +64,13 @@ namespace SomerenUI
             ShowControl(allControls["students"]);
             StudentsControl studentsControl = (StudentsControl)allControls["students"];
             studentsControl.DisplayStudents();
+        }
+
+        private void ShowParticipantsControl()
+        {
+            ShowControl(allControls["participants"]);
+            ParticipantsControl participantsControl = (ParticipantsControl)allControls["participants"];
+            //participantsControl.DisplayStudents();
         }
 
         private void ShowCashRegisterControl()
@@ -173,6 +181,11 @@ namespace SomerenUI
         private void cashRegisterToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowCashRegisterControl();
+        }
+
+        private void participantActivityToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowParticipantsControl();
         }
     }
 }
