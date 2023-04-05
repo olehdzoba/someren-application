@@ -40,12 +40,12 @@ namespace SomerenService
             lecturerDao.AddSupervisor(newSupervisor, selectedActivity);
         }
 
-        public void DeleteSupervisor(Lecturer lecturer)
+        public void DeleteSupervisor(Lecturer lecturer, Activity activity)
         {
 
             Lecturer unSupervised = lecturer;
-            //Activity selectedActivity = activity;
-            lecturerDao.DeleteSupervisor(unSupervised);
+            Activity selectedActivity = activity;
+            lecturerDao.DeleteSupervisor(unSupervised, selectedActivity);
         }
     }
 }

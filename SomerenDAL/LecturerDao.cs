@@ -45,12 +45,12 @@ namespace SomerenDAL
             ExecuteEditQuery(query, sqlParameters);
         }
 
-        public void DeleteSupervisor(Lecturer lecturer)
+        public void DeleteSupervisor(Lecturer lecturer, Activity activity)
         {
-            string query = @"DELETE FROM LecturerActivity WHERE LecturerNumber = @LecturerNumber";
+            string query = @"DELETE FROM LecturerActivity WHERE LecturerNumber = @LecturerNumber AND ActivityID = @ActivityID";
             SqlParameter[] sqlParameters = new SqlParameter[] {
                 new SqlParameter("@LecturerNumber", lecturer.LecturerNumber),
-                //new SqlParameter("@ActivityID", activity.ActivityID),
+                new SqlParameter("@ActivityID", activity.ActivityID),
             };
             ExecuteEditQuery(query, sqlParameters);
         }

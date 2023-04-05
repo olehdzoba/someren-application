@@ -167,7 +167,7 @@ namespace SomerenUI
 
 
                 lecturerService = new LecturerService();
-                lecturerDao.DeleteSupervisor(lecturer);
+                lecturerDao.DeleteSupervisor(lecturer, selectedActivity);
 
                 supervisors = GetSupervisors(selectedActivity);
                 nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
@@ -183,22 +183,6 @@ namespace SomerenUI
                 MessageBox.Show("You chose no!");
             }
 
-
-            //Lecturer lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
-
-            
-            //LecturerService lecturerService = new LecturerService();
-            //lecturerDao.DeleteSupervisor(lecturer);
-
-            //List<Lecturer> supervisors = GetSupervisors(selectedActivity);
-            //List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
-
-            //listViewSupervisors.Items.Clear();
-            //listViewNotSupervisor.Items.Clear();
-
-            //RenderLecturersList(supervisors, true);
-            //RenderLecturersList(nonSupervisors, false);
-            
         }
 
         private void ActivityBox_SelectedIndexChanged_1(object sender, EventArgs e)
