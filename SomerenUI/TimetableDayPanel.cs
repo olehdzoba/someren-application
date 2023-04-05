@@ -11,6 +11,8 @@ namespace SomerenUI
     public partial class TimetableDayPanel : UserControl
     {
         private DayOfWeek day;
+        private bool activitiesShown = false;
+
         public TimetableDayPanel(DayOfWeek day)
         {
             InitializeComponent();
@@ -20,43 +22,35 @@ namespace SomerenUI
 
         public void AddActivity(Activity activity)
         {
-            if (activitiesListView.Items.Count == 0)
-            {
-                pnlDay.BringToFront();   
-            }
-
             List<Lecturer> supervisors = GetActivitySupervisor(activity);
-            string supervisorsField;
-            
-            if (supervisors == null)
-            {
-                supervisorsField = "ERROR";
-            }
-            else if (supervisors.Count == 0)
-            {
-                supervisorsField = "Unsupervised";
-            }
-            else
-            {
-                supervisorsField = string.Join(", ", supervisors.Select(supervisor => supervisor.FullName));
-            }
 
             ListViewItem li = new ListViewItem(new string[]
             {
                 activity.Title,
                 activity.StartTime.ToString("dd-MM-yyyy HH:mm"),
-                supervisorsField
+                supervisors.Count == 0 ? 
+                    "Unsupervised" : string.Join(", ", supervisors.Select(supervisor => supervisor.FullName))
             });
 
             li.Tag = activity;
 
             activitiesListView.Items.Add(li);
+
+            Refresh();
+
+            if (!activitiesShown)
+            {
+                pnlDay.BringToFront();
+                activitiesShown = true;
+            }
         }
 
         public void ClearActivities()
         {
-            activitiesListView.Items.Clear();
             pnlNoActivities.BringToFront();
+            activitiesShown = false;
+
+            activitiesListView.Items.Clear();
         }
 
         public void SetDate(DateTime date)
