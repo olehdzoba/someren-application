@@ -43,7 +43,7 @@ namespace SomerenUI
 
                 ListViewItem li = new ListViewItem(new string[]
                 {
-                    room.RoomID.ToString(),
+                    room.RoomId.ToString(),
                     room.RoomNumber.ToString(),
                     room.Floor.ToString(),
                     room.Building.ToString(),
