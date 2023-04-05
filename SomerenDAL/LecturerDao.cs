@@ -22,12 +22,12 @@ namespace SomerenDAL
             string query = @"SELECT Lecturers.LecturerNumber, FirstName, LastName, TelephoneNumber, BirthDate
 	                            FROM LecturerActivity 
 		                            JOIN Lecturers ON LecturerActivity.LecturerNumber = Lecturers.LecturerNumber
-		                            JOIN Activities ON LecturerActivity.ActivityID = Activities.ActivityID
-	                            WHERE Activities.ActivityID = @ActivityID";
+		                            JOIN Activities ON LecturerActivity.ActivityId = Activities.ActivityId
+	                            WHERE Activities.ActivityId = @ActivityId";
 
             SqlParameter[] sqlParameters = new SqlParameter[]
             {
-                new SqlParameter("@ActivityID", activity.ActivityID)
+                new SqlParameter("@ActivityId", activity.ActivityId)
             };
 
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));

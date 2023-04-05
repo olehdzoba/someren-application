@@ -8,7 +8,7 @@ namespace SomerenModel
 {
     public class Drink
     {
-        public int DrinkID { get; set; }
+        public int DrinkId { get; set; }
 
         public string Title { get; set; }
 
