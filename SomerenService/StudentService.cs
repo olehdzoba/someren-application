@@ -6,17 +6,38 @@ namespace SomerenService
 {
     public class StudentService
     {
-        private StudentDao studentdb;
+        private StudentDao studentDao;
 
         public StudentService()
         {
-            studentdb = new StudentDao();
+            studentDao = new StudentDao();
         }
 
         public List<Student> GetStudents()
         {
-            List<Student> students = studentdb.GetAll();
+            List<Student> students = studentDao.GetAll();
             return students;
+        }
+
+        public List<Student> GetParticipants(Activity activity)
+        {
+            List<Student> students = studentDao.GetParticipants(activity);
+            return students;
+        }
+
+        public List<Student> GetNonParticipants(Activity activity)
+        {
+            List<Student> nonParticipants = studentDao.ParticipantCheck(activity);
+            return nonParticipants;
+            
+        }
+
+        public void CreateParticipants(int studentNumber, int activityID)
+        {
+
+             Student participant = new Student();
+             participant.StudentNumber = studentNumber;
+
         }
     }
 }
