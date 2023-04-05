@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.pnlTimetable = new System.Windows.Forms.Panel();
+            this.weekLabel = new System.Windows.Forms.Label();
+            this.timetableDatePicker = new System.Windows.Forms.DateTimePicker();
             this.nextWeekButton = new System.Windows.Forms.Button();
             this.previousWeekButton = new System.Windows.Forms.Button();
             this.daysFlowLayoutPanel = new System.Windows.Forms.FlowLayoutPanel();
@@ -41,6 +43,8 @@
             // pnlTimetable
             // 
             this.pnlTimetable.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.pnlTimetable.Controls.Add(this.weekLabel);
+            this.pnlTimetable.Controls.Add(this.timetableDatePicker);
             this.pnlTimetable.Controls.Add(this.nextWeekButton);
             this.pnlTimetable.Controls.Add(this.previousWeekButton);
             this.pnlTimetable.Controls.Add(this.daysFlowLayoutPanel);
@@ -52,9 +56,26 @@
             this.pnlTimetable.Size = new System.Drawing.Size(1070, 620);
             this.pnlTimetable.TabIndex = 6;
             // 
+            // weekLabel
+            // 
+            this.weekLabel.AutoSize = true;
+            this.weekLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.weekLabel.Location = new System.Drawing.Point(15, 69);
+            this.weekLabel.Name = "weekLabel";
+            this.weekLabel.Size = new System.Drawing.Size(0, 28);
+            this.weekLabel.TabIndex = 7;
+            // 
+            // timetableDatePicker
+            // 
+            this.timetableDatePicker.Location = new System.Drawing.Point(198, 576);
+            this.timetableDatePicker.Name = "timetableDatePicker";
+            this.timetableDatePicker.Size = new System.Drawing.Size(250, 27);
+            this.timetableDatePicker.TabIndex = 6;
+            this.timetableDatePicker.CloseUp += new System.EventHandler(this.timetableDatePicker_CloseUp);
+            // 
             // nextWeekButton
             // 
-            this.nextWeekButton.Location = new System.Drawing.Point(732, 566);
+            this.nextWeekButton.Location = new System.Drawing.Point(732, 576);
             this.nextWeekButton.Name = "nextWeekButton";
             this.nextWeekButton.Size = new System.Drawing.Size(163, 29);
             this.nextWeekButton.TabIndex = 5;
@@ -64,7 +85,7 @@
             // 
             // previousWeekButton
             // 
-            this.previousWeekButton.Location = new System.Drawing.Point(15, 566);
+            this.previousWeekButton.Location = new System.Drawing.Point(15, 576);
             this.previousWeekButton.Name = "previousWeekButton";
             this.previousWeekButton.Size = new System.Drawing.Size(163, 29);
             this.previousWeekButton.TabIndex = 4;
@@ -76,10 +97,10 @@
             // 
             this.daysFlowLayoutPanel.AutoScroll = true;
             this.daysFlowLayoutPanel.BackColor = System.Drawing.SystemColors.Control;
-            this.daysFlowLayoutPanel.Location = new System.Drawing.Point(15, 67);
+            this.daysFlowLayoutPanel.Location = new System.Drawing.Point(15, 113);
             this.daysFlowLayoutPanel.Name = "daysFlowLayoutPanel";
             this.daysFlowLayoutPanel.Padding = new System.Windows.Forms.Padding(15);
-            this.daysFlowLayoutPanel.Size = new System.Drawing.Size(880, 470);
+            this.daysFlowLayoutPanel.Size = new System.Drawing.Size(880, 447);
             this.daysFlowLayoutPanel.TabIndex = 3;
             this.daysFlowLayoutPanel.WrapContents = false;
             // 
@@ -127,5 +148,7 @@
         private System.Windows.Forms.FlowLayoutPanel daysFlowLayoutPanel;
         private System.Windows.Forms.Button nextWeekButton;
         private System.Windows.Forms.Button previousWeekButton;
+        private System.Windows.Forms.Label weekLabel;
+        private System.Windows.Forms.DateTimePicker timetableDatePicker;
     }
 }
