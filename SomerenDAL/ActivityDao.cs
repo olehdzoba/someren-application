@@ -17,6 +17,18 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
+        public DateTime GetLastTime()
+        {
+            string query = "SELECT TOP 1 StartTime FROM Activities ORDER BY StartTime DESC";
+            return (DateTime)ExecuteSelectQuery(query, new SqlParameter[0]).Rows[0]["StartTime"];
+        }
+
+        public DateTime GetFirstTime()
+        {
+            string query = "SELECT TOP 1 StartTime FROM Activities ORDER BY StartTime ASC";
+            return (DateTime)ExecuteSelectQuery(query, new SqlParameter[0]).Rows[0]["StartTime"];
+        }
+
         private List<Activity> ReadTables(DataTable dataTable)
         {
             List<Activity> activities = new List<Activity>();

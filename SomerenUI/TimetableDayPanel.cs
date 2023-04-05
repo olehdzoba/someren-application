@@ -11,7 +11,6 @@ namespace SomerenUI
     public partial class TimetableDayPanel : UserControl
     {
         private DayOfWeek day;
-        private bool activitiesShown = false;
 
         public TimetableDayPanel(DayOfWeek day)
         {
@@ -35,21 +34,22 @@ namespace SomerenUI
             li.Tag = activity;
 
             activitiesListView.Items.Add(li);
+        }
 
-            Refresh();
-
-            if (!activitiesShown)
+        public void DisplayActivities()
+        {
+            if (activitiesListView.Items.Count > 0)
             {
                 pnlDay.BringToFront();
-                activitiesShown = true;
+            }
+            else
+            {
+                pnlNoActivities.BringToFront();
             }
         }
 
         public void ClearActivities()
         {
-            pnlNoActivities.BringToFront();
-            activitiesShown = false;
-
             activitiesListView.Items.Clear();
         }
 
