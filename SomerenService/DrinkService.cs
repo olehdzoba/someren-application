@@ -49,7 +49,7 @@ namespace SomerenService
 
         public void UpdateDrink(Drink drink)
         {
-            UpdateDrinkById(drink.DrinkID, drink.Title, drink.Alcoholic, drink.Price, drink.StockQuantity, drink.Vat);
+            UpdateDrinkById(drink.DrinkId, drink.Title, drink.Alcoholic, drink.Price, drink.StockQuantity, drink.Vat);
         }
 
         public void ValidateDrinkProperties(string title, decimal price, int stockQuantity, int vat)

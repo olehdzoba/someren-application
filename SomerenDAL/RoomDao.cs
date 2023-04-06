@@ -10,7 +10,7 @@ namespace SomerenDAL
     {
         public List<Room> GetAll()
         {
-            string query = "SELECT RoomID, RoomNumber, Floor, Building, Capacity FROM Rooms";
+            string query = "SELECT RoomId, RoomNumber, Floor, Building, Capacity FROM Rooms";
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
@@ -22,7 +22,7 @@ namespace SomerenDAL
             {
                 Room room = new Room()
                 {
-                    RoomID = (int)dr["RoomID"],
+                    RoomId = (int)dr["RoomId"],
                     RoomNumber = (int)dr["RoomNumber"],
                     Capacity = (int)dr["Capacity"],
                     Floor = (int)dr["Floor"],

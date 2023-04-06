@@ -21,12 +21,12 @@ namespace SomerenDAL
             string query = @"SELECT Students.StudentNumber, FirstName, LastName, TelephoneNumber, Class
 	                            FROM StudentActivity 
 		                            JOIN Students ON StudentActivity.StudentNumber = Students.StudentNumber
-		                            JOIN Activities ON StudentActivity.ActivityID = Activities.ActivityID
-	                            WHERE Activities.ActivityID = @ActivityID";
+		                            JOIN Activities ON StudentActivity.ActivityId = Activities.ActivityId
+	                            WHERE Activities.ActivityId = @ActivityId";
 
             SqlParameter[] sqlParameters = new SqlParameter[]
             {
-                new SqlParameter("@ActivityID", activity.ActivityID)
+                new SqlParameter("@ActivityId", activity.ActivityId)
             };
 
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
@@ -34,11 +34,11 @@ namespace SomerenDAL
 
         public void AddParticipant(Student student, Activity activity)
         {
-            string query = @"INSERT INTO StudentActivity (StudentNumber, ActivityID)
-                                VALUES (@StudentNumber, @ActivityID)";
+            string query = @"INSERT INTO StudentActivity (StudentNumber, ActivityId)
+                                VALUES (@StudentNumber, @ActivityId)";
             SqlParameter[] sqlParameters = new SqlParameter[] {
                 new SqlParameter("@StudentNumber", student.StudentNumber),
-                new SqlParameter("@ActivityID", activity.ActivityID),
+                new SqlParameter("@ActivityId", activity.ActivityId),
             };
 
             ExecuteEditQuery(query, sqlParameters);
@@ -46,10 +46,10 @@ namespace SomerenDAL
 
         public void DeleteParticipant(Student student, Activity activity)
         {
-            string query = @"DELETE FROM StudentActivity WHERE StudentNumber = @StudentNumber AND ActivityID = @ActivityID";
+            string query = @"DELETE FROM StudentActivity WHERE StudentNumber = @StudentNumber AND ActivityId = @ActivityId";
             SqlParameter[] sqlParameters = new SqlParameter[] {
                 new SqlParameter("@StudentNumber", student.StudentNumber),
-                new SqlParameter("@ActivityID", activity.ActivityID),
+                new SqlParameter("@ActivityId", activity.ActivityId),
             };
             ExecuteEditQuery(query, sqlParameters);
         }

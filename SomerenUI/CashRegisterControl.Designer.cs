@@ -113,7 +113,7 @@
             // 
             // columnHeader4
             // 
-            this.columnHeader4.Text = "DrinkID";
+            this.columnHeader4.Text = "DrinkId";
             this.columnHeader4.Width = 70;
             // 
             // columnHeader5
