@@ -36,7 +36,7 @@ namespace SomerenService
         {
             Order order = new Order()
             {
-                DrinkID = drinkId,
+                DrinkId = drinkId,
                 StudentNumber = studentNumber,
                 SellDate = DateTime.Now,
             };

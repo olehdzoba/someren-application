@@ -19,11 +19,11 @@ namespace SomerenDAL
             string query;
             if (sorted)
             {
-                query = "SELECT DrinkID, Title, Alcoholic, Price, StockQuantity, VAT FROM Drinks ORDER BY Title";
+                query = "SELECT DrinkId, Title, Alcoholic, Price, StockQuantity, VAT FROM Drinks ORDER BY Title";
             }
             else
             {
-                query = "SELECT DrinkID, Title, Alcoholic, Price, StockQuantity, VAT FROM Drinks";
+                query = "SELECT DrinkId, Title, Alcoholic, Price, StockQuantity, VAT FROM Drinks";
             }   
 
             List<Drink> drinks = ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
@@ -50,7 +50,7 @@ namespace SomerenDAL
         {
             string query = @"UPDATE Drinks 
                                 SET Title = @Title, Alcoholic = @Alcoholic, Price = @Price, StockQuantity = @StockQuantity, VAT = @VAT
-                                WHERE DrinkID = @Id";
+                                WHERE DrinkId = @Id";
 
             SqlParameter[] sqlParameters = new SqlParameter[] {
                 new SqlParameter("@Id", id),
@@ -66,21 +66,21 @@ namespace SomerenDAL
 
         public void Update(Drink drink)
         {
-            UpdateById(drink.DrinkID, drink.Title, drink.Alcoholic, drink.Price, drink.StockQuantity, drink.Vat);
+            UpdateById(drink.DrinkId, drink.Title, drink.Alcoholic, drink.Price, drink.StockQuantity, drink.Vat);
         }
 
         public void Delete(Drink drink)
         {
-            string query = "DELETE FROM Drinks WHERE DrinkID = @Id";
-            SqlParameter[] sqlParameters = new SqlParameter[] { new SqlParameter("@Id", drink.DrinkID) };
+            string query = "DELETE FROM Drinks WHERE DrinkId = @Id";
+            SqlParameter[] sqlParameters = new SqlParameter[] { new SqlParameter("@Id", drink.DrinkId) };
             ExecuteEditQuery(query, sqlParameters);
         }
 
         public List<Drink> GetInTimeRange(DateTime startTime, DateTime endTime)
         {
-            string query = @"SELECT Drinks.DrinkID, Title, Alcoholic, Price, StockQuantity, VAT 
+            string query = @"SELECT Drinks.DrinkId, Title, Alcoholic, Price, StockQuantity, VAT 
                                 FROM Drinks
-	                                JOIN Orders ON Drinks.DrinkID = Orders.DrinkID
+	                                JOIN Orders ON Drinks.DrinkId = Orders.DrinkId
 	                                WHERE Orders.SellDate BETWEEN @StartTime AND @EndTime";
 
             SqlParameter[] sqlParameters = new SqlParameter[]
@@ -97,24 +97,24 @@ namespace SomerenDAL
 
         private void FillItemsSold(List<Drink> drinks)
         {
-            string query = @"SELECT Drinks.DrinkID, COUNT(*) AS ItemsSold
+            string query = @"SELECT Drinks.DrinkId, COUNT(*) AS ItemsSold
                                 FROM Orders
-	                                JOIN Drinks ON Drinks.DrinkID = Orders.DrinkID
-                                GROUP BY Drinks.DrinkID";
+	                                JOIN Drinks ON Drinks.DrinkId = Orders.DrinkId
+                                GROUP BY Drinks.DrinkId";
 
             DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[0]);
             Dictionary<int, int> itemsSold = new Dictionary<int, int>();
             
             foreach (DataRow row in dataTable.Rows)
             {
-                itemsSold[(int)row["DrinkID"]] = (int)row["ItemsSold"];
+                itemsSold[(int)row["DrinkId"]] = (int)row["ItemsSold"];
             }
 
             foreach (Drink drink in drinks)
             {
-                if (itemsSold.ContainsKey(drink.DrinkID))
+                if (itemsSold.ContainsKey(drink.DrinkId))
                 {
-                    drink.ItemsSold = itemsSold[drink.DrinkID];
+                    drink.ItemsSold = itemsSold[drink.DrinkId];
                 }
                 else
                 {
@@ -131,7 +131,7 @@ namespace SomerenDAL
             {
                 Drink drink = new Drink()
                 {
-                    DrinkID = (int)row["DrinkID"],
+                    DrinkId = (int)row["DrinkId"],
                     Title = (string)row["Title"],
                     Alcoholic = (bool)row["Alcoholic"],
                     Price = (decimal)row["Price"],

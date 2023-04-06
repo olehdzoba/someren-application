@@ -10,37 +10,63 @@ namespace SomerenUI
     public partial class TimetableControl : UserControl
     {
         private int weekOffset = 0;
-        TimetableDayPanel monday;
-        TimetableDayPanel tuesday;
-        TimetableDayPanel wednesday;
-        TimetableDayPanel thursday;
-        TimetableDayPanel friday;
+        private DateTime initialTimetableDate;
+        private DateTime previousSelectedDate;
+
+        private TimetableDayPanel monday;
+        private TimetableDayPanel tuesday;
+        private TimetableDayPanel wednesday;
+        private TimetableDayPanel thursday;
+        private TimetableDayPanel friday;
+
+        private TimetableService timetableService;
+        private ActivityService activityService;
 
         public TimetableControl()
         {
             InitializeComponent();
             InitializeTimetable();
+
+            timetableDatePicker.Value = DateTime.Now;
+            previousSelectedDate = timetableDatePicker.Value;
+
+            timetableService = new TimetableService();
+            activityService = new ActivityService();
+
+            DateTime firstActivityTime = activityService.GetFirstActivityTime();
+            DateTime lastActivityTime = activityService.GetLastActivityTime();
+
+            timetableDatePicker.MinDate = firstActivityTime;
+            timetableDatePicker.MaxDate = lastActivityTime;
+
+            initialTimetableDate = timetableService.ValidateInputDate(firstActivityTime, lastActivityTime, DateTime.Now);
         }
 
         public void DisplayTimetable()
         {
+            DisableControls();
             ClearTimetable();
 
             List<Activity> activities = GetActivities();
 
-            int lastActivityWeek = GetWeekNumber(activities[activities.Count - 1].StartTime);
-            int displayedWeek = lastActivityWeek + weekOffset;
-            DateTime displayedWeekStart = GetWeekStart(activities[activities.Count - 1].StartTime.AddDays(weekOffset * 7));
+            int displayedWeek = timetableService.GetWeekNumber(initialTimetableDate) + weekOffset;
+            DateTime displayedDate = initialTimetableDate.AddDays(7 * weekOffset);
+
+            UpdateTimetableWeek(displayedWeek);
+            UpdateTimetableDates(displayedDate);
+
+            Refresh();
 
             foreach (Activity activity in activities)
             {
-                if (GetWeekNumber(activity.StartTime) == displayedWeek)
+                if (timetableService.GetWeekNumber(activity.StartTime) == displayedWeek)
                 {
                     FillTimetableActivity(activity);
                 }
             }
 
-            UpdateTimetableDates(displayedWeekStart);
+            DisplayDays();
+            EnableControls();
         }
 
         private void InitializeTimetable()
@@ -58,6 +84,30 @@ namespace SomerenUI
             daysFlowLayoutPanel.Controls.Add(friday);
         }
 
+        private void DisableControls()
+        {
+            previousWeekButton.Enabled = false;
+            timetableDatePicker.Enabled = false;
+            nextWeekButton.Enabled = false;
+        }
+
+        private void EnableControls()
+        {
+            previousWeekButton.Enabled = true;
+            timetableDatePicker.Enabled = true;
+            nextWeekButton.Enabled = true;
+        }
+
+        private void DisplayDays()
+        {
+            monday.DisplayActivities();
+            tuesday.DisplayActivities();
+            wednesday.DisplayActivities();
+            thursday.DisplayActivities();
+            friday.DisplayActivities();
+            Refresh();
+        }
+
         private void ClearTimetable()
         {
             monday.ClearActivities();
@@ -65,6 +115,7 @@ namespace SomerenUI
             wednesday.ClearActivities();
             thursday.ClearActivities();
             friday.ClearActivities();
+            Refresh();
         }
 
         private void FillTimetableActivity(Activity activity)
@@ -89,9 +140,15 @@ namespace SomerenUI
             }
         }
 
+        private void UpdateTimetableWeek(int weekNumber)
+        {
+            weekLabel.Text = $"Showing timetable for week {weekNumber}";
+        }
+
         private void UpdateTimetableDates(DateTime date)
         {
-            List<DateTime> weekdays = GetWeekDays(date);
+            List<DateTime> weekdays = timetableService.GetWeekDays(date);
+
             foreach (DateTime weekday in weekdays)
             {
                 switch (weekday.DayOfWeek)
@@ -115,40 +172,10 @@ namespace SomerenUI
             }
         }
 
-        private int GetWeekNumber(DateTime date)
-        {
-            return CultureInfo.InvariantCulture.Calendar.GetWeekOfYear(date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
-        }
-        public static DateTime GetWeekStart(DateTime date)
-        {
-            // Calculate the Monday of the week
-            DateTime monday = date.AddDays(-(int)date.DayOfWeek + (int)DayOfWeek.Monday);
-
-            return monday;
-        }
-
-        public static List<DateTime> GetWeekDays(DateTime date)
-        {
-            List<DateTime> weekdays = new List<DateTime>();
-
-            // Calculate the Monday of the week
-            DateTime monday = date.AddDays(-(int)date.DayOfWeek + (int)DayOfWeek.Monday);
-
-            // Add the dates for all weekdays of the week
-            weekdays.Add(monday); // Monday
-            weekdays.Add(monday.AddDays(1)); // Tuesday
-            weekdays.Add(monday.AddDays(2)); // Wednesday
-            weekdays.Add(monday.AddDays(3)); // Thursday
-            weekdays.Add(monday.AddDays(4)); // Friday
-
-            return weekdays;
-        }
-
         private List<Activity> GetActivities()
         {
             try
             {
-                ActivityService activityService = new ActivityService();
                 List<Activity> activities = activityService.GetActivities();
                 return activities;
             }
@@ -168,6 +195,16 @@ namespace SomerenUI
         private void nextWeekButton_Click(object sender, EventArgs e)
         {
             weekOffset += 1;
+            DisplayTimetable();
+        }
+
+        private void timetableDatePicker_CloseUp(object sender, EventArgs e)
+        {
+            if (previousSelectedDate == timetableDatePicker.Value) return;
+
+            previousSelectedDate = timetableDatePicker.Value;
+            weekOffset = timetableService.CountWeeksBetween(initialTimetableDate, timetableDatePicker.Value);
+
             DisplayTimetable();
         }
     }
