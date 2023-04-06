@@ -3,6 +3,8 @@ using SomerenModel;
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using System.Diagnostics;
+using Activity = SomerenModel.Activity;
 
 namespace SomerenUI
 {
@@ -51,6 +53,95 @@ namespace SomerenUI
 
                 li.Tag = activity;
                 listViewActivities.Items.Add(li);
+            }
+        }
+
+        private void CreateActivity(string title, DateTime startTime)
+        {
+            try
+            {
+                ActivityService activityService = new ActivityService();
+
+                activityService.CreateActivity(title, startTime);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while creating a Activity: " + e.Message);
+            }
+        }
+
+        private void addActivityBtn_Click(object sender, EventArgs e)
+        {
+
+            ActivityAdd activityAdd = new ActivityAdd();
+            activityAdd.ShowDialog(this);
+
+            if (!activityAdd.Submitted) return;
+            CreateActivity(activityAdd.Title, activityAdd.StartTime);
+            DisplayActivities();
+        }
+        private void UpdateActivity(int id, string title, DateTime startTime)
+        {
+            try
+            {
+                ActivityService activityService = new ActivityService();
+
+                activityService.Update(id, title, startTime);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while Updating the Activity: " + e.Message);
+            }
+        }
+        private void editActivityBtn_Click(object sender, EventArgs e)
+        {
+
+            if (listViewActivities.SelectedItems.Count > 0)
+            {
+                ActivityAdd activityAdd = new ActivityAdd();
+                activityAdd.SetEditButton();
+
+                Activity activity = (Activity)listViewActivities.SelectedItems[0].Tag;
+
+                activityAdd.Title = activity.Title;
+                activityAdd.StartTime = activity.StartTime;
+
+                activityAdd.ShowDialog(this);
+                if (!activityAdd.Submitted) return;
+
+                UpdateActivity(activity.ActivityId, activityAdd.Title, activityAdd.StartTime);
+
+                DisplayActivities();
+            }
+            else
+            {
+                MessageBox.Show("No selected items to edit!");
+            }
+        }
+        private void DeleteActivity(Activity activity)
+        {
+            try
+            {
+                var activityService = new ActivityService();
+                activityService.Delete(activity);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while deleting the Activity: " + e.Message);
+            }
+        }
+        private void deleteActivityBtn_Click(object sender, EventArgs e)
+        {
+            if (listViewActivities.SelectedItems.Count > 0)
+            {
+                var activity = (Activity)listViewActivities.SelectedItems[0].Tag;
+
+                DeleteActivity(activity);
+                DisplayActivities();
+            }
+            else
+            {
+                MessageBox.Show("No selected items to delete!");
             }
         }
     }
