@@ -68,6 +68,7 @@
             this.RemoveButton_Participant.TabIndex = 8;
             this.RemoveButton_Participant.Text = "Remove";
             this.RemoveButton_Participant.UseVisualStyleBackColor = true;
+            this.RemoveButton_Participant.Click += new System.EventHandler(this.RemoveButton_Participant_Click_1);
             // 
             // AddButton_Participants
             // 
@@ -77,6 +78,7 @@
             this.AddButton_Participants.TabIndex = 7;
             this.AddButton_Participants.Text = "Add";
             this.AddButton_Participants.UseVisualStyleBackColor = true;
+            this.AddButton_Participants.Click += new System.EventHandler(this.AddButton_Participants_Click_1);
             // 
             // label1
             // 
