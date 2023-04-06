@@ -24,29 +24,12 @@ namespace SomerenUI
         private void FillActivityOptions()
         {
             ActivityBox.Items.Clear();
-           
 
             List<Activity> activities = GetActivities();
-         
 
             foreach (Activity activity in activities)
             {
                 ActivityBox.Items.Add(activity);
-            }
-        }
-
-        private List<Student> GetStudents()
-        {
-            try
-            {
-                StudentService studentService = new StudentService();
-                List<Student> students = studentService.GetStudents();
-                return students;
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show("Something went wrong while loading the students: " + e.Message);
-                return null;
             }
         }
 
@@ -80,67 +63,65 @@ namespace SomerenUI
             }
         }
 
-        private void RenderStudentsList(List<Student> students, bool areParticipants)
+        private void RenderStudentList(List<Student> students, bool areParticipants)
         {
+
             ListView studentsList = areParticipants ? listViewParticipants : listViewNotParticipant;
 
-            studentsList.Clear();
-
-            studentsList.View = View.Details;
-            studentsList.Columns.Add("Student Number", 100);
-            studentsList.Columns.Add("First Name", 100);
-            studentsList.Columns.Add("Last Name", 100);
-            studentsList.Columns.Add("Telephone Number", 150);
-            studentsList.Columns.Add("Class", 150);
+            studentsList.Items.Clear();
 
             foreach (Student student in students)
             {
-                ListViewItem li = new ListViewItem(student.StudentNumber.ToString());
-
-                li.SubItems.Add(student.FirstName);
-                li.SubItems.Add(student.LastName);
-                li.SubItems.Add(student.TelephoneNumber);
-                li.SubItems.Add(student.Class.ToString());
+                ListViewItem li = new ListViewItem(new string[]
+                {
+                    student.StudentNumber.ToString(),
+                    student.FirstName,
+                    student.LastName,
+                    student.TelephoneNumber,
+                    student.Class,
+                });
                 li.Tag = student;
                 studentsList.Items.Add(li);
             }
         }
 
-   
-
-  
-        private void ActivityBox_SelectedIndexChanged_1(object sender, EventArgs e)
+        private void DisplayLists()
         {
-            
-            Activity selectedActivity = new Activity();
-            selectedActivity = (Activity)ActivityBox.SelectedItem;
-            //MessageBox.Show(selectedActivity.Title);
+            Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
             StudentService studentService = new StudentService();
+
             listViewParticipants.Items.Clear();
             listViewNotParticipant.Items.Clear();
 
-
-
             List<Student> participants = GetParticipants(selectedActivity);
-
-
             List<Student> nonParticipants = studentService.GetNonParticipants(selectedActivity);
 
-            RenderStudentsList(participants, true);
-            RenderStudentsList(nonParticipants, false);
+            RenderStudentList(participants, true);
+            RenderStudentList(nonParticipants, false);
+        }
+
+
+
+        private void ActivityBox_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            DisplayLists();
+        }
+
+        private void listViewParticipants_SelectedIndexChanged(object sender, EventArgs e)
+        {
 
         }
 
         private void AddButton_Participants_Click_1(object sender, EventArgs e)
         {
-            StudentDao studentDao = new StudentDao();
+            StudentService studentService = new StudentService();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
+
             if (selectedActivity == null)
             {
                 MessageBox.Show("Please select an activity from the list");
                 return;
             }
-
             if (listViewNotParticipant.SelectedItems.Count == 0)
             {
                 MessageBox.Show("Please select a student from the list on the right");
@@ -149,67 +130,36 @@ namespace SomerenUI
 
             Student student = (Student)listViewNotParticipant.SelectedItems[0].Tag;
 
+            studentService.CreateParticipants(student, selectedActivity);
 
-            StudentService studentService = new StudentService();
-            studentDao.AddParticipant(student, selectedActivity);
-
-            List<Student> participants = GetParticipants(selectedActivity);
-            List<Student> nonParticipants = studentService.GetNonParticipants(selectedActivity);
-
-            listViewParticipants.Items.Clear();
-            listViewNotParticipant.Items.Clear();
-
-            RenderStudentsList(participants, true);
-            RenderStudentsList(nonParticipants, false);
-
+            DisplayLists();
         }
 
         private void RemoveButton_Participant_Click_1(object sender, EventArgs e)
         {
-            StudentDao studentDao = new StudentDao();
-            Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
-            Student student = (Student)listViewParticipants.SelectedItems[0].Tag;
-
             StudentService studentService = new StudentService();
-            List<Student> participants = GetParticipants(selectedActivity);
-            List<Student> nonParticipants = studentService.GetNonParticipants(selectedActivity);
-
+            Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
 
             if (selectedActivity == null)
             {
                 MessageBox.Show("Please select an activity from the list");
                 return;
             }
-
             if (listViewParticipants.SelectedItems.Count == 0)
             {
-                MessageBox.Show("Please select a student from the list on the left");
+
+                MessageBox.Show("Please select a participant from the list on the left");
                 return;
             }
 
-            DialogResult participantResult = MessageBox.Show("Are you sure you want to delete this participant?", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (participantResult == DialogResult.Yes)
+            DialogResult supervisorResult = MessageBox.Show("Are you sure you want to \n delete this participant?", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (supervisorResult == DialogResult.Yes)
             {
-                student = (Student)listViewParticipants.SelectedItems[0].Tag;
-
-
-                studentService = new StudentService();
-                studentDao.DeleteParticipant(student, selectedActivity);
-
-                participants = GetParticipants(selectedActivity);
-                nonParticipants = studentService.GetNonParticipants(selectedActivity);
-
-                listViewParticipants.Items.Clear();
-                listViewNotParticipant.Items.Clear();
-
-                RenderStudentsList(participants, true);
-                RenderStudentsList(nonParticipants, false);
+                Student student = (Student)listViewParticipants.SelectedItems[0].Tag;
+                studentService.DeleteParticipant(student, selectedActivity);
+                DisplayLists();
             }
-            else
-            {
-                MessageBox.Show("You chose no!");
-            }
-
         }
     }
 }
+
