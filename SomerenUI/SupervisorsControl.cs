@@ -78,22 +78,22 @@ namespace SomerenUI
                     lecturer.FirstName,
                     lecturer.LastName,
                     lecturer.TelephoneNumber,
-                    lecturer.BirthDate.ToString("dd-MM-yyyy HH:mm"),
+                    lecturer.BirthDate.ToString("dd-MM-yyyy"),
                 });
                 li.Tag = lecturer;
                 lecturersList.Items.Add(li);
             }
         }
 
-        void DisplayLists()
+        private void DisplayLists()
         {
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
             LecturerService lecturerService = new LecturerService();
+
             listViewSupervisors.Items.Clear();
             listViewNotSupervisor.Items.Clear();
 
             List<Lecturer> supervisors = GetSupervisors(selectedActivity);
-
             List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
 
             RenderLecturersList(supervisors, true);
@@ -102,8 +102,9 @@ namespace SomerenUI
 
         private void AddButton_Supervisors_Click(object sender, EventArgs e)
         {
-            LecturerDao lecturerDao = new LecturerDao();
+            LecturerService lecturerService = new LecturerService();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
+            
             if (selectedActivity == null)
             {
                 MessageBox.Show("Please select an activity from the list");
@@ -117,26 +118,16 @@ namespace SomerenUI
 
             Lecturer lecturer = (Lecturer)listViewNotSupervisor.SelectedItems[0].Tag;
 
+            lecturerService.CreateSupervisor(lecturer, selectedActivity);
 
-            LecturerService lecturerService = new LecturerService();
-            lecturerDao.AddSupervisor(lecturer, selectedActivity);
-
-            List<Lecturer> supervisors = GetSupervisors(selectedActivity);
-            List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
-
-            listViewSupervisors.Items.Clear();
-            listViewNotSupervisor.Items.Clear();
-
-            RenderLecturersList(supervisors, true);
-            RenderLecturersList(nonSupervisors, false);
-
+            DisplayLists();
         }
 
         private void RemoveButton_Supervisor_Click(object sender, EventArgs e)
         {
-
-            LecturerDao lecturerDao = new LecturerDao();
+            LecturerService lecturerService = new LecturerService();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
+            
             if (selectedActivity == null)
             {
                 MessageBox.Show("Please select an activity from the list");
@@ -148,37 +139,14 @@ namespace SomerenUI
                 MessageBox.Show("Please select a supervisor from the list on the left");
                 return;
             }
-
-            Lecturer lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
-
-            LecturerService lecturerService = new LecturerService();
-            List<Lecturer> supervisors = GetSupervisors(selectedActivity);
-            List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
-
+            
             DialogResult supervisorResult = MessageBox.Show("Are you sure you want to \n delete this supervisor?", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (supervisorResult == DialogResult.Yes)
             {
-
-                lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
-
-
-                lecturerService = new LecturerService();
-                lecturerDao.DeleteSupervisor(lecturer, selectedActivity);
-
-                supervisors = GetSupervisors(selectedActivity);
-                nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
-
-                listViewSupervisors.Items.Clear();
-                listViewNotSupervisor.Items.Clear();
-
-                RenderLecturersList(supervisors, true);
-                RenderLecturersList(nonSupervisors, false);
+                Lecturer lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
+                lecturerService.DeleteSupervisor(lecturer, selectedActivity);
+                DisplayLists();
             }
-            else
-            {
-                MessageBox.Show("You have cancelled the deleting!");
-            }
-
         }
 
         private void ActivityBox_SelectedIndexChanged_1(object sender, EventArgs e)
