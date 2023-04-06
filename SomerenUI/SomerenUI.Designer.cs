@@ -40,10 +40,10 @@ namespace SomerenUI
             this.roomsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.drinkSuppliesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.revenueToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.participantActivityToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.vatCalculationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.timetableToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cashRegisterToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.participantActivityToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -58,7 +58,7 @@ namespace SomerenUI
             this.roomsToolStripMenuItem,
             this.drinkSuppliesToolStripMenuItem,
             this.revenueToolStripMenuItem1,
-            this.toolStripMenuItem1,
+            this.vatCalculationToolStripMenuItem,
             this.timetableToolStripMenuItem,
             this.cashRegisterToolStripMenuItem,
             this.participantActivityToolStripMenuItem});
@@ -127,12 +127,12 @@ namespace SomerenUI
             this.revenueToolStripMenuItem1.Text = "Revenue";
             this.revenueToolStripMenuItem1.Click += new System.EventHandler(this.revenueToolStripMenuItem1_Click);
             // 
-            // participantActivityToolStripMenuItem
+            // vatCalculationToolStripMenuItem
             // 
-            this.participantActivityToolStripMenuItem.Name = "participantActivityToolStripMenuItem";
-            this.participantActivityToolStripMenuItem.Size = new System.Drawing.Size(181, 29);
-            this.participantActivityToolStripMenuItem.Text = "Activity Participants";
-            this.participantActivityToolStripMenuItem.Click += new System.EventHandler(this.vatCalculationToolStripMenuItem_Click);
+            this.vatCalculationToolStripMenuItem.Name = "vatCalculationToolStripMenuItem";
+            this.vatCalculationToolStripMenuItem.Size = new System.Drawing.Size(149, 29);
+            this.vatCalculationToolStripMenuItem.Text = "VAT Calculation";
+            this.vatCalculationToolStripMenuItem.Click += new System.EventHandler(this.vatCalculationToolStripMenuItem_Click);
             // 
             // timetableToolStripMenuItem
             // 
@@ -148,11 +148,12 @@ namespace SomerenUI
             this.cashRegisterToolStripMenuItem.Text = "Cash Register";
             this.cashRegisterToolStripMenuItem.Click += new System.EventHandler(this.cashRegisterToolStripMenuItem_Click);
             // 
-            // toolStripMenuItem1
+            // participantActivityToolStripMenuItem
             // 
-            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(149, 29);
-            this.toolStripMenuItem1.Text = "VAT Calculation";
+            this.participantActivityToolStripMenuItem.Name = "participantActivityToolStripMenuItem";
+            this.participantActivityToolStripMenuItem.Size = new System.Drawing.Size(181, 29);
+            this.participantActivityToolStripMenuItem.Text = "Activity Participants";
+            this.participantActivityToolStripMenuItem.Click += new System.EventHandler(this.participantActivityToolStripMenuItem_Click_1);
             // 
             // SomerenUI
             // 
@@ -161,7 +162,7 @@ namespace SomerenUI
             this.ClientSize = new System.Drawing.Size(1375, 824);
             this.Controls.Add(this.menuStrip);
             this.MainMenuStrip = this.menuStrip;
-            this.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.Margin = new System.Windows.Forms.Padding(5);
             this.Name = "SomerenUI";
             this.Text = "Someren Application";
             this.menuStrip.ResumeLayout(false);
@@ -186,6 +187,6 @@ namespace SomerenUI
         private ToolStripMenuItem participantActivityToolStripMenuItem;
         private ToolStripMenuItem timetableToolStripMenuItem;
         private ToolStripMenuItem cashRegisterToolStripMenuItem;
-        private ToolStripMenuItem toolStripMenuItem1;
+        private ToolStripMenuItem vatCalculationToolStripMenuItem;
     }
 }
