@@ -38,7 +38,7 @@
             this.columnHeader7 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader8 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader9 = new System.Windows.Forms.ColumnHeader();
-            this.drinksLabel = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             this.pictureBoxStudents = new System.Windows.Forms.PictureBox();
             this.listViewStudents = new System.Windows.Forms.ListView();
             this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
@@ -55,7 +55,7 @@
             this.pnlParticipants.Controls.Add(this.buttonCheckout);
             this.pnlParticipants.Controls.Add(this.labelAmount);
             this.pnlParticipants.Controls.Add(this.listViewDrinks);
-            this.pnlParticipants.Controls.Add(this.drinksLabel);
+            this.pnlParticipants.Controls.Add(this.label1);
             this.pnlParticipants.Controls.Add(this.pictureBoxStudents);
             this.pnlParticipants.Controls.Add(this.listViewStudents);
             this.pnlParticipants.Controls.Add(this.Participantlbl);
@@ -137,16 +137,16 @@
             this.columnHeader9.Text = "VAT";
             this.columnHeader9.Width = 140;
             // 
-            // drinksLabel
+            // label1
             // 
-            this.drinksLabel.AutoSize = true;
-            this.drinksLabel.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.drinksLabel.Location = new System.Drawing.Point(628, 85);
-            this.drinksLabel.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
-            this.drinksLabel.Name = "drinksLabel";
-            this.drinksLabel.Size = new System.Drawing.Size(120, 48);
-            this.drinksLabel.TabIndex = 4;
-            this.drinksLabel.Text = "Drinks";
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label1.Location = new System.Drawing.Point(534, 15);
+            this.label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(254, 48);
+            this.label1.TabIndex = 4;
+            this.label1.Text = "Usual Students";
             // 
             // pictureBoxStudents
             // 
@@ -225,7 +225,7 @@
         private System.Windows.Forms.ColumnHeader columnHeader7;
         private System.Windows.Forms.ColumnHeader columnHeader8;
         private System.Windows.Forms.ColumnHeader columnHeader9;
-        private System.Windows.Forms.Label drinksLabel;
+        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.PictureBox pictureBoxStudents;
         private System.Windows.Forms.ListView listViewStudents;
         private System.Windows.Forms.ColumnHeader columnHeader1;
