@@ -92,7 +92,7 @@
             // 
             // columnHeader1
             // 
-            this.columnHeader1.Text = "Room ID";
+            this.columnHeader1.Text = "Room Id";
             this.columnHeader1.Width = 100;
             // 
             // columnHeader2

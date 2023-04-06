@@ -86,7 +86,7 @@ namespace SomerenUI
             {
                 ListViewItem li = new ListViewItem(new string[]
                 {
-                    drink.DrinkID.ToString(),
+                    drink.DrinkId.ToString(),
                     drink.Title,
                     drink.Alcoholic ? "Yes" : "No",
                     drink.Price.ToString("F2"),
@@ -140,7 +140,7 @@ namespace SomerenUI
                 if (!drinksDialog.Submitted) return;
 
                 UpdateDrink(
-                    drink.DrinkID,
+                    drink.DrinkId,
                     drinksDialog.Title,
                     drinksDialog.Alcoholic,
                     drinksDialog.Price,

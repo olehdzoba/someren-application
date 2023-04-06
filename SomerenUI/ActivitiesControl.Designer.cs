@@ -88,7 +88,7 @@
             // 
             // activityIdHeader
             // 
-            this.activityIdHeader.Text = "Activity ID";
+            this.activityIdHeader.Text = "Activity Id";
             this.activityIdHeader.Width = 100;
             // 
             // activityTitleHeader

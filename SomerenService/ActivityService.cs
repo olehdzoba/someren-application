@@ -19,5 +19,14 @@ namespace SomerenService
             List<Activity> activities = activityDao.GetAll();
             return activities;
         }
+
+        public DateTime GetLastActivityTime()
+        {
+            return activityDao.GetLastTime();
+        }
+        public DateTime GetFirstActivityTime()
+        {
+            return activityDao.GetFirstTime();
+        }
     }
 }
