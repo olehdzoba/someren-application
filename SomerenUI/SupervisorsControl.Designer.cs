@@ -33,10 +33,20 @@
             AddButton_Supervisors = new System.Windows.Forms.Button();
             label1 = new System.Windows.Forms.Label();
             listViewNotSupervisor = new System.Windows.Forms.ListView();
+            NotViserNumber = new System.Windows.Forms.ColumnHeader();
+            LFirstName = new System.Windows.Forms.ColumnHeader();
+            LLastName = new System.Windows.Forms.ColumnHeader();
+            LPhoneNumber = new System.Windows.Forms.ColumnHeader();
+            LBDate = new System.Windows.Forms.ColumnHeader();
             SelectionActivitylbl = new System.Windows.Forms.Label();
             ActivityBox = new System.Windows.Forms.ComboBox();
             pictureBox3 = new System.Windows.Forms.PictureBox();
             listViewSupervisors = new System.Windows.Forms.ListView();
+            LecturerNumber = new System.Windows.Forms.ColumnHeader();
+            FirstName = new System.Windows.Forms.ColumnHeader();
+            LastName = new System.Windows.Forms.ColumnHeader();
+            PhoneNumber = new System.Windows.Forms.ColumnHeader();
+            BDate = new System.Windows.Forms.ColumnHeader();
             Supervisorlbl = new System.Windows.Forms.Label();
             pnlSupervisors.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
@@ -95,6 +105,7 @@
             // 
             // listViewNotSupervisor
             // 
+            listViewNotSupervisor.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { NotViserNumber, LFirstName, LLastName, LPhoneNumber, LBDate });
             listViewNotSupervisor.FullRowSelect = true;
             listViewNotSupervisor.Location = new System.Drawing.Point(374, 42);
             listViewNotSupervisor.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -103,6 +114,30 @@
             listViewNotSupervisor.TabIndex = 5;
             listViewNotSupervisor.UseCompatibleStateImageBehavior = false;
             listViewNotSupervisor.View = System.Windows.Forms.View.Details;
+            // 
+            // NotViserNumber
+            // 
+            NotViserNumber.Text = "Lecturer Number";
+            NotViserNumber.Width = 80;
+            // 
+            // LFirstName
+            // 
+            LFirstName.Text = "First Name";
+            LFirstName.Width = 80;
+            // 
+            // LLastName
+            // 
+            LLastName.Text = "Last Name";
+            LLastName.Width = 80;
+            // 
+            // LPhoneNumber
+            // 
+            LPhoneNumber.Text = "Telephone Number";
+            // 
+            // LBDate
+            // 
+            LBDate.Text = "Birth Date";
+            LBDate.Width = 120;
             // 
             // SelectionActivitylbl
             // 
@@ -137,6 +172,7 @@
             // 
             // listViewSupervisors
             // 
+            listViewSupervisors.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { LecturerNumber, FirstName, LastName, PhoneNumber, BDate });
             listViewSupervisors.FullRowSelect = true;
             listViewSupervisors.Location = new System.Drawing.Point(16, 42);
             listViewSupervisors.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -145,6 +181,30 @@
             listViewSupervisors.TabIndex = 1;
             listViewSupervisors.UseCompatibleStateImageBehavior = false;
             listViewSupervisors.View = System.Windows.Forms.View.Details;
+            // 
+            // LecturerNumber
+            // 
+            LecturerNumber.Text = "Lecturer Number";
+            LecturerNumber.Width = 80;
+            // 
+            // FirstName
+            // 
+            FirstName.Text = "First Name";
+            FirstName.Width = 80;
+            // 
+            // LastName
+            // 
+            LastName.Text = "Last Name";
+            LastName.Width = 80;
+            // 
+            // PhoneNumber
+            // 
+            PhoneNumber.Text = "Telephone Number";
+            // 
+            // BDate
+            // 
+            BDate.Text = "Birth Date";
+            BDate.Width = 120;
             // 
             // Supervisorlbl
             // 
@@ -184,5 +244,15 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button RemoveButton_Supervisor;
         private System.Windows.Forms.Button AddButton_Supervisors;
+        private System.Windows.Forms.ColumnHeader LecturerNumber;
+        private System.Windows.Forms.ColumnHeader NotViserNumber;
+        private System.Windows.Forms.ColumnHeader LFirstName;
+        private System.Windows.Forms.ColumnHeader LLastName;
+        private System.Windows.Forms.ColumnHeader LPhoneNumber;
+        private System.Windows.Forms.ColumnHeader LBDate;
+        private System.Windows.Forms.ColumnHeader FirstName;
+        private System.Windows.Forms.ColumnHeader LastName;
+        private System.Windows.Forms.ColumnHeader PhoneNumber;
+        private System.Windows.Forms.ColumnHeader BDate;
     }
 }

@@ -33,6 +33,15 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
         }
 
+        public List<Lecturer> GetNonSupervisors(Activity activity)
+        {
+            List<Lecturer> allLecturers = GetAll();
+            List<Lecturer> supervisors = GetSupervisors(activity);
+
+            List<Lecturer> nonSupervisors = allLecturers.Where(lecturer => !supervisors.Any(supervisor => supervisor.LecturerNumber == lecturer.LecturerNumber)).ToList();
+            return nonSupervisors;
+        }
+
         public void AddSupervisor(Lecturer lecturer, Activity activity)
         {
             string query = @"INSERT INTO LecturerActivity (LecturerNumber, ActivityID)
@@ -55,15 +64,7 @@ namespace SomerenDAL
             ExecuteEditQuery(query, sqlParameters);
         }
 
-        public List<Lecturer> SupervisorCheck(Activity activity)
-        {
-            List<Lecturer> allLecturers = GetAll();
-            List<Lecturer> supervisors = GetSupervisors(activity);
-
-            List<Lecturer> nonSupervisors = allLecturers.Where(lecturer => !supervisors.Any(supervisor => supervisor.LecturerNumber == lecturer.LecturerNumber)).ToList();
-            return nonSupervisors;
-        }
-
+        
         private List<Lecturer> ReadTables(DataTable dataTable)
         {
             List<Lecturer> lecturers = new List<Lecturer>();
