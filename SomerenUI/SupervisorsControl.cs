@@ -33,21 +33,6 @@ namespace SomerenUI
             }
         }
 
-        private List<Lecturer> GetLecturers()
-        {
-            try
-            {
-                LecturerService lecturerService = new LecturerService();
-                List<Lecturer> lecturers = lecturerService.GetLecturers();
-                return lecturers;
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show("Something went wrong while loading the lecturers: " + e.Message);
-                return null;
-            }
-        }
-
         private List<Activity> GetActivities()
         {
             try
@@ -80,27 +65,21 @@ namespace SomerenUI
 
         private void RenderLecturersList(List<Lecturer> lecturers, bool areSupervisors)
         {
+            
             ListView lecturersList = areSupervisors ? listViewSupervisors : listViewNotSupervisor;
 
-            lecturersList.Clear();
-            
-            
-
-            lecturersList.View = View.Details;
-            lecturersList.Columns.Add("Lecturer Number", 100);
-            lecturersList.Columns.Add("First Name", 100);
-            lecturersList.Columns.Add("Last Name", 100);
-            lecturersList.Columns.Add("Telephone Number", 150);
-            lecturersList.Columns.Add("Birth Date", 150);
+            lecturersList.Items.Clear();
 
             foreach (Lecturer lecturer in lecturers)
             {
-                ListViewItem li = new ListViewItem(lecturer.LecturerNumber.ToString());
-
-                li.SubItems.Add(lecturer.FirstName);
-                li.SubItems.Add(lecturer.LastName);
-                li.SubItems.Add(lecturer.TelephoneNumber);
-                li.SubItems.Add(lecturer.BirthDate.ToString());
+                ListViewItem li = new ListViewItem(new string[]
+                {
+                    lecturer.LecturerNumber.ToString(),
+                    lecturer.FirstName,
+                    lecturer.LastName,
+                    lecturer.TelephoneNumber,
+                    lecturer.BirthDate.ToString("dd-MM-yyyy HH:mm"),
+                });
                 li.Tag = lecturer;
                 lecturersList.Items.Add(li);
             }
@@ -124,7 +103,7 @@ namespace SomerenUI
 
             Lecturer lecturer = (Lecturer)listViewNotSupervisor.SelectedItems[0].Tag;
 
-            
+
             LecturerService lecturerService = new LecturerService();
             lecturerDao.AddSupervisor(lecturer, selectedActivity);
 
@@ -136,22 +115,14 @@ namespace SomerenUI
 
             RenderLecturersList(supervisors, true);
             RenderLecturersList(nonSupervisors, false);
-            
+
         }
 
         private void RemoveButton_Supervisor_Click(object sender, EventArgs e)
         {
-            
+
             LecturerDao lecturerDao = new LecturerDao();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
-
-
-            if (listViewSupervisors.SelectedItems.Count == 0)
-            {
-                MessageBox.Show("Please select a supervisor from the list on the left");
-                return;
-            }
-
 
             Lecturer lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
 
@@ -159,16 +130,10 @@ namespace SomerenUI
             List<Lecturer> supervisors = GetSupervisors(selectedActivity);
             List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
 
-            if (selectedActivity == null)
+            DialogResult supervisorResult = MessageBox.Show("Are you sure you want to \n delete this supervisor?", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (supervisorResult == DialogResult.Yes)
             {
-                MessageBox.Show("Please select an activity from the list");
-                return;
-            }
 
-            DialogResult supervisorResult = MessageBox.Show("Are you sure you want to \n delete this supervisor?","Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if(supervisorResult == DialogResult.Yes)
-            {
-               
                 lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
 
 
@@ -186,7 +151,7 @@ namespace SomerenUI
             }
             else
             {
-                MessageBox.Show("You chose no!");
+                MessageBox.Show("You have cancelled the deleting!");
             }
 
         }

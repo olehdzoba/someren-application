@@ -27,25 +27,19 @@ namespace SomerenService
 
         public List<Lecturer> GetNonSupervisors(Activity activity)
         {
-            List<Lecturer> nonSupervisors = lecturerDao.SupervisorCheck(activity);
+            List<Lecturer> nonSupervisors = lecturerDao.GetNonSupervisors(activity);
             return nonSupervisors;
             
         }
 
         public void CreateSupervisor(Lecturer lecturer, Activity activity)
         {
-
-            Lecturer newSupervisor = lecturer;
-            Activity selectedActivity = activity;
-            lecturerDao.AddSupervisor(newSupervisor, selectedActivity);
+            lecturerDao.AddSupervisor(lecturer, activity);
         }
 
         public void DeleteSupervisor(Lecturer lecturer, Activity activity)
         {
-
-            Lecturer unSupervised = lecturer;
-            Activity selectedActivity = activity;
-            lecturerDao.DeleteSupervisor(unSupervised, selectedActivity);
+            lecturerDao.DeleteSupervisor(lecturer, activity);
         }
     }
 }
