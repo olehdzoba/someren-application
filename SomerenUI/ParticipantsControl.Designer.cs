@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.pnlActivityParticipants = new System.Windows.Forms.Panel();
+            this.pnlParticipants = new System.Windows.Forms.Panel();
             this.buttonCheckout = new System.Windows.Forms.Button();
             this.labelAmount = new System.Windows.Forms.Label();
             this.listViewDrinks = new System.Windows.Forms.ListView();
@@ -46,26 +46,26 @@
             this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
             this.studentsLabel = new System.Windows.Forms.Label();
-            this.pnlActivityParticipants.SuspendLayout();
+            this.pnlParticipants.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxStudents)).BeginInit();
             this.SuspendLayout();
             // 
-            // pnlActivityParticipants
+            // pnlParticipants
             // 
-            this.pnlActivityParticipants.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.pnlActivityParticipants.Controls.Add(this.buttonCheckout);
-            this.pnlActivityParticipants.Controls.Add(this.labelAmount);
-            this.pnlActivityParticipants.Controls.Add(this.listViewDrinks);
-            this.pnlActivityParticipants.Controls.Add(this.drinksLabel);
-            this.pnlActivityParticipants.Controls.Add(this.label1);
-            this.pnlActivityParticipants.Controls.Add(this.pictureBoxStudents);
-            this.pnlActivityParticipants.Controls.Add(this.listViewStudents);
-            this.pnlActivityParticipants.Controls.Add(this.studentsLabel);
-            this.pnlActivityParticipants.Location = new System.Drawing.Point(7, 9);
-            this.pnlActivityParticipants.Margin = new System.Windows.Forms.Padding(5);
-            this.pnlActivityParticipants.Name = "pnlActivityParticipants";
-            this.pnlActivityParticipants.Size = new System.Drawing.Size(1338, 775);
-            this.pnlActivityParticipants.TabIndex = 5;
+            this.pnlParticipants.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.pnlParticipants.Controls.Add(this.buttonCheckout);
+            this.pnlParticipants.Controls.Add(this.labelAmount);
+            this.pnlParticipants.Controls.Add(this.listViewDrinks);
+            this.pnlParticipants.Controls.Add(this.drinksLabel);
+            this.pnlParticipants.Controls.Add(this.label1);
+            this.pnlParticipants.Controls.Add(this.pictureBoxStudents);
+            this.pnlParticipants.Controls.Add(this.listViewStudents);
+            this.pnlParticipants.Controls.Add(this.studentsLabel);
+            this.pnlParticipants.Location = new System.Drawing.Point(7, 9);
+            this.pnlParticipants.Margin = new System.Windows.Forms.Padding(5);
+            this.pnlParticipants.Name = "pnlParticipants";
+            this.pnlParticipants.Size = new System.Drawing.Size(1338, 775);
+            this.pnlParticipants.TabIndex = 5;
             // 
             // buttonCheckout
             // 
@@ -216,11 +216,11 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.pnlActivityParticipants);
+            this.Controls.Add(this.pnlParticipants);
             this.Name = "ParticipantsControl";
             this.Size = new System.Drawing.Size(1353, 793);
-            this.pnlActivityParticipants.ResumeLayout(false);
-            this.pnlActivityParticipants.PerformLayout();
+            this.pnlParticipants.ResumeLayout(false);
+            this.pnlParticipants.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxStudents)).EndInit();
             this.ResumeLayout(false);
 
@@ -228,7 +228,7 @@
 
         #endregion
 
-        private System.Windows.Forms.Panel pnlActivityParticipants;
+        private System.Windows.Forms.Panel pnlParticipants;
         private System.Windows.Forms.Button buttonCheckout;
         private System.Windows.Forms.Label labelAmount;
         private System.Windows.Forms.ListView listViewDrinks;
