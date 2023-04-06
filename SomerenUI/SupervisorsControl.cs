@@ -109,7 +109,6 @@ namespace SomerenUI
                 MessageBox.Show("Please select an activity from the list");
                 return;
             }
-
             if (listViewNotSupervisor.SelectedItems.Count == 0)
             {
                 MessageBox.Show("Please select a lecturer from the list on the right");
@@ -138,7 +137,11 @@ namespace SomerenUI
 
             LecturerDao lecturerDao = new LecturerDao();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
-
+            if (selectedActivity == null)
+            {
+                MessageBox.Show("Please select an activity from the list");
+                return;
+            }
             if (listViewSupervisors.SelectedItems.Count == 0)
             {
                
