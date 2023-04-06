@@ -39,13 +39,12 @@
             this.columnHeader8 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader9 = new System.Windows.Forms.ColumnHeader();
             this.drinksLabel = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
             this.pictureBoxStudents = new System.Windows.Forms.PictureBox();
             this.listViewStudents = new System.Windows.Forms.ListView();
             this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
-            this.studentsLabel = new System.Windows.Forms.Label();
+            this.Participantlbl = new System.Windows.Forms.Label();
             this.pnlParticipants.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxStudents)).BeginInit();
             this.SuspendLayout();
@@ -57,10 +56,9 @@
             this.pnlParticipants.Controls.Add(this.labelAmount);
             this.pnlParticipants.Controls.Add(this.listViewDrinks);
             this.pnlParticipants.Controls.Add(this.drinksLabel);
-            this.pnlParticipants.Controls.Add(this.label1);
             this.pnlParticipants.Controls.Add(this.pictureBoxStudents);
             this.pnlParticipants.Controls.Add(this.listViewStudents);
-            this.pnlParticipants.Controls.Add(this.studentsLabel);
+            this.pnlParticipants.Controls.Add(this.Participantlbl);
             this.pnlParticipants.Location = new System.Drawing.Point(7, 9);
             this.pnlParticipants.Margin = new System.Windows.Forms.Padding(5);
             this.pnlParticipants.Name = "pnlParticipants";
@@ -150,17 +148,6 @@
             this.drinksLabel.TabIndex = 4;
             this.drinksLabel.Text = "Drinks";
             // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.label1.Location = new System.Drawing.Point(5, 24);
-            this.label1.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(234, 48);
-            this.label1.TabIndex = 3;
-            this.label1.Text = "Cash Register";
-            // 
             // pictureBoxStudents
             // 
             this.pictureBoxStudents.Image = global::SomerenUI.Properties.Resources.someren;
@@ -201,16 +188,16 @@
             this.columnHeader3.Text = "Last name";
             this.columnHeader3.Width = 180;
             // 
-            // studentsLabel
+            // Participantlbl
             // 
-            this.studentsLabel.AutoSize = true;
-            this.studentsLabel.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.studentsLabel.Location = new System.Drawing.Point(5, 85);
-            this.studentsLabel.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
-            this.studentsLabel.Name = "studentsLabel";
-            this.studentsLabel.Size = new System.Drawing.Size(157, 48);
-            this.studentsLabel.TabIndex = 0;
-            this.studentsLabel.Text = "Students";
+            this.Participantlbl.AutoSize = true;
+            this.Participantlbl.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.Participantlbl.Location = new System.Drawing.Point(19, 12);
+            this.Participantlbl.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.Participantlbl.Name = "Participantlbl";
+            this.Participantlbl.Size = new System.Drawing.Size(203, 48);
+            this.Participantlbl.TabIndex = 0;
+            this.Participantlbl.Text = "Participants";
             // 
             // ParticipantsControl
             // 
@@ -239,12 +226,11 @@
         private System.Windows.Forms.ColumnHeader columnHeader8;
         private System.Windows.Forms.ColumnHeader columnHeader9;
         private System.Windows.Forms.Label drinksLabel;
-        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.PictureBox pictureBoxStudents;
         private System.Windows.Forms.ListView listViewStudents;
         private System.Windows.Forms.ColumnHeader columnHeader1;
         private System.Windows.Forms.ColumnHeader columnHeader2;
         private System.Windows.Forms.ColumnHeader columnHeader3;
-        private System.Windows.Forms.Label studentsLabel;
+        private System.Windows.Forms.Label Participantlbl;
     }
 }
