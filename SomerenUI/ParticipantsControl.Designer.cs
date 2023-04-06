@@ -45,6 +45,10 @@
             this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
             this.Participantlbl = new System.Windows.Forms.Label();
+            this.SelectionActivitylbl = new System.Windows.Forms.Label();
+            this.ActivityBox = new System.Windows.Forms.ComboBox();
+            this.AddButton_Participants = new System.Windows.Forms.Button();
+            this.RemoveButton_Participant = new System.Windows.Forms.Button();
             this.pnlParticipants.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxStudents)).BeginInit();
             this.SuspendLayout();
@@ -52,6 +56,10 @@
             // pnlParticipants
             // 
             this.pnlParticipants.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.pnlParticipants.Controls.Add(this.RemoveButton_Participant);
+            this.pnlParticipants.Controls.Add(this.AddButton_Participants);
+            this.pnlParticipants.Controls.Add(this.ActivityBox);
+            this.pnlParticipants.Controls.Add(this.SelectionActivitylbl);
             this.pnlParticipants.Controls.Add(this.buttonCheckout);
             this.pnlParticipants.Controls.Add(this.labelAmount);
             this.pnlParticipants.Controls.Add(this.listViewNotParticipant);
@@ -102,7 +110,7 @@
             this.listViewNotParticipant.Location = new System.Drawing.Point(534, 70);
             this.listViewNotParticipant.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
             this.listViewNotParticipant.Name = "listViewNotParticipant";
-            this.listViewNotParticipant.Size = new System.Drawing.Size(696, 502);
+            this.listViewNotParticipant.Size = new System.Drawing.Size(477, 509);
             this.listViewNotParticipant.TabIndex = 5;
             this.listViewNotParticipant.UseCompatibleStateImageBehavior = false;
             this.listViewNotParticipant.View = System.Windows.Forms.View.Details;
@@ -200,6 +208,41 @@
             this.Participantlbl.TabIndex = 0;
             this.Participantlbl.Text = "Participants";
             // 
+            // SelectionActivitylbl
+            // 
+            this.SelectionActivitylbl.AutoSize = true;
+            this.SelectionActivitylbl.Location = new System.Drawing.Point(1049, 260);
+            this.SelectionActivitylbl.Name = "SelectionActivitylbl";
+            this.SelectionActivitylbl.Size = new System.Drawing.Size(160, 25);
+            this.SelectionActivitylbl.TabIndex = 4;
+            this.SelectionActivitylbl.Text = "Choose an activity:";
+            // 
+            // ActivityBox
+            // 
+            this.ActivityBox.FormattingEnabled = true;
+            this.ActivityBox.Location = new System.Drawing.Point(1049, 305);
+            this.ActivityBox.Name = "ActivityBox";
+            this.ActivityBox.Size = new System.Drawing.Size(187, 33);
+            this.ActivityBox.TabIndex = 3;
+            // 
+            // AddButton_Participants
+            // 
+            this.AddButton_Participants.Location = new System.Drawing.Point(1051, 382);
+            this.AddButton_Participants.Name = "AddButton_Participants";
+            this.AddButton_Participants.Size = new System.Drawing.Size(114, 37);
+            this.AddButton_Participants.TabIndex = 7;
+            this.AddButton_Participants.Text = "Add";
+            this.AddButton_Participants.UseVisualStyleBackColor = true;
+            // 
+            // RemoveButton_Participant
+            // 
+            this.RemoveButton_Participant.Location = new System.Drawing.Point(1049, 447);
+            this.RemoveButton_Participant.Name = "RemoveButton_Participant";
+            this.RemoveButton_Participant.Size = new System.Drawing.Size(114, 37);
+            this.RemoveButton_Participant.TabIndex = 8;
+            this.RemoveButton_Participant.Text = "Remove";
+            this.RemoveButton_Participant.UseVisualStyleBackColor = true;
+            // 
             // ParticipantsControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
@@ -233,5 +276,9 @@
         private System.Windows.Forms.ColumnHeader columnHeader2;
         private System.Windows.Forms.ColumnHeader columnHeader3;
         private System.Windows.Forms.Label Participantlbl;
+        private System.Windows.Forms.Button RemoveButton_Participant;
+        private System.Windows.Forms.Button AddButton_Participants;
+        private System.Windows.Forms.ComboBox ActivityBox;
+        private System.Windows.Forms.Label SelectionActivitylbl;
     }
 }
