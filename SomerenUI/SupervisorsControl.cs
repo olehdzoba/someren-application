@@ -83,6 +83,8 @@ namespace SomerenUI
             ListView lecturersList = areSupervisors ? listViewSupervisors : listViewNotSupervisor;
 
             lecturersList.Clear();
+            
+            
 
             lecturersList.View = View.Details;
             lecturersList.Columns.Add("Lecturer Number", 100);
@@ -139,14 +141,21 @@ namespace SomerenUI
 
         private void RemoveButton_Supervisor_Click(object sender, EventArgs e)
         {
+            
             LecturerDao lecturerDao = new LecturerDao();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
+
+            if (listViewSupervisors.SelectedItems.Count == 0)
+            {
+                MessageBox.Show("You cannot do this");
+                return;
+            }
+
             Lecturer lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
-            
+
             LecturerService lecturerService = new LecturerService();
             List<Lecturer> supervisors = GetSupervisors(selectedActivity);
             List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
-
 
             if (selectedActivity == null)
             {
@@ -156,13 +165,14 @@ namespace SomerenUI
 
             if (listViewSupervisors.SelectedItems.Count == 0)
             {
-                MessageBox.Show("Please select a lecturer from the list on the left");
+                MessageBox.Show("Please select a supervisor from the list on the left");
                 return;
             }
 
             DialogResult supervisorResult = MessageBox.Show("Are you sure you want to delete this supervisor?","Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if(supervisorResult == DialogResult.Yes)
             {
+               
                 lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
 
 
