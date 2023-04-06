@@ -44,6 +44,15 @@ namespace SomerenDAL
             ExecuteEditQuery(query, sqlParameters);
         }
 
+        public void DeleteParticipant(Student student, Activity activity)
+        {
+            string query = @"DELETE FROM StudentActivity WHERE StudentNumber = @StudentNumber AND ActivityID = @ActivityID";
+            SqlParameter[] sqlParameters = new SqlParameter[] {
+                new SqlParameter("@StudentNumber", student.StudentNumber),
+                new SqlParameter("@ActivityID", activity.ActivityID),
+            };
+            ExecuteEditQuery(query, sqlParameters);
+        }
         public List<Student> ParticipantCheck(Activity activity)
         {
             List<Student> allStudents = GetAll();

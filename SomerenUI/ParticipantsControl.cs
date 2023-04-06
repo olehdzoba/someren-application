@@ -114,7 +114,7 @@ namespace SomerenUI
             
             Activity selectedActivity = new Activity();
             selectedActivity = (Activity)ActivityBox.SelectedItem;
-            MessageBox.Show(selectedActivity.Title);
+            //MessageBox.Show(selectedActivity.Title);
             StudentService studentService = new StudentService();
             listViewParticipants.Items.Clear();
             listViewNotParticipant.Items.Clear();
