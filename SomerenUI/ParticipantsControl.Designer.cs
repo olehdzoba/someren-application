@@ -31,7 +31,7 @@
             this.pnlParticipants = new System.Windows.Forms.Panel();
             this.buttonCheckout = new System.Windows.Forms.Button();
             this.labelAmount = new System.Windows.Forms.Label();
-            this.listViewDrinks = new System.Windows.Forms.ListView();
+            this.listViewNotParticipant = new System.Windows.Forms.ListView();
             this.columnHeader4 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader5 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader6 = new System.Windows.Forms.ColumnHeader();
@@ -54,7 +54,7 @@
             this.pnlParticipants.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.pnlParticipants.Controls.Add(this.buttonCheckout);
             this.pnlParticipants.Controls.Add(this.labelAmount);
-            this.pnlParticipants.Controls.Add(this.listViewDrinks);
+            this.pnlParticipants.Controls.Add(this.listViewNotParticipant);
             this.pnlParticipants.Controls.Add(this.label1);
             this.pnlParticipants.Controls.Add(this.pictureBoxStudents);
             this.pnlParticipants.Controls.Add(this.listViewParticipants);
@@ -89,23 +89,23 @@
             this.labelAmount.Text = "Amount to be paid: ";
             this.labelAmount.Visible = false;
             // 
-            // listViewDrinks
+            // listViewNotParticipant
             // 
-            this.listViewDrinks.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.listViewNotParticipant.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader4,
             this.columnHeader5,
             this.columnHeader6,
             this.columnHeader7,
             this.columnHeader8,
             this.columnHeader9});
-            this.listViewDrinks.FullRowSelect = true;
-            this.listViewDrinks.Location = new System.Drawing.Point(628, 138);
-            this.listViewDrinks.Margin = new System.Windows.Forms.Padding(5);
-            this.listViewDrinks.Name = "listViewDrinks";
-            this.listViewDrinks.Size = new System.Drawing.Size(696, 502);
-            this.listViewDrinks.TabIndex = 5;
-            this.listViewDrinks.UseCompatibleStateImageBehavior = false;
-            this.listViewDrinks.View = System.Windows.Forms.View.Details;
+            this.listViewNotParticipant.FullRowSelect = true;
+            this.listViewNotParticipant.Location = new System.Drawing.Point(534, 70);
+            this.listViewNotParticipant.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.listViewNotParticipant.Name = "listViewNotParticipant";
+            this.listViewNotParticipant.Size = new System.Drawing.Size(696, 502);
+            this.listViewNotParticipant.TabIndex = 5;
+            this.listViewNotParticipant.UseCompatibleStateImageBehavior = false;
+            this.listViewNotParticipant.View = System.Windows.Forms.View.Details;
             // 
             // columnHeader4
             // 
@@ -219,7 +219,7 @@
         private System.Windows.Forms.Panel pnlParticipants;
         private System.Windows.Forms.Button buttonCheckout;
         private System.Windows.Forms.Label labelAmount;
-        private System.Windows.Forms.ListView listViewDrinks;
+        private System.Windows.Forms.ListView listViewNotParticipant;
         private System.Windows.Forms.ColumnHeader columnHeader4;
         private System.Windows.Forms.ColumnHeader columnHeader5;
         private System.Windows.Forms.ColumnHeader columnHeader6;
