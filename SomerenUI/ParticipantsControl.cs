@@ -16,5 +16,10 @@ namespace SomerenUI
         {
             InitializeComponent();
         }
+
+        private void listViewStudents_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
