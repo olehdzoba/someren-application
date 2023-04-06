@@ -29,7 +29,7 @@ namespace SomerenUI
 
             foreach (Activity activity in activities)
             {
-                ActivityBox.Items.Add(activity.Title);
+                ActivityBox.Items.Add(activity);
             }
         }
 
@@ -189,7 +189,8 @@ namespace SomerenUI
         private void ActivityBox_SelectedIndexChanged_1(object sender, EventArgs e)
         {
             
-            Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
+            Activity selectedActivity = new Activity();
+            selectedActivity = (Activity)ActivityBox.SelectedItem;
             StudentService studentService = new StudentService();
             listViewParticipants.Items.Clear();
             listViewNotParticipant.Items.Clear();
