@@ -48,11 +48,10 @@ namespace SomerenDAL
 
         public void Create(Activity activity)
         {
-            string query = @"INSERT INTO Activity (Title, StartTime)
+            string query = @"INSERT INTO Activities (Title, StartTime)
                                 VALUES (@Title, @StartTime)";
             var sqlParameters = new SqlParameter[]
             {
-                new SqlParameter("@Id", activity.ActivityId),
                 new SqlParameter("@Title",activity.Title),
                 new SqlParameter("@StartTime", activity.StartTime),
             };
@@ -61,7 +60,7 @@ namespace SomerenDAL
         }
         public void Update(int activityid, string title, DateTime startdate)
         {
-            string query = @"UPDATE Activity 
+            string query = @"UPDATE Activities 
                                 SET Title = @Title,StartTime = @StartTime
                                 WHERE ActivityId = @Id";
 
@@ -78,7 +77,7 @@ namespace SomerenDAL
 
         public void Delete(Activity activity)
         {
-            string query = "DELETE FROM Activity WHERE ActivityId = @Id";
+            string query = "DELETE FROM Activities WHERE ActivityId = @Id";
             SqlParameter[] sqlParameters = new SqlParameter[] { new SqlParameter("@Id", activity.ActivityId) };
             ExecuteEditQuery(query, sqlParameters);
         }
