@@ -165,7 +165,7 @@ namespace SomerenUI
                 return;
             }
 
-            DialogResult supervisorResult = MessageBox.Show("Are you sure you want to delete this supervisor?","Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult supervisorResult = MessageBox.Show("Are you sure you want to \n delete this supervisor?","Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if(supervisorResult == DialogResult.Yes)
             {
                
@@ -198,10 +198,7 @@ namespace SomerenUI
             listViewSupervisors.Items.Clear();
             listViewNotSupervisor.Items.Clear();
 
-
-
             List<Lecturer> supervisors = GetSupervisors(selectedActivity);
-
 
             List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
 
