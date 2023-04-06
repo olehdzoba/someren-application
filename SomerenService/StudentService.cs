@@ -27,17 +27,19 @@ namespace SomerenService
 
         public List<Student> GetNonParticipants(Activity activity)
         {
-            List<Student> nonParticipants = studentDao.ParticipantCheck(activity);
+            List<Student> nonParticipants = studentDao.GetNonParticipants(activity);
             return nonParticipants;
-            
+
         }
 
-        public void CreateParticipants(int studentNumber, int activityID)
+        public void CreateParticipants(Student student, Activity activity)
         {
+            studentDao.AddParticipant(student, activity);
+        }
 
-             Student participant = new Student();
-             participant.StudentNumber = studentNumber;
-
+        public void DeleteParticipant(Student student, Activity activity)
+        {
+            studentDao.DeleteParticipant(student, activity);
         }
     }
 }

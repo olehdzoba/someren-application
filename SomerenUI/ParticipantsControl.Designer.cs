@@ -33,10 +33,20 @@
             this.AddButton_Participants = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.listViewNotParticipant = new System.Windows.Forms.ListView();
+            this.columnHeader6 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader7 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader8 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader9 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader10 = new System.Windows.Forms.ColumnHeader();
             this.SelectionActivitylbl = new System.Windows.Forms.Label();
             this.ActivityBox = new System.Windows.Forms.ComboBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.listViewParticipants = new System.Windows.Forms.ListView();
+            this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader4 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader5 = new System.Windows.Forms.ColumnHeader();
             this.Participantlbl = new System.Windows.Forms.Label();
             this.pnlParticipants.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
@@ -93,6 +103,12 @@
             // 
             // listViewNotParticipant
             // 
+            this.listViewNotParticipant.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader6,
+            this.columnHeader7,
+            this.columnHeader8,
+            this.columnHeader9,
+            this.columnHeader10});
             this.listViewNotParticipant.FullRowSelect = true;
             this.listViewNotParticipant.Location = new System.Drawing.Point(534, 70);
             this.listViewNotParticipant.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
@@ -101,6 +117,31 @@
             this.listViewNotParticipant.TabIndex = 5;
             this.listViewNotParticipant.UseCompatibleStateImageBehavior = false;
             this.listViewNotParticipant.View = System.Windows.Forms.View.Details;
+            // 
+            // columnHeader6
+            // 
+            this.columnHeader6.Text = "Student Number";
+            this.columnHeader6.Width = 120;
+            // 
+            // columnHeader7
+            // 
+            this.columnHeader7.Text = "First Name";
+            this.columnHeader7.Width = 120;
+            // 
+            // columnHeader8
+            // 
+            this.columnHeader8.Text = "Last Name";
+            this.columnHeader8.Width = 120;
+            // 
+            // columnHeader9
+            // 
+            this.columnHeader9.Text = "Telephone Numebr";
+            this.columnHeader9.Width = 120;
+            // 
+            // columnHeader10
+            // 
+            this.columnHeader10.Text = "Class";
+            this.columnHeader10.Width = 120;
             // 
             // SelectionActivitylbl
             // 
@@ -135,6 +176,12 @@
             // 
             // listViewParticipants
             // 
+            this.listViewParticipants.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader1,
+            this.columnHeader2,
+            this.columnHeader3,
+            this.columnHeader4,
+            this.columnHeader5});
             this.listViewParticipants.FullRowSelect = true;
             this.listViewParticipants.Location = new System.Drawing.Point(23, 70);
             this.listViewParticipants.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
@@ -143,6 +190,32 @@
             this.listViewParticipants.TabIndex = 1;
             this.listViewParticipants.UseCompatibleStateImageBehavior = false;
             this.listViewParticipants.View = System.Windows.Forms.View.Details;
+            this.listViewParticipants.SelectedIndexChanged += new System.EventHandler(this.listViewParticipants_SelectedIndexChanged);
+            // 
+            // columnHeader1
+            // 
+            this.columnHeader1.Text = "Student Number";
+            this.columnHeader1.Width = 120;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "First Name";
+            this.columnHeader2.Width = 120;
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "Last Name ";
+            this.columnHeader3.Width = 120;
+            // 
+            // columnHeader4
+            // 
+            this.columnHeader4.Text = "Telephone Numebr";
+            this.columnHeader4.Width = 120;
+            // 
+            // columnHeader5
+            // 
+            this.columnHeader5.Text = "Class";
+            this.columnHeader5.Width = 120;
             // 
             // Participantlbl
             // 
@@ -182,5 +255,15 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button RemoveButton_Participant;
         private System.Windows.Forms.Button AddButton_Participants;
+        private System.Windows.Forms.ColumnHeader columnHeader1;
+        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader columnHeader3;
+        private System.Windows.Forms.ColumnHeader columnHeader4;
+        private System.Windows.Forms.ColumnHeader columnHeader5;
+        private System.Windows.Forms.ColumnHeader columnHeader6;
+        private System.Windows.Forms.ColumnHeader columnHeader7;
+        private System.Windows.Forms.ColumnHeader columnHeader8;
+        private System.Windows.Forms.ColumnHeader columnHeader9;
+        private System.Windows.Forms.ColumnHeader columnHeader10;
     }
 }

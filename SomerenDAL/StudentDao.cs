@@ -32,6 +32,15 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
         }
 
+        public List<Student> GetNonParticipants(Activity activity)
+        {
+            List<Student> allStudents = GetAll();
+            List<Student> participants = GetParticipants(activity);
+
+            List<Student> nonParticipants = allStudents.Where(student => !participants.Any(participant => participant.StudentNumber == student.StudentNumber)).ToList();
+            return nonParticipants;
+        }
+
         public void AddParticipant(Student student, Activity activity)
         {
             string query = @"INSERT INTO StudentActivity (StudentNumber, ActivityId)
