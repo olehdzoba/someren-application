@@ -24,8 +24,10 @@ namespace SomerenUI
         private void FillActivityOptions()
         {
             ActivityBox.Items.Clear();
+           
 
             List<Activity> activities = GetActivities();
+         
 
             foreach (Activity activity in activities)
             {
@@ -104,7 +106,32 @@ namespace SomerenUI
             }
         }
 
-        private void AddButton_Participants_Click(object sender, EventArgs e)
+   
+
+  
+        private void ActivityBox_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            
+            Activity selectedActivity = new Activity();
+            selectedActivity = (Activity)ActivityBox.SelectedItem;
+            MessageBox.Show(selectedActivity.Title);
+            StudentService studentService = new StudentService();
+            listViewParticipants.Items.Clear();
+            listViewNotParticipant.Items.Clear();
+
+
+
+            List<Student> participants = GetParticipants(selectedActivity);
+
+
+            List<Student> nonParticipants = studentService.GetNonParticipants(selectedActivity);
+
+            RenderStudentsList(participants, true);
+            RenderStudentsList(nonParticipants, false);
+
+        }
+
+        private void AddButton_Participants_Click_1(object sender, EventArgs e)
         {
             StudentDao studentDao = new StudentDao();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
@@ -137,7 +164,7 @@ namespace SomerenUI
 
         }
 
-        private void RemoveButton_Participant_Click(object sender, EventArgs e)
+        private void RemoveButton_Participant_Click_1(object sender, EventArgs e)
         {
             StudentDao studentDao = new StudentDao();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
@@ -167,7 +194,7 @@ namespace SomerenUI
 
 
                 studentService = new StudentService();
-                // studentDao.DeleteParticipant(student, selectedActivity);
+                studentDao.DeleteParticipant(student, selectedActivity);
 
                 participants = GetParticipants(selectedActivity);
                 nonParticipants = studentService.GetNonParticipants(selectedActivity);
@@ -182,28 +209,6 @@ namespace SomerenUI
             {
                 MessageBox.Show("You chose no!");
             }
-
-        }
-
-  
-        private void ActivityBox_SelectedIndexChanged_1(object sender, EventArgs e)
-        {
-            
-            Activity selectedActivity = new Activity();
-            selectedActivity = (Activity)ActivityBox.SelectedItem;
-            StudentService studentService = new StudentService();
-            listViewParticipants.Items.Clear();
-            listViewNotParticipant.Items.Clear();
-
-
-
-            List<Student> participants = GetParticipants(selectedActivity);
-
-
-            List<Student> nonParticipants = studentService.GetNonParticipants(selectedActivity);
-
-            RenderStudentsList(participants, true);
-            RenderStudentsList(nonParticipants, false);
 
         }
     }
