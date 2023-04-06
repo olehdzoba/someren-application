@@ -8,6 +8,8 @@ namespace SomerenUI
         public ActivityAdd()
         {
             InitializeComponent();
+            StartTimePicker.Format = DateTimePickerFormat.Custom;
+            StartTimePicker.CustomFormat = "dd-MM-yyyy HH:mm";
         }
         public bool Submitted { get; set; }
 
