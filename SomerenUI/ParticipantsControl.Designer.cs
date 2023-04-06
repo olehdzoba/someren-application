@@ -35,6 +35,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Name = "ParticipantsControl";
+            this.Size = new System.Drawing.Size(1353, 793);
             this.ResumeLayout(false);
 
         }
