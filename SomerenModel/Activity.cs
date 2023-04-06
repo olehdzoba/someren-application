@@ -8,7 +8,7 @@ namespace SomerenModel
 {
     public class Activity
     {
-        public int ActivityID { get; set; } 
+        public int ActivityId { get; set; } 
         public string Title { get; set; }
         public DateTime StartTime { get; set; }
 
