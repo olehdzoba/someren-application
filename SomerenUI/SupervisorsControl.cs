@@ -85,6 +85,21 @@ namespace SomerenUI
             }
         }
 
+        void DisplayLists()
+        {
+            Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
+            LecturerService lecturerService = new LecturerService();
+            listViewSupervisors.Items.Clear();
+            listViewNotSupervisor.Items.Clear();
+
+            List<Lecturer> supervisors = GetSupervisors(selectedActivity);
+
+            List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
+
+            RenderLecturersList(supervisors, true);
+            RenderLecturersList(nonSupervisors, false);
+        }
+
         private void AddButton_Supervisors_Click(object sender, EventArgs e)
         {
             LecturerDao lecturerDao = new LecturerDao();
@@ -124,6 +139,13 @@ namespace SomerenUI
             LecturerDao lecturerDao = new LecturerDao();
             Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
 
+            if (listViewSupervisors.SelectedItems.Count == 0)
+            {
+               
+                MessageBox.Show("Please select a supervisor from the list on the left");
+                return;
+            }
+
             Lecturer lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
 
             LecturerService lecturerService = new LecturerService();
@@ -158,17 +180,7 @@ namespace SomerenUI
 
         private void ActivityBox_SelectedIndexChanged_1(object sender, EventArgs e)
         {
-            Activity selectedActivity = (Activity)ActivityBox.SelectedItem;
-            LecturerService lecturerService = new LecturerService();
-            listViewSupervisors.Items.Clear();
-            listViewNotSupervisor.Items.Clear();
-
-            List<Lecturer> supervisors = GetSupervisors(selectedActivity);
-
-            List<Lecturer> nonSupervisors = lecturerService.GetNonSupervisors(selectedActivity);
-
-            RenderLecturersList(supervisors, true);
-            RenderLecturersList(nonSupervisors, false);
+            DisplayLists();
         }
     }
 }
