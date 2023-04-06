@@ -183,7 +183,9 @@ namespace SomerenUI
             ShowCashRegisterControl();
         }
 
-        private void participantActivityToolStripMenuItem_Click(object sender, EventArgs e)
+       
+
+        private void participantActivityToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
             ShowParticipantsControl();
         }

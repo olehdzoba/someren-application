@@ -167,7 +167,7 @@ namespace SomerenUI
 
 
                 studentService = new StudentService();
-                studentDao.DeleteParticipant(student, selectedActivity);
+                // studentDao.DeleteParticipant(student, selectedActivity);
 
                 participants = GetParticipants(selectedActivity);
                 nonParticipants = studentService.GetNonParticipants(selectedActivity);
