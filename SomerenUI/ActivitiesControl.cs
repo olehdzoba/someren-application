@@ -47,7 +47,7 @@ namespace SomerenUI
                 {
                     activity.ActivityId.ToString(),
                     activity.Title,
-                    activity.StartTime.ToString("dd-MM-yyy HH:ss")
+                    activity.StartTime.ToString("dd-MM-yyy HH:mm")
                 });
 
 
@@ -77,6 +77,7 @@ namespace SomerenUI
             activityAdd.ShowDialog(this);
 
             if (!activityAdd.Submitted) return;
+
             CreateActivity(activityAdd.Title, activityAdd.StartTime);
             DisplayActivities();
         }
@@ -102,7 +103,7 @@ namespace SomerenUI
                 activityAdd.SetEditButton();
 
                 Activity activity = (Activity)listViewActivities.SelectedItems[0].Tag;
-
+                
                 activityAdd.Title = activity.Title;
                 activityAdd.StartTime = activity.StartTime;
 
