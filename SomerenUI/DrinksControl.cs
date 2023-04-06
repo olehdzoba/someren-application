@@ -111,10 +111,10 @@ namespace SomerenUI
             if (!drinksDialog.Submitted) return;
 
             CreateDrink(
-                drinksDialog.Title, 
-                drinksDialog.Alcoholic, 
-                drinksDialog.Price, 
-                drinksDialog.StockQuantity, 
+                drinksDialog.Title,
+                drinksDialog.Alcoholic,
+                drinksDialog.Price,
+                drinksDialog.StockQuantity,
                 drinksDialog.Vat
             );
 
@@ -164,7 +164,8 @@ namespace SomerenUI
                 if (drink.ItemsSold > 0)
                 {
                     MessageBox.Show("Cannot delete the item which was previously sold!");
-                } else
+                }
+                else
                 {
                     DeleteDrink(drink);
                     DisplayDrinks();

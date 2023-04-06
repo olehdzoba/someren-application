@@ -11,7 +11,8 @@ namespace SomerenService
     public class ActivityService
     {
         private ActivityDao activityDao;
-        public ActivityService() {
+        public ActivityService()
+        {
             activityDao = new ActivityDao();
         }
         public List<Activity> GetActivities()
@@ -27,6 +28,26 @@ namespace SomerenService
         public DateTime GetFirstActivityTime()
         {
             return activityDao.GetFirstTime();
+        }
+
+        public void CreateActivity(string title, DateTime startTime)
+        {
+            Activity activity = new Activity()
+            {
+                Title = title,
+                StartTime = startTime,
+            };
+            activityDao.Create(activity);
+        }
+
+        public void Update(int activityid, string title, DateTime startdate)
+        {
+            activityDao.Update(activityid, title, startdate);
+        }
+
+        public void Delete(Activity activity)
+        {
+            activityDao.Delete(activity);
         }
     }
 }
