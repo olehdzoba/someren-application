@@ -33,22 +33,13 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
         }
 
-        public List<Lecturer> GetNonSupervisors(Activity activity)
+        public void CreateSupervisor(Lecturer lecturer, Activity activity)
         {
-            List<Lecturer> allLecturers = GetAll();
-            List<Lecturer> supervisors = GetSupervisors(activity);
-
-            List<Lecturer> nonSupervisors = allLecturers.Where(lecturer => !supervisors.Any(supervisor => supervisor.LecturerNumber == lecturer.LecturerNumber)).ToList();
-            return nonSupervisors;
-        }
-
-        public void AddSupervisor(Lecturer lecturer, Activity activity)
-        {
-            string query = @"INSERT INTO LecturerActivity (LecturerNumber, ActivityID)
-                                VALUES (@LecturerNumber, @ActivityID)";
+            string query = @"INSERT INTO LecturerActivity (LecturerNumber, ActivityId)
+                                VALUES (@LecturerNumber, @ActivityId)";
             SqlParameter[] sqlParameters = new SqlParameter[] {
                 new SqlParameter("@LecturerNumber", lecturer.LecturerNumber),
-                new SqlParameter("@ActivityID", activity.ActivityID),
+                new SqlParameter("@ActivityId", activity.ActivityId),
             };
 
             ExecuteEditQuery(query, sqlParameters);
@@ -56,10 +47,10 @@ namespace SomerenDAL
 
         public void DeleteSupervisor(Lecturer lecturer, Activity activity)
         {
-            string query = @"DELETE FROM LecturerActivity WHERE LecturerNumber = @LecturerNumber AND ActivityID = @ActivityID";
+            string query = @"DELETE FROM LecturerActivity WHERE LecturerNumber = @LecturerNumber AND ActivityId = @ActivityId";
             SqlParameter[] sqlParameters = new SqlParameter[] {
                 new SqlParameter("@LecturerNumber", lecturer.LecturerNumber),
-                new SqlParameter("@ActivityID", activity.ActivityID),
+                new SqlParameter("@ActivityId", activity.ActivityId),
             };
             ExecuteEditQuery(query, sqlParameters);
         }
