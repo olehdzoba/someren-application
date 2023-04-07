@@ -63,7 +63,7 @@ namespace SomerenUI
             }
         }
 
-        private void RenderStudentList(List<Student> students, bool areParticipants)
+        private void RenderStudentsList(List<Student> students, bool areParticipants)
         {
 
             ListView studentsList = areParticipants ? listViewParticipants : listViewNotParticipant;
@@ -80,6 +80,7 @@ namespace SomerenUI
                     student.TelephoneNumber,
                     student.Class,
                 });
+
                 li.Tag = student;
                 studentsList.Items.Add(li);
             }
@@ -96,8 +97,8 @@ namespace SomerenUI
             List<Student> participants = GetParticipants(selectedActivity);
             List<Student> nonParticipants = studentService.GetNonParticipants(selectedActivity);
 
-            RenderStudentList(participants, true);
-            RenderStudentList(nonParticipants, false);
+            RenderStudentsList(participants, true);
+            RenderStudentsList(nonParticipants, false);
         }
 
 
@@ -105,11 +106,6 @@ namespace SomerenUI
         private void ActivityBox_SelectedIndexChanged_1(object sender, EventArgs e)
         {
             DisplayLists();
-        }
-
-        private void listViewParticipants_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
         }
 
         private void AddButton_Participants_Click_1(object sender, EventArgs e)
@@ -147,7 +143,6 @@ namespace SomerenUI
             }
             if (listViewParticipants.SelectedItems.Count == 0)
             {
-
                 MessageBox.Show("Please select a participant from the list on the left");
                 return;
             }

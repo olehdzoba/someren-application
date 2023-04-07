@@ -1,6 +1,7 @@
 ﻿using SomerenDAL;
 using SomerenModel;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace SomerenService
 {
@@ -27,14 +28,16 @@ namespace SomerenService
 
         public List<Student> GetNonParticipants(Activity activity)
         {
-            List<Student> nonParticipants = studentDao.GetNonParticipants(activity);
-            return nonParticipants;
+            List<Student> allStudents = studentDao.GetAll();
+            List<Student> participants = studentDao.GetParticipants(activity);
 
+            List<Student> nonParticipants = allStudents.Where(student => !participants.Any(participant => participant.StudentNumber == student.StudentNumber)).ToList();
+            return nonParticipants;
         }
 
         public void CreateParticipants(Student student, Activity activity)
         {
-            studentDao.AddParticipant(student, activity);
+            studentDao.CreateParticipant(student, activity);
         }
 
         public void DeleteParticipant(Student student, Activity activity)

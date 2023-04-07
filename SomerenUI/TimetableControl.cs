@@ -33,13 +33,13 @@ namespace SomerenUI
             timetableService = new TimetableService();
             activityService = new ActivityService();
 
-           // DateTime firstActivityTime = activityService.GetFirstActivityTime();
-           //DateTime lastActivityTime = activityService.GetLastActivityTime();
+            DateTime firstActivityTime = activityService.GetFirstActivityTime();
+            DateTime lastActivityTime = activityService.GetLastActivityTime();
 
-            //timetableDatePicker.MinDate = firstActivityTime;
-           // timetableDatePicker.MaxDate = lastActivityTime;
+            timetableDatePicker.MinDate = firstActivityTime;
+            timetableDatePicker.MaxDate = lastActivityTime;
 
-            //initialTimetableDate = timetableService.ValidateInputDate(firstActivityTime, lastActivityTime, DateTime.Now);
+            initialTimetableDate = timetableService.ValidateInputDate(firstActivityTime, lastActivityTime, DateTime.Now);
         }
 
         public void DisplayTimetable()
