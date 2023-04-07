@@ -62,7 +62,17 @@ namespace SomerenUI
             {
                 ActivityService activityService = new ActivityService();
 
-                activityService.CreateActivity(title, startTime);
+                activityService.ValidateActivityProperties(title, startTime);
+                var IsCreated =  activityService.CreateActivity(title, startTime);
+
+                if (IsCreated)
+                {
+                    MessageBox.Show("Activity Created Successfully");
+                }
+                else
+                {
+                    MessageBox.Show("Can not created Activity with same name or same time");
+                }
             }
             catch (Exception e)
             {
@@ -86,6 +96,7 @@ namespace SomerenUI
             {
                 ActivityService activityService = new ActivityService();
 
+                activityService.ValidateActivityProperties(title, startTime);
                 activityService.Update(id, title, startTime);
             }
             catch (Exception e)
@@ -132,16 +143,22 @@ namespace SomerenUI
         }
         private void deleteActivityBtn_Click(object sender, EventArgs e)
         {
-            if (listViewActivities.SelectedItems.Count > 0)
+            DialogResult dialogResult = MessageBox.Show("Are you sure you want to delete this activity?", "Delete Activity", MessageBoxButtons.YesNo);
+            if (dialogResult == DialogResult.Yes)
             {
-                var activity = (Activity)listViewActivities.SelectedItems[0].Tag;
 
-                DeleteActivity(activity);
-                DisplayActivities();
-            }
-            else
-            {
-                MessageBox.Show("No selected items to delete!");
+
+                if (listViewActivities.SelectedItems.Count > 0)
+                {
+                    var activity = (Activity)listViewActivities.SelectedItems[0].Tag;
+
+                    DeleteActivity(activity);
+                    DisplayActivities();
+                }
+                else
+                {
+                    MessageBox.Show("No selected items to delete!");
+                }
             }
         }
     }

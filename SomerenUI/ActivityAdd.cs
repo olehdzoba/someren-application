@@ -41,7 +41,7 @@ namespace SomerenUI
         }
         public void SetEditButton()
         {
-            AddActivityButton.Text = "Edit drink";
+            AddActivityButton.Text = "Edit Activity";
         }
     }
 }
