@@ -62,6 +62,7 @@ namespace SomerenUI
             {
                 ActivityService activityService = new ActivityService();
 
+                activityService.ValidateActivityProperties(title, startTime);
                 activityService.CreateActivity(title, startTime);
             }
             catch (Exception e)
@@ -86,6 +87,7 @@ namespace SomerenUI
             {
                 ActivityService activityService = new ActivityService();
 
+                activityService.ValidateActivityProperties(title, startTime);
                 activityService.Update(id, title, startTime);
             }
             catch (Exception e)
