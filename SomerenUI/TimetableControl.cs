@@ -27,19 +27,19 @@ namespace SomerenUI
             InitializeComponent();
             InitializeTimetable();
 
-            timetableDatePicker.Value = DateTime.Now;
-            previousSelectedDate = timetableDatePicker.Value;
-
             timetableService = new TimetableService();
             activityService = new ActivityService();
 
             DateTime firstActivityTime = activityService.GetFirstActivityTime();
             DateTime lastActivityTime = activityService.GetLastActivityTime();
 
+            initialTimetableDate = timetableService.ValidateInputDate(firstActivityTime, lastActivityTime, DateTime.Now);
+
             timetableDatePicker.MinDate = firstActivityTime;
             timetableDatePicker.MaxDate = lastActivityTime;
-
-            initialTimetableDate = timetableService.ValidateInputDate(firstActivityTime, lastActivityTime, DateTime.Now);
+            
+            timetableDatePicker.Value = initialTimetableDate;
+            previousSelectedDate = timetableDatePicker.Value;
         }
 
         public void DisplayTimetable()
