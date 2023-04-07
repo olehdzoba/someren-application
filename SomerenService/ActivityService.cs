@@ -49,5 +49,14 @@ namespace SomerenService
         {
             activityDao.Delete(activity);
         }
+
+        public void ValidateActivityProperties(string title, DateTime startDate)
+        {
+            if (string.IsNullOrEmpty(title))
+                throw new Exception("Title cannot be empty");
+            
+            if (string.IsNullOrEmpty(startDate.ToString()))
+                throw new Exception("Start Date cannot be empty");
+        }
     }
 }
