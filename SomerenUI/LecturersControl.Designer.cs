@@ -31,12 +31,13 @@
             this.pnlLecturers = new System.Windows.Forms.Panel();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.listViewLecturers = new System.Windows.Forms.ListView();
-            this.label3 = new System.Windows.Forms.Label();
             this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader4 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader5 = new System.Windows.Forms.ColumnHeader();
+            this.label3 = new System.Windows.Forms.Label();
+            this.columnHeader6 = new System.Windows.Forms.ColumnHeader();
             this.pnlLecturers.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.SuspendLayout();
@@ -70,25 +71,16 @@
             this.columnHeader2,
             this.columnHeader3,
             this.columnHeader4,
-            this.columnHeader5});
+            this.columnHeader5,
+            this.columnHeader6});
             this.listViewLecturers.Location = new System.Drawing.Point(18, 56);
             this.listViewLecturers.Margin = new System.Windows.Forms.Padding(4);
+            this.listViewLecturers.MultiSelect = false;
             this.listViewLecturers.Name = "listViewLecturers";
             this.listViewLecturers.Size = new System.Drawing.Size(875, 408);
             this.listViewLecturers.TabIndex = 1;
             this.listViewLecturers.UseCompatibleStateImageBehavior = false;
             this.listViewLecturers.View = System.Windows.Forms.View.Details;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.label3.Location = new System.Drawing.Point(15, 9);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(138, 41);
-            this.label3.TabIndex = 0;
-            this.label3.Text = "Lecturers";
             // 
             // columnHeader1
             // 
@@ -114,6 +106,22 @@
             // 
             this.columnHeader5.Text = "Birth Date";
             this.columnHeader5.Width = 140;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label3.Location = new System.Drawing.Point(15, 9);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(138, 41);
+            this.label3.TabIndex = 0;
+            this.label3.Text = "Lecturers";
+            // 
+            // columnHeader6
+            // 
+            this.columnHeader6.Text = "Supervisor";
+            this.columnHeader6.Width = 100;
             // 
             // LecturersControl
             // 
@@ -141,5 +149,6 @@
         private System.Windows.Forms.ColumnHeader columnHeader3;
         private System.Windows.Forms.ColumnHeader columnHeader4;
         private System.Windows.Forms.ColumnHeader columnHeader5;
+        private System.Windows.Forms.ColumnHeader columnHeader6;
     }
 }

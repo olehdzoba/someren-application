@@ -31,11 +31,14 @@ namespace SomerenDAL
                 new SqlParameter("@EndDate", endDate)
             }).Rows[0]["Sales"];
 
-            decimal turnover = (decimal)ExecuteSelectQuery(query2, new SqlParameter[] {
+            DataTable turnoverResult = ExecuteSelectQuery(query2, new SqlParameter[] {
                 new SqlParameter("@StartDate", startDate),
                 new SqlParameter("@EndDate", endDate)
-            }).Rows[0]["Turnover"];
-            
+            });
+
+            decimal turnover = DBNull.Value.Equals(turnoverResult.Rows[0]["Turnover"]) ? 0 : 
+                (decimal)turnoverResult.Rows[0]["Turnover"];
+
             int totalCustomer = (int)ExecuteSelectQuery(query3, new SqlParameter[] {
                 new SqlParameter("@StartDate", startDate),
                 new SqlParameter("@EndDate", endDate)

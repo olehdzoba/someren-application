@@ -47,7 +47,9 @@ namespace SomerenUI
                     room.RoomNumber.ToString(),
                     room.Floor.ToString(),
                     room.Building.ToString(),
-                    room.Capacity.ToString()
+                    room.Capacity.ToString(),
+                    // we can infer the type since by condition every teacher lives in self-contained room 
+                    room.Capacity == 1 ? "Lecturer" : "Student"
                 });
 
                 li.Tag = room;

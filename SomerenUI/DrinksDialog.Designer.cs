@@ -56,68 +56,61 @@
             this.pnlDialogDrinks.Controls.Add(this.textBoxStockQuantity);
             this.pnlDialogDrinks.Controls.Add(this.textBoxPrice);
             this.pnlDialogDrinks.Controls.Add(this.textBoxTitle);
-            this.pnlDialogDrinks.Location = new System.Drawing.Point(15, 15);
-            this.pnlDialogDrinks.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlDialogDrinks.Location = new System.Drawing.Point(12, 12);
             this.pnlDialogDrinks.Name = "pnlDialogDrinks";
-            this.pnlDialogDrinks.Size = new System.Drawing.Size(545, 418);
+            this.pnlDialogDrinks.Size = new System.Drawing.Size(436, 334);
             this.pnlDialogDrinks.TabIndex = 16;
             // 
             // vatLabel
             // 
             this.vatLabel.AutoSize = true;
-            this.vatLabel.Location = new System.Drawing.Point(85, 272);
-            this.vatLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.vatLabel.Location = new System.Drawing.Point(68, 218);
             this.vatLabel.Name = "vatLabel";
-            this.vatLabel.Size = new System.Drawing.Size(42, 25);
+            this.vatLabel.Size = new System.Drawing.Size(34, 20);
             this.vatLabel.TabIndex = 4;
             this.vatLabel.Text = "VAT";
             // 
             // stockQuantityLabel
             // 
             this.stockQuantityLabel.AutoSize = true;
-            this.stockQuantityLabel.Location = new System.Drawing.Point(80, 209);
-            this.stockQuantityLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.stockQuantityLabel.Location = new System.Drawing.Point(64, 167);
             this.stockQuantityLabel.Name = "stockQuantityLabel";
-            this.stockQuantityLabel.Size = new System.Drawing.Size(123, 25);
+            this.stockQuantityLabel.Size = new System.Drawing.Size(105, 20);
             this.stockQuantityLabel.TabIndex = 3;
-            this.stockQuantityLabel.Text = "StockQuantity";
+            this.stockQuantityLabel.Text = "Stock Quantity";
             // 
             // alcoholicLabel
             // 
             this.alcoholicLabel.AutoSize = true;
-            this.alcoholicLabel.Location = new System.Drawing.Point(80, 152);
-            this.alcoholicLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.alcoholicLabel.Location = new System.Drawing.Point(64, 122);
             this.alcoholicLabel.Name = "alcoholicLabel";
-            this.alcoholicLabel.Size = new System.Drawing.Size(84, 25);
+            this.alcoholicLabel.Size = new System.Drawing.Size(71, 20);
             this.alcoholicLabel.TabIndex = 2;
             this.alcoholicLabel.Text = "Alcoholic";
             // 
             // priceLabel
             // 
             this.priceLabel.AutoSize = true;
-            this.priceLabel.Location = new System.Drawing.Point(80, 94);
-            this.priceLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.priceLabel.Location = new System.Drawing.Point(64, 75);
             this.priceLabel.Name = "priceLabel";
-            this.priceLabel.Size = new System.Drawing.Size(49, 25);
+            this.priceLabel.Size = new System.Drawing.Size(69, 20);
             this.priceLabel.TabIndex = 1;
-            this.priceLabel.Text = "Price";
+            this.priceLabel.Text = "Net Price";
             // 
             // titleLabel
             // 
             this.titleLabel.AutoSize = true;
-            this.titleLabel.Location = new System.Drawing.Point(80, 34);
-            this.titleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.titleLabel.Location = new System.Drawing.Point(64, 27);
             this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(44, 25);
+            this.titleLabel.Size = new System.Drawing.Size(38, 20);
             this.titleLabel.TabIndex = 0;
             this.titleLabel.Text = "Title";
             // 
             // submitButton
             // 
-            this.submitButton.Location = new System.Drawing.Point(85, 346);
-            this.submitButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.submitButton.Location = new System.Drawing.Point(68, 277);
             this.submitButton.Name = "submitButton";
-            this.submitButton.Size = new System.Drawing.Size(382, 36);
+            this.submitButton.Size = new System.Drawing.Size(306, 29);
             this.submitButton.TabIndex = 11;
             this.submitButton.Text = "Add drink";
             this.submitButton.UseVisualStyleBackColor = true;
@@ -129,51 +122,45 @@
             this.comboBoxAlcoholic.Items.AddRange(new object[] {
             "Yes",
             "No"});
-            this.comboBoxAlcoholic.Location = new System.Drawing.Point(248, 142);
-            this.comboBoxAlcoholic.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.comboBoxAlcoholic.Location = new System.Drawing.Point(198, 114);
             this.comboBoxAlcoholic.Name = "comboBoxAlcoholic";
-            this.comboBoxAlcoholic.Size = new System.Drawing.Size(188, 33);
+            this.comboBoxAlcoholic.Size = new System.Drawing.Size(151, 28);
             this.comboBoxAlcoholic.TabIndex = 10;
             // 
             // textBoxVat
             // 
-            this.textBoxVat.Location = new System.Drawing.Point(248, 264);
-            this.textBoxVat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxVat.Location = new System.Drawing.Point(198, 211);
             this.textBoxVat.Name = "textBoxVat";
-            this.textBoxVat.Size = new System.Drawing.Size(155, 31);
+            this.textBoxVat.Size = new System.Drawing.Size(125, 27);
             this.textBoxVat.TabIndex = 9;
             // 
             // textBoxStockQuantity
             // 
-            this.textBoxStockQuantity.Location = new System.Drawing.Point(248, 205);
-            this.textBoxStockQuantity.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxStockQuantity.Location = new System.Drawing.Point(198, 164);
             this.textBoxStockQuantity.Name = "textBoxStockQuantity";
-            this.textBoxStockQuantity.Size = new System.Drawing.Size(155, 31);
+            this.textBoxStockQuantity.Size = new System.Drawing.Size(125, 27);
             this.textBoxStockQuantity.TabIndex = 8;
             // 
             // textBoxPrice
             // 
-            this.textBoxPrice.Location = new System.Drawing.Point(248, 90);
-            this.textBoxPrice.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxPrice.Location = new System.Drawing.Point(198, 72);
             this.textBoxPrice.Name = "textBoxPrice";
-            this.textBoxPrice.Size = new System.Drawing.Size(155, 31);
+            this.textBoxPrice.Size = new System.Drawing.Size(125, 27);
             this.textBoxPrice.TabIndex = 6;
             // 
             // textBoxTitle
             // 
-            this.textBoxTitle.Location = new System.Drawing.Point(248, 34);
-            this.textBoxTitle.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxTitle.Location = new System.Drawing.Point(198, 27);
             this.textBoxTitle.Name = "textBoxTitle";
-            this.textBoxTitle.Size = new System.Drawing.Size(155, 31);
+            this.textBoxTitle.Size = new System.Drawing.Size(125, 27);
             this.textBoxTitle.TabIndex = 5;
             // 
             // DrinksDialog
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(576, 442);
+            this.ClientSize = new System.Drawing.Size(461, 354);
             this.Controls.Add(this.pnlDialogDrinks);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "DrinksDialog";
             this.Text = "Drinks Dialog";
             this.pnlDialogDrinks.ResumeLayout(false);

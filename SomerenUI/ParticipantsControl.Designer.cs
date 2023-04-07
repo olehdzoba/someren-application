@@ -73,7 +73,7 @@
             // RemoveButton_Participant
             // 
             this.RemoveButton_Participant.Location = new System.Drawing.Point(839, 323);
-            this.RemoveButton_Participant.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.RemoveButton_Participant.Margin = new System.Windows.Forms.Padding(2);
             this.RemoveButton_Participant.Name = "RemoveButton_Participant";
             this.RemoveButton_Participant.Size = new System.Drawing.Size(91, 30);
             this.RemoveButton_Participant.TabIndex = 8;
@@ -84,7 +84,7 @@
             // AddButton_Participants
             // 
             this.AddButton_Participants.Location = new System.Drawing.Point(839, 289);
-            this.AddButton_Participants.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.AddButton_Participants.Margin = new System.Windows.Forms.Padding(2);
             this.AddButton_Participants.Name = "AddButton_Participants";
             this.AddButton_Participants.Size = new System.Drawing.Size(91, 30);
             this.AddButton_Participants.TabIndex = 7;
@@ -111,14 +111,18 @@
             this.columnHeader8,
             this.columnHeader9,
             this.columnHeader10});
+            this.listViewNotParticipant.Enabled = false;
             this.listViewNotParticipant.FullRowSelect = true;
             this.listViewNotParticipant.Location = new System.Drawing.Point(427, 56);
             this.listViewNotParticipant.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.listViewNotParticipant.MultiSelect = false;
             this.listViewNotParticipant.Name = "listViewNotParticipant";
             this.listViewNotParticipant.Size = new System.Drawing.Size(382, 408);
             this.listViewNotParticipant.TabIndex = 5;
             this.listViewNotParticipant.UseCompatibleStateImageBehavior = false;
             this.listViewNotParticipant.View = System.Windows.Forms.View.Details;
+            this.listViewNotParticipant.ItemSelectionChanged += new System.Windows.Forms.ListViewItemSelectionChangedEventHandler(this.listViewNotParticipant_ItemSelectionChanged);
+            this.listViewNotParticipant.Leave += new System.EventHandler(this.listViewNotParticipant_Leave);
             // 
             // columnHeader6
             // 
@@ -162,7 +166,7 @@
             "1",
             "2"});
             this.ActivityBox.Location = new System.Drawing.Point(839, 244);
-            this.ActivityBox.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.ActivityBox.Margin = new System.Windows.Forms.Padding(2);
             this.ActivityBox.Name = "ActivityBox";
             this.ActivityBox.Size = new System.Drawing.Size(150, 28);
             this.ActivityBox.TabIndex = 3;
@@ -186,14 +190,18 @@
             this.columnHeader3,
             this.columnHeader4,
             this.columnHeader5});
+            this.listViewParticipants.Enabled = false;
             this.listViewParticipants.FullRowSelect = true;
             this.listViewParticipants.Location = new System.Drawing.Point(18, 56);
             this.listViewParticipants.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.listViewParticipants.MultiSelect = false;
             this.listViewParticipants.Name = "listViewParticipants";
             this.listViewParticipants.Size = new System.Drawing.Size(382, 408);
             this.listViewParticipants.TabIndex = 1;
             this.listViewParticipants.UseCompatibleStateImageBehavior = false;
             this.listViewParticipants.View = System.Windows.Forms.View.Details;
+            this.listViewParticipants.ItemSelectionChanged += new System.Windows.Forms.ListViewItemSelectionChangedEventHandler(this.listViewParticipants_ItemSelectionChanged);
+            this.listViewParticipants.Leave += new System.EventHandler(this.listViewParticipants_Leave);
             // 
             // columnHeader1
             // 
@@ -237,7 +245,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.Controls.Add(this.pnlParticipants);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "ParticipantsControl";
             this.Size = new System.Drawing.Size(1083, 634);
             this.pnlParticipants.ResumeLayout(false);

@@ -31,12 +31,13 @@
             this.pnlRooms = new System.Windows.Forms.Panel();
             this.pictureBoxRoom = new System.Windows.Forms.PictureBox();
             this.listViewRooms = new System.Windows.Forms.ListView();
-            this.lvlRooms = new System.Windows.Forms.Label();
             this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader4 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader5 = new System.Windows.Forms.ColumnHeader();
+            this.lvlRooms = new System.Windows.Forms.Label();
+            this.columnHeader6 = new System.Windows.Forms.ColumnHeader();
             this.pnlRooms.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxRoom)).BeginInit();
             this.SuspendLayout();
@@ -70,25 +71,16 @@
             this.columnHeader2,
             this.columnHeader3,
             this.columnHeader4,
-            this.columnHeader5});
+            this.columnHeader5,
+            this.columnHeader6});
             this.listViewRooms.Location = new System.Drawing.Point(18, 56);
             this.listViewRooms.Margin = new System.Windows.Forms.Padding(4);
+            this.listViewRooms.MultiSelect = false;
             this.listViewRooms.Name = "listViewRooms";
             this.listViewRooms.Size = new System.Drawing.Size(875, 408);
             this.listViewRooms.TabIndex = 1;
             this.listViewRooms.UseCompatibleStateImageBehavior = false;
             this.listViewRooms.View = System.Windows.Forms.View.Details;
-            // 
-            // lvlRooms
-            // 
-            this.lvlRooms.AutoSize = true;
-            this.lvlRooms.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lvlRooms.Location = new System.Drawing.Point(15, 9);
-            this.lvlRooms.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lvlRooms.Name = "lvlRooms";
-            this.lvlRooms.Size = new System.Drawing.Size(110, 41);
-            this.lvlRooms.TabIndex = 0;
-            this.lvlRooms.Text = "Rooms";
             // 
             // columnHeader1
             // 
@@ -114,6 +106,22 @@
             // 
             this.columnHeader5.Text = "Capacity";
             this.columnHeader5.Width = 100;
+            // 
+            // lvlRooms
+            // 
+            this.lvlRooms.AutoSize = true;
+            this.lvlRooms.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lvlRooms.Location = new System.Drawing.Point(15, 9);
+            this.lvlRooms.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lvlRooms.Name = "lvlRooms";
+            this.lvlRooms.Size = new System.Drawing.Size(110, 41);
+            this.lvlRooms.TabIndex = 0;
+            this.lvlRooms.Text = "Rooms";
+            // 
+            // columnHeader6
+            // 
+            this.columnHeader6.Text = "Type";
+            this.columnHeader6.Width = 100;
             // 
             // RoomsControl
             // 
@@ -141,5 +149,6 @@
         private System.Windows.Forms.ColumnHeader columnHeader3;
         private System.Windows.Forms.ColumnHeader columnHeader4;
         private System.Windows.Forms.ColumnHeader columnHeader5;
+        private System.Windows.Forms.ColumnHeader columnHeader6;
     }
 }

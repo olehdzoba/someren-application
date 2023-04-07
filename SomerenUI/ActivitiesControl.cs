@@ -45,7 +45,7 @@ namespace SomerenUI
             }
             catch (Exception e)
             {
-                MessageBox.Show("Something went wrong while creating a Activity: " + e.Message);
+                MessageBox.Show("Something went wrong while creating the activity: " + e.Message);
             }
         }
 

@@ -72,6 +72,7 @@
             // 
             // RemoveButton_Supervisor
             // 
+            this.RemoveButton_Supervisor.Enabled = false;
             this.RemoveButton_Supervisor.Location = new System.Drawing.Point(839, 323);
             this.RemoveButton_Supervisor.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.RemoveButton_Supervisor.Name = "RemoveButton_Supervisor";
@@ -83,6 +84,7 @@
             // 
             // AddButton_Supervisors
             // 
+            this.AddButton_Supervisors.Enabled = false;
             this.AddButton_Supervisors.Location = new System.Drawing.Point(839, 288);
             this.AddButton_Supervisors.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.AddButton_Supervisors.Name = "AddButton_Supervisors";
@@ -114,11 +116,14 @@
             this.listViewNotSupervisor.FullRowSelect = true;
             this.listViewNotSupervisor.Location = new System.Drawing.Point(427, 56);
             this.listViewNotSupervisor.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.listViewNotSupervisor.MultiSelect = false;
             this.listViewNotSupervisor.Name = "listViewNotSupervisor";
             this.listViewNotSupervisor.Size = new System.Drawing.Size(382, 408);
             this.listViewNotSupervisor.TabIndex = 5;
             this.listViewNotSupervisor.UseCompatibleStateImageBehavior = false;
             this.listViewNotSupervisor.View = System.Windows.Forms.View.Details;
+            this.listViewNotSupervisor.ItemSelectionChanged += new System.Windows.Forms.ListViewItemSelectionChangedEventHandler(this.listViewNotSupervisor_ItemSelectionChanged);
+            this.listViewNotSupervisor.Leave += new System.EventHandler(this.listViewNotSupervisor_Leave);
             // 
             // NotViserNumber
             // 
@@ -188,11 +193,14 @@
             this.listViewSupervisors.FullRowSelect = true;
             this.listViewSupervisors.Location = new System.Drawing.Point(18, 56);
             this.listViewSupervisors.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.listViewSupervisors.MultiSelect = false;
             this.listViewSupervisors.Name = "listViewSupervisors";
             this.listViewSupervisors.Size = new System.Drawing.Size(382, 408);
             this.listViewSupervisors.TabIndex = 1;
             this.listViewSupervisors.UseCompatibleStateImageBehavior = false;
             this.listViewSupervisors.View = System.Windows.Forms.View.Details;
+            this.listViewSupervisors.ItemSelectionChanged += new System.Windows.Forms.ListViewItemSelectionChangedEventHandler(this.listViewSupervisors_ItemSelectionChanged);
+            this.listViewSupervisors.Leave += new System.EventHandler(this.listViewSupervisors_Leave);
             // 
             // LecturerNumber
             // 

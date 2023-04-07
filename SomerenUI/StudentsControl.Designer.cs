@@ -30,11 +30,11 @@
         {
             this.pnlStudents = new System.Windows.Forms.Panel();
             this.pictureBoxStudents = new System.Windows.Forms.PictureBox();
+            this.studentsLabel = new System.Windows.Forms.Label();
             this.listViewStudents = new System.Windows.Forms.ListView();
             this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
-            this.studentsLabel = new System.Windows.Forms.Label();
             this.columnHeader4 = new System.Windows.Forms.ColumnHeader();
             this.columnHeader5 = new System.Windows.Forms.ColumnHeader();
             this.pnlStudents.SuspendLayout();
@@ -48,7 +48,7 @@
             this.pnlStudents.Controls.Add(this.studentsLabel);
             this.pnlStudents.Controls.Add(this.listViewStudents);
             this.pnlStudents.Location = new System.Drawing.Point(12, 17);
-            this.pnlStudents.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlStudents.Margin = new System.Windows.Forms.Padding(4);
             this.pnlStudents.Name = "pnlStudents";
             this.pnlStudents.Size = new System.Drawing.Size(1070, 620);
             this.pnlStudents.TabIndex = 3;
@@ -57,11 +57,22 @@
             // 
             this.pictureBoxStudents.Image = global::SomerenUI.Properties.Resources.someren;
             this.pictureBoxStudents.Location = new System.Drawing.Point(920, 0);
-            this.pictureBoxStudents.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBoxStudents.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBoxStudents.Name = "pictureBoxStudents";
             this.pictureBoxStudents.Size = new System.Drawing.Size(148, 164);
             this.pictureBoxStudents.TabIndex = 2;
             this.pictureBoxStudents.TabStop = false;
+            // 
+            // studentsLabel
+            // 
+            this.studentsLabel.AutoSize = true;
+            this.studentsLabel.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.studentsLabel.Location = new System.Drawing.Point(14, 13);
+            this.studentsLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.studentsLabel.Name = "studentsLabel";
+            this.studentsLabel.Size = new System.Drawing.Size(134, 41);
+            this.studentsLabel.TabIndex = 0;
+            this.studentsLabel.Text = "Students";
             // 
             // listViewStudents
             // 
@@ -72,6 +83,7 @@
             this.columnHeader4,
             this.columnHeader5});
             this.listViewStudents.Location = new System.Drawing.Point(14, 57);
+            this.listViewStudents.MultiSelect = false;
             this.listViewStudents.Name = "listViewStudents";
             this.listViewStudents.Size = new System.Drawing.Size(790, 343);
             this.listViewStudents.TabIndex = 1;
@@ -92,17 +104,6 @@
             // 
             this.columnHeader3.Text = "Last Name";
             this.columnHeader3.Width = 140;
-            // 
-            // studentsLabel
-            // 
-            this.studentsLabel.AutoSize = true;
-            this.studentsLabel.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.studentsLabel.Location = new System.Drawing.Point(14, 13);
-            this.studentsLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.studentsLabel.Name = "studentsLabel";
-            this.studentsLabel.Size = new System.Drawing.Size(134, 41);
-            this.studentsLabel.TabIndex = 0;
-            this.studentsLabel.Text = "Students";
             // 
             // columnHeader4
             // 
