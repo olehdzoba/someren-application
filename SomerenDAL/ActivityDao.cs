@@ -27,25 +27,10 @@ namespace SomerenDAL
             return (DateTime)ExecuteSelectQuery(query, new SqlParameter[0]).Rows[0]["StartTime"];
         }
 
-        public bool Create(Activity activity)
+        public void Create(Activity activity)
         {
             string query = @"INSERT INTO Activities (Title, StartTime)
                                 VALUES (@Title, @StartTime)";
-
-            string validation = @"SELECT COUNT(*) FROM Activities WHERE Title = @Title AND StartTime = @StartTime";
-
-            SqlParameter[] validationParameters = new SqlParameter[]
-            {
-                new SqlParameter("@Title",activity.Title),
-                new SqlParameter("@StartTime", activity.StartTime),
-            };
-
-            DataTable isValid = ExecuteSelectQuery(validation, validationParameters);
-
-            if ((int)isValid.Rows[0][0] > 0)
-            {
-                return false;
-            }
 
             SqlParameter[] sqlParameters = new SqlParameter[]
             {
@@ -54,7 +39,6 @@ namespace SomerenDAL
             };
 
             ExecuteEditQuery(query, sqlParameters);
-            return true;
         }
 
         public void Update(int activityid, string title, DateTime startdate)

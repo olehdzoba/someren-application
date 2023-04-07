@@ -61,6 +61,7 @@
             this.AddActivityButton.TabIndex = 2;
             this.AddActivityButton.Text = "Add Activity";
             this.AddActivityButton.UseVisualStyleBackColor = true;
+            this.AddActivityButton.Click += new System.EventHandler(this.AddActivityButton_Click);
             // 
             // ActivityTitle
             // 
@@ -76,7 +77,7 @@
             this.StartTimePicker.Size = new System.Drawing.Size(250, 27);
             this.StartTimePicker.TabIndex = 5;
             // 
-            // ActivityAdd
+            // ActivitiesDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -86,7 +87,7 @@
             this.Controls.Add(this.AddActivityButton);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Name = "ActivityAdd";
+            this.Name = "ActivitiesDialog";
             this.Text = "Manage Activity";
             this.ResumeLayout(false);
             this.PerformLayout();
