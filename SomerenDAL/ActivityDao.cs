@@ -3,9 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace SomerenDAL
 {
@@ -29,10 +27,50 @@ namespace SomerenDAL
             return (DateTime)ExecuteSelectQuery(query, new SqlParameter[0]).Rows[0]["StartTime"];
         }
 
+        public void Create(Activity activity)
+        {
+            string query = @"INSERT INTO Activities (Title, StartTime)
+                                VALUES (@Title, @StartTime)";
+
+            SqlParameter[] sqlParameters = new SqlParameter[]
+            {
+                new SqlParameter("@Title", activity.Title),
+                new SqlParameter("@StartTime", activity.StartTime),
+            };
+
+            ExecuteEditQuery(query, sqlParameters);
+        }
+
+        public void Update(int activityid, string title, DateTime startdate)
+        {
+            string query = @"UPDATE Activities 
+                                SET Title = @Title,StartTime = @StartTime
+                                WHERE ActivityId = @Id";
+
+            SqlParameter[] sqlParameters = new SqlParameter[]
+            {
+                new SqlParameter("@Id", activityid),
+                new SqlParameter("@Title", title),
+                new SqlParameter("@StartTime", startdate),
+            };
+
+            ExecuteEditQuery(query, sqlParameters);
+        }
+
+        public void Delete(Activity activity)
+        {
+            string query = "DELETE FROM Activities WHERE ActivityId = @Id";
+            SqlParameter[] sqlParameters = new SqlParameter[] { 
+                new SqlParameter("@Id", activity.ActivityId) 
+            };
+            
+            ExecuteEditQuery(query, sqlParameters);
+        }
+
         private List<Activity> ReadTables(DataTable dataTable)
         {
             List<Activity> activities = new List<Activity>();
-            
+
             foreach (DataRow dr in dataTable.Rows)
             {
                 Activity activity = new Activity()
@@ -44,7 +82,7 @@ namespace SomerenDAL
 
                 activities.Add(activity);
             }
-            
+
             return activities;
         }
     }

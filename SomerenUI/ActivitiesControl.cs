@@ -34,9 +34,51 @@ namespace SomerenUI
             }
         }
 
+        private void CreateActivity(string title, DateTime startTime)
+        {
+            try
+            {
+                ActivityService activityService = new ActivityService();
+
+                activityService.ValidateActivityProperties(title, startTime);
+                activityService.CreateActivity(title, startTime);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while creating a Activity: " + e.Message);
+            }
+        }
+
+        private void UpdateActivity(int id, string title, DateTime startTime)
+        {
+            try
+            {
+                ActivityService activityService = new ActivityService();
+
+                activityService.ValidateActivityProperties(title, startTime);
+                activityService.Update(id, title, startTime);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while updating the Activity: " + e.Message);
+            }
+        }
+
+        private void DeleteActivity(Activity activity)
+        {
+            try
+            {
+                ActivityService activityService = new ActivityService();
+                activityService.Delete(activity);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Something went wrong while deleting the Activity: " + e.Message);
+            }
+        }
+
         private void RenderActivitiesList(List<Activity> activities)
         {
-
             listViewActivities.Items.Clear();
 
             foreach (Activity activity in activities)
@@ -45,12 +87,66 @@ namespace SomerenUI
                 {
                     activity.ActivityId.ToString(),
                     activity.Title,
-                    activity.StartTime.ToString("dd-MM-yyy HH:ss")
+                    activity.StartTime.ToString("dd-MM-yyyy HH:mm")
                 });
-
 
                 li.Tag = activity;
                 listViewActivities.Items.Add(li);
+            }
+        }
+
+        private void addActivityBtn_Click(object sender, EventArgs e)
+        {
+
+            ActivitiesDialog activitiesDialog = new ActivitiesDialog();
+            activitiesDialog.ShowDialog(this);
+
+            if (!activitiesDialog.Submitted) return;
+
+            CreateActivity(activitiesDialog.Title, activitiesDialog.StartTime);
+            DisplayActivities();
+        }
+        
+        private void editActivityBtn_Click(object sender, EventArgs e)
+        {
+            if (listViewActivities.SelectedItems.Count > 0)
+            {
+                ActivitiesDialog activitiesDialog = new ActivitiesDialog();
+                activitiesDialog.SetEditButton();
+
+                Activity activity = (Activity)listViewActivities.SelectedItems[0].Tag;
+                
+                activitiesDialog.Title = activity.Title;
+                activitiesDialog.StartTime = activity.StartTime;
+
+                activitiesDialog.ShowDialog(this);
+                if (!activitiesDialog.Submitted) return;
+
+                UpdateActivity(activity.ActivityId, activitiesDialog.Title, activitiesDialog.StartTime);
+
+                DisplayActivities();
+            }
+            else
+            {
+                MessageBox.Show("No selected items to edit!");
+            }
+        }
+        
+        private void deleteActivityBtn_Click(object sender, EventArgs e)
+        {
+            DialogResult dialogResult = MessageBox.Show("Are you sure you want to delete this activity?", "Delete Activity", MessageBoxButtons.YesNo);
+            if (dialogResult == DialogResult.No) return;
+
+            if (listViewActivities.SelectedItems.Count > 0)
+            {
+                var activity = (Activity)listViewActivities.SelectedItems[0].Tag;
+
+                DeleteActivity(activity);
+                DisplayActivities();
+            }
+            else
+            {
+                MessageBox.Show("No selected items to delete!");
             }
         }
     }
