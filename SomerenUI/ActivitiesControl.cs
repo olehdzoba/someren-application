@@ -40,13 +40,8 @@ namespace SomerenUI
             {
                 ActivityService activityService = new ActivityService();
 
-                activityService.ValidateActivityProperties(title);
-                bool isCreated = activityService.CreateActivity(title, startTime);
-
-                if (!isCreated)
-                {
-                    MessageBox.Show("Cannot create the activity with the same name and time");
-                }
+                activityService.ValidateActivityProperties(title, startTime);
+                activityService.CreateActivity(title, startTime);
             }
             catch (Exception e)
             {
@@ -60,7 +55,7 @@ namespace SomerenUI
             {
                 ActivityService activityService = new ActivityService();
 
-                activityService.ValidateActivityProperties(title);
+                activityService.ValidateActivityProperties(title, startTime);
                 activityService.Update(id, title, startTime);
             }
             catch (Exception e)

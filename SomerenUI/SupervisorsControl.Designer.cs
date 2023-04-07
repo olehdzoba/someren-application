@@ -79,6 +79,7 @@
             this.RemoveButton_Supervisor.TabIndex = 8;
             this.RemoveButton_Supervisor.Text = "Remove";
             this.RemoveButton_Supervisor.UseVisualStyleBackColor = true;
+            this.RemoveButton_Supervisor.Click += new System.EventHandler(this.RemoveButton_Supervisor_Click);
             // 
             // AddButton_Supervisors
             // 
@@ -164,6 +165,7 @@
             this.ActivityBox.Name = "ActivityBox";
             this.ActivityBox.Size = new System.Drawing.Size(150, 28);
             this.ActivityBox.TabIndex = 3;
+            this.ActivityBox.SelectedIndexChanged += new System.EventHandler(this.ActivityBox_SelectedIndexChanged_1);
             // 
             // pictureBox3
             // 
