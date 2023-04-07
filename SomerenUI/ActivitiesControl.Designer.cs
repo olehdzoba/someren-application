@@ -29,12 +29,15 @@
         private void InitializeComponent()
         {
             this.pnlActivities = new System.Windows.Forms.Panel();
+            this.deleteActivityBtn = new System.Windows.Forms.Button();
+            this.editActivityBtn = new System.Windows.Forms.Button();
+            this.addActivityBtn = new System.Windows.Forms.Button();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.listViewActivities = new System.Windows.Forms.ListView();
-            this.label2 = new System.Windows.Forms.Label();
             this.activityIdHeader = new System.Windows.Forms.ColumnHeader();
             this.activityTitleHeader = new System.Windows.Forms.ColumnHeader();
             this.activityStartTimeHeader = new System.Windows.Forms.ColumnHeader();
+            this.label2 = new System.Windows.Forms.Label();
             this.pnlActivities.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
@@ -42,6 +45,9 @@
             // pnlActivities
             // 
             this.pnlActivities.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.pnlActivities.Controls.Add(this.deleteActivityBtn);
+            this.pnlActivities.Controls.Add(this.editActivityBtn);
+            this.pnlActivities.Controls.Add(this.addActivityBtn);
             this.pnlActivities.Controls.Add(this.pictureBox2);
             this.pnlActivities.Controls.Add(this.listViewActivities);
             this.pnlActivities.Controls.Add(this.label2);
@@ -50,6 +56,36 @@
             this.pnlActivities.Name = "pnlActivities";
             this.pnlActivities.Size = new System.Drawing.Size(1070, 620);
             this.pnlActivities.TabIndex = 4;
+            // 
+            // deleteActivityBtn
+            // 
+            this.deleteActivityBtn.Location = new System.Drawing.Point(799, 517);
+            this.deleteActivityBtn.Name = "deleteActivityBtn";
+            this.deleteActivityBtn.Size = new System.Drawing.Size(94, 29);
+            this.deleteActivityBtn.TabIndex = 5;
+            this.deleteActivityBtn.Text = "Delete";
+            this.deleteActivityBtn.UseVisualStyleBackColor = true;
+            this.deleteActivityBtn.Click += new System.EventHandler(this.deleteActivityBtn_Click);
+            // 
+            // editActivityBtn
+            // 
+            this.editActivityBtn.Location = new System.Drawing.Point(699, 517);
+            this.editActivityBtn.Name = "editActivityBtn";
+            this.editActivityBtn.Size = new System.Drawing.Size(94, 29);
+            this.editActivityBtn.TabIndex = 4;
+            this.editActivityBtn.Text = "Edit";
+            this.editActivityBtn.UseVisualStyleBackColor = true;
+            this.editActivityBtn.Click += new System.EventHandler(this.editActivityBtn_Click);
+            // 
+            // addActivityBtn
+            // 
+            this.addActivityBtn.Location = new System.Drawing.Point(18, 517);
+            this.addActivityBtn.Name = "addActivityBtn";
+            this.addActivityBtn.Size = new System.Drawing.Size(94, 29);
+            this.addActivityBtn.TabIndex = 3;
+            this.addActivityBtn.Text = "Add";
+            this.addActivityBtn.UseVisualStyleBackColor = true;
+            this.addActivityBtn.Click += new System.EventHandler(this.addActivityBtn_Click);
             // 
             // pictureBox2
             // 
@@ -67,6 +103,7 @@
             this.activityIdHeader,
             this.activityTitleHeader,
             this.activityStartTimeHeader});
+            this.listViewActivities.FullRowSelect = true;
             this.listViewActivities.Location = new System.Drawing.Point(18, 56);
             this.listViewActivities.Margin = new System.Windows.Forms.Padding(4);
             this.listViewActivities.Name = "listViewActivities";
@@ -74,17 +111,6 @@
             this.listViewActivities.TabIndex = 1;
             this.listViewActivities.UseCompatibleStateImageBehavior = false;
             this.listViewActivities.View = System.Windows.Forms.View.Details;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.label2.Location = new System.Drawing.Point(15, 9);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(135, 41);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Activities";
             // 
             // activityIdHeader
             // 
@@ -100,6 +126,17 @@
             // 
             this.activityStartTimeHeader.Text = "Start Time";
             this.activityStartTimeHeader.Width = 140;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label2.Location = new System.Drawing.Point(15, 9);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(135, 41);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "Activities";
             // 
             // ActivitiesControl
             // 
@@ -125,5 +162,8 @@
         private System.Windows.Forms.ColumnHeader activityIdHeader;
         private System.Windows.Forms.ColumnHeader activityTitleHeader;
         private System.Windows.Forms.ColumnHeader activityStartTimeHeader;
+        private System.Windows.Forms.Button deleteActivityBtn;
+        private System.Windows.Forms.Button editActivityBtn;
+        private System.Windows.Forms.Button addActivityBtn;
     }
 }
