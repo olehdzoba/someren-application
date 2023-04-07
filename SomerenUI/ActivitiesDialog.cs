@@ -3,9 +3,9 @@ using System.Windows.Forms;
 
 namespace SomerenUI
 {
-    public partial class ActivityAdd : Form
+    public partial class ActivitiesDialog : Form
     {
-        public ActivityAdd()
+        public ActivitiesDialog()
         {
             InitializeComponent();
             StartTimePicker.Format = DateTimePickerFormat.Custom;
@@ -43,7 +43,7 @@ namespace SomerenUI
         }
         public void SetEditButton()
         {
-            AddActivityButton.Text = "Edit Activity";
+            AddActivityButton.Text = "Edit activity";
         }
     }
 }

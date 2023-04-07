@@ -37,7 +37,8 @@ namespace SomerenService
                 Title = title,
                 StartTime = startTime,
             };
-           return  activityDao.Create(activity);
+
+           return activityDao.Create(activity);
         }
 
         public void Update(int activityid, string title, DateTime startdate)
@@ -50,13 +51,10 @@ namespace SomerenService
             activityDao.Delete(activity);
         }
 
-        public void ValidateActivityProperties(string title, DateTime startDate)
+        public void ValidateActivityProperties(string title)
         {
             if (string.IsNullOrEmpty(title))
                 throw new Exception("Title cannot be empty");
-            
-            if (string.IsNullOrEmpty(startDate.ToString()))
-                throw new Exception("Start Date cannot be empty");
         }
     }
 }
