@@ -1,6 +1,7 @@
 ﻿using SomerenDAL;
 using SomerenModel;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace SomerenService
 {
@@ -23,6 +24,25 @@ namespace SomerenService
         {
             List<Lecturer> lecturers = lecturerDao.GetSupervisors(activity);
             return lecturers;
+        }
+
+        public List<Lecturer> GetNonSupervisors(Activity activity)
+        {
+            List<Lecturer> allLecturers = lecturerDao.GetAll();
+            List<Lecturer> supervisors = lecturerDao.GetSupervisors(activity);
+
+            List<Lecturer> nonSupervisors = allLecturers.Where(lecturer => !supervisors.Any(supervisor => supervisor.LecturerNumber == lecturer.LecturerNumber)).ToList();
+            return nonSupervisors;
+        }
+
+        public void CreateSupervisor(Lecturer lecturer, Activity activity)
+        {
+            lecturerDao.CreateSupervisor(lecturer, activity);
+        }
+
+        public void DeleteSupervisor(Lecturer lecturer, Activity activity)
+        {
+            lecturerDao.DeleteSupervisor(lecturer, activity);
         }
     }
 }

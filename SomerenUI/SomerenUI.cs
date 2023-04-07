@@ -28,6 +28,8 @@ namespace SomerenUI
             allControls["dashboard"] = new DashboardControl();
             allControls["students"] = new StudentsControl();
             allControls["lecturers"] = new LecturersControl();
+            allControls["supervisors"] = new SupervisorsControl();
+            allControls["participants"] = new ParticipantsControl();
             allControls["activities"] = new ActivitiesControl();
             allControls["rooms"] = new RoomsControl();
             allControls["drinks"] = new DrinksControl();
@@ -65,6 +67,13 @@ namespace SomerenUI
             studentsControl.DisplayStudents();
         }
 
+        private void ShowParticipantsControl()
+        {
+            ShowControl(allControls["participants"]);
+            ParticipantsControl participantsControl = (ParticipantsControl)allControls["participants"];
+            //participantsControl.DisplayStudents();
+        }
+
         private void ShowCashRegisterControl()
         {
             ShowControl(allControls["cashregister"]);
@@ -78,6 +87,13 @@ namespace SomerenUI
             ShowControl(allControls["lecturers"]);
             LecturersControl lecturersControl = (LecturersControl)allControls["lecturers"];
             lecturersControl.DisplayLecturers();
+        }
+
+        private void ShowSupervisorsControl()
+        {
+            ShowControl(allControls["supervisors"]);
+            SupervisorsControl supervisorsControl = (SupervisorsControl)allControls["supervisors"];
+            //supervisorsControl.DisplayLecturers();
         }
 
         private void ShowActivitiesControl()
@@ -111,7 +127,7 @@ namespace SomerenUI
             ShowControl(allControls["timetable"]);
             TimetableControl timetableControl = (TimetableControl)allControls["timetable"];
             timetableControl.DisplayTimetable();
-        }   
+        }
 
         private void ShowVATControl()
         {
@@ -165,6 +181,7 @@ namespace SomerenUI
             ShowVATControl();
         }
 
+
         private void timetableToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowActivitiesTimetable();
@@ -173,6 +190,18 @@ namespace SomerenUI
         private void cashRegisterToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowCashRegisterControl();
+        }
+
+        private void supervisorsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowSupervisorsControl();
+        }
+
+       
+
+        private void participantActivityToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            ShowParticipantsControl();
         }
     }
 }

@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-
+using System.Linq;
 
 namespace SomerenDAL
 {
@@ -33,6 +33,29 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
         }
 
+        public void CreateSupervisor(Lecturer lecturer, Activity activity)
+        {
+            string query = @"INSERT INTO LecturerActivity (LecturerNumber, ActivityId)
+                                VALUES (@LecturerNumber, @ActivityId)";
+            SqlParameter[] sqlParameters = new SqlParameter[] {
+                new SqlParameter("@LecturerNumber", lecturer.LecturerNumber),
+                new SqlParameter("@ActivityId", activity.ActivityId),
+            };
+
+            ExecuteEditQuery(query, sqlParameters);
+        }
+
+        public void DeleteSupervisor(Lecturer lecturer, Activity activity)
+        {
+            string query = @"DELETE FROM LecturerActivity WHERE LecturerNumber = @LecturerNumber AND ActivityId = @ActivityId";
+            SqlParameter[] sqlParameters = new SqlParameter[] {
+                new SqlParameter("@LecturerNumber", lecturer.LecturerNumber),
+                new SqlParameter("@ActivityId", activity.ActivityId),
+            };
+            ExecuteEditQuery(query, sqlParameters);
+        }
+
+        
         private List<Lecturer> ReadTables(DataTable dataTable)
         {
             List<Lecturer> lecturers = new List<Lecturer>();
