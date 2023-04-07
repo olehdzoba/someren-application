@@ -46,10 +46,25 @@ namespace SomerenDAL
             return activities;
         }
 
-        public void Create(Activity activity)
+        public bool Create(Activity activity)
         {
             string query = @"INSERT INTO Activities (Title, StartTime)
                                 VALUES (@Title, @StartTime)";
+            string validation = @"SELECT COUNT(*) FROM Activities WHERE Title = @Title OR StartTime = @StartTime";
+
+            var val_sqlParameters = new SqlParameter[]
+            {
+                new SqlParameter("@Title",activity.Title),
+                new SqlParameter("@StartTime", activity.StartTime),
+            };
+
+            var isValid = ExecuteSelectQuery(validation, val_sqlParameters);
+            
+            if ((int)isValid.Rows[0][0] > 0)
+            {
+                return false;
+            }
+
             var sqlParameters = new SqlParameter[]
             {
                 new SqlParameter("@Title",activity.Title),
@@ -57,6 +72,7 @@ namespace SomerenDAL
             };
 
             ExecuteEditQuery(query, sqlParameters);
+            return true;
         }
         public void Update(int activityid, string title, DateTime startdate)
         {
