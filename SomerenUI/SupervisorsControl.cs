@@ -171,7 +171,7 @@ namespace SomerenUI
 
         private void listViewSupervisors_Leave(object sender, EventArgs e)
         {
-            if (listViewSupervisors.SelectedItems.Count > 0)
+            if (ActiveControl != RemoveButton_Supervisor && listViewSupervisors.SelectedItems.Count > 0)
             {
                 listViewSupervisors.SelectedItems[0].Selected = false;
             }
@@ -179,7 +179,7 @@ namespace SomerenUI
 
         private void listViewNotSupervisor_Leave(object sender, EventArgs e)
         {
-            if (listViewNotSupervisor.SelectedItems.Count > 0)
+            if (ActiveControl != AddButton_Supervisors && listViewNotSupervisor.SelectedItems.Count > 0)
             {
                 listViewNotSupervisor.SelectedItems[0].Selected = false;
             }

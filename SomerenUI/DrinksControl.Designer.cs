@@ -71,6 +71,7 @@
             this.addDrinkButton.TabIndex = 3;
             this.addDrinkButton.Text = "Add";
             this.addDrinkButton.UseVisualStyleBackColor = true;
+            this.addDrinkButton.Click += new System.EventHandler(this.addDrinkButton_Click);
             // 
             // editDrinkButton
             // 
@@ -82,6 +83,7 @@
             this.editDrinkButton.TabIndex = 4;
             this.editDrinkButton.Text = "Edit";
             this.editDrinkButton.UseVisualStyleBackColor = false;
+            this.editDrinkButton.Click += new System.EventHandler(this.editDrinkButton_Click);
             // 
             // deleteDrinkButton
             // 
@@ -92,6 +94,7 @@
             this.deleteDrinkButton.TabIndex = 5;
             this.deleteDrinkButton.Text = "Delete";
             this.deleteDrinkButton.UseVisualStyleBackColor = true;
+            this.deleteDrinkButton.Click += new System.EventHandler(this.deleteDrinkButton_Click);
             // 
             // pictureBoxDrinks
             // 

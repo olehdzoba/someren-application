@@ -111,7 +111,6 @@
             this.columnHeader8,
             this.columnHeader9,
             this.columnHeader10});
-            this.listViewNotParticipant.Enabled = false;
             this.listViewNotParticipant.FullRowSelect = true;
             this.listViewNotParticipant.Location = new System.Drawing.Point(427, 56);
             this.listViewNotParticipant.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
@@ -190,7 +189,6 @@
             this.columnHeader3,
             this.columnHeader4,
             this.columnHeader5});
-            this.listViewParticipants.Enabled = false;
             this.listViewParticipants.FullRowSelect = true;
             this.listViewParticipants.Location = new System.Drawing.Point(18, 56);
             this.listViewParticipants.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);

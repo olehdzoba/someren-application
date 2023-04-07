@@ -172,7 +172,7 @@ namespace SomerenUI
 
         private void listViewParticipants_Leave(object sender, EventArgs e)
         {
-            if (listViewParticipants.SelectedItems.Count > 0)
+            if (ActiveControl != RemoveButton_Participant && listViewParticipants.SelectedItems.Count > 0)
             {
                 listViewParticipants.SelectedItems[0].Selected = false;
             }
@@ -180,7 +180,7 @@ namespace SomerenUI
 
         private void listViewNotParticipant_Leave(object sender, EventArgs e)
         {
-            if (listViewNotParticipant.SelectedItems.Count > 0)
+            if (ActiveControl != AddButton_Participants && listViewNotParticipant.SelectedItems.Count > 0)
             {
                 listViewNotParticipant.SelectedItems[0].Selected = false;
             }
