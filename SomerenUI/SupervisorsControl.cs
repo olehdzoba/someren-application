@@ -80,6 +80,7 @@ namespace SomerenUI
                     lecturer.TelephoneNumber,
                     lecturer.BirthDate.ToString("dd-MM-yyyy"),
                 });
+
                 li.Tag = lecturer;
                 lecturersList.Items.Add(li);
             }

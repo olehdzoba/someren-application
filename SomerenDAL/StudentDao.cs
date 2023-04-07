@@ -3,6 +3,7 @@ using System.Data.SqlClient;
 using System.Data;
 using SomerenModel;
 using System;
+using System.Linq;
 
 namespace SomerenDAL
 {
@@ -14,6 +15,44 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
+        public List<Student> GetParticipants(Activity activity)
+        {
+            string query = @"SELECT Students.StudentNumber, FirstName, LastName, TelephoneNumber, Class
+	                            FROM StudentActivity 
+		                            JOIN Students ON StudentActivity.StudentNumber = Students.StudentNumber
+		                            JOIN Activities ON StudentActivity.ActivityId = Activities.ActivityId
+	                            WHERE Activities.ActivityId = @ActivityId";
+
+            SqlParameter[] sqlParameters = new SqlParameter[]
+            {
+                new SqlParameter("@ActivityId", activity.ActivityId)
+            };
+
+            return ReadTables(ExecuteSelectQuery(query, sqlParameters));
+        }
+
+        public void CreateParticipant(Student student, Activity activity)
+        {
+            string query = @"INSERT INTO StudentActivity (StudentNumber, ActivityId)
+                                VALUES (@StudentNumber, @ActivityId)";
+            SqlParameter[] sqlParameters = new SqlParameter[] {
+                new SqlParameter("@StudentNumber", student.StudentNumber),
+                new SqlParameter("@ActivityId", activity.ActivityId),
+            };
+
+            ExecuteEditQuery(query, sqlParameters);
+        }
+
+        public void DeleteParticipant(Student student, Activity activity)
+        {
+            string query = @"DELETE FROM StudentActivity WHERE StudentNumber = @StudentNumber AND ActivityId = @ActivityId";
+            SqlParameter[] sqlParameters = new SqlParameter[] {
+                new SqlParameter("@StudentNumber", student.StudentNumber),
+                new SqlParameter("@ActivityId", activity.ActivityId),
+            };
+            ExecuteEditQuery(query, sqlParameters);
+        }
+        
         private List<Student> ReadTables(DataTable dataTable)
         {
             List<Student> students = new List<Student>();
