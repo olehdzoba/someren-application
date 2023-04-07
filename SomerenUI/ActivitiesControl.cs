@@ -1,8 +1,8 @@
 ﻿using SomerenService;
+using SomerenModel;
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
-using Activity = SomerenModel.Activity;
 
 namespace SomerenUI
 {
