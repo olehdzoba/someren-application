@@ -118,12 +118,7 @@ namespace SomerenUI
                 MessageBox.Show("Please select an activity from the list");
                 return;
             }
-            if (listViewNotParticipant.SelectedItems.Count == 0)
-            {
-                MessageBox.Show("Please select a student from the list on the right");
-                return;
-            }
-
+            
             Student student = (Student)listViewNotParticipant.SelectedItems[0].Tag;
 
             studentService.CreateParticipants(student, selectedActivity);
@@ -141,11 +136,6 @@ namespace SomerenUI
                 MessageBox.Show("Please select an activity from the list");
                 return;
             }
-            if (listViewParticipants.SelectedItems.Count == 0)
-            {
-                MessageBox.Show("Please select a participant from the list on the left");
-                return;
-            }
 
             DialogResult supervisorResult = MessageBox.Show("Are you sure you want to \n delete this participant?", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (supervisorResult == DialogResult.Yes)
@@ -153,6 +143,46 @@ namespace SomerenUI
                 Student student = (Student)listViewParticipants.SelectedItems[0].Tag;
                 studentService.DeleteParticipant(student, selectedActivity);
                 DisplayLists();
+            }
+        }
+
+        private void listViewParticipants_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
+        {
+            if (e.IsSelected)
+            {
+                RemoveButton_Participant.Enabled = true;
+            }
+            else
+            {
+                RemoveButton_Participant.Enabled = false;
+            }
+        }
+
+        private void listViewNotParticipant_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
+        {
+            if (e.IsSelected)
+            {
+                AddButton_Participants.Enabled = true;
+            }
+            else
+            {
+                AddButton_Participants.Enabled = false;
+            }
+        }
+
+        private void listViewParticipants_Leave(object sender, EventArgs e)
+        {
+            if (listViewParticipants.SelectedItems.Count > 0)
+            {
+                listViewParticipants.SelectedItems[0].Selected = false;
+            }
+        }
+
+        private void listViewNotParticipant_Leave(object sender, EventArgs e)
+        {
+            if (listViewNotParticipant.SelectedItems.Count > 0)
+            {
+                listViewNotParticipant.SelectedItems[0].Selected = false;
             }
         }
     }

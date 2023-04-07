@@ -16,6 +16,18 @@ namespace SomerenDAL
             return orders;
         }
 
+        public DateTime GetFirstOrderTime()
+        {
+            string query = "SELECT TOP 1 SellDate FROM Orders ORDER BY SellDate ASC";
+            return (DateTime)ExecuteSelectQuery(query, new SqlParameter[0]).Rows[0]["SellDate"];
+        }
+
+        public DateTime GetLastOrderTime()
+        {
+            string query = "SELECT TOP 1 SellDate FROM Orders ORDER BY SellDate DESC";
+            return (DateTime)ExecuteSelectQuery(query, new SqlParameter[0]).Rows[0]["SellDate"];
+        }
+
         public void Create(Order order)
         {
             string query = @"INSERT INTO Orders (DrinkId, StudentNumber, SellDate)

@@ -62,7 +62,7 @@
             this.pnlStudents.Controls.Add(this.listViewStudents);
             this.pnlStudents.Controls.Add(this.studentsLabel);
             this.pnlStudents.Location = new System.Drawing.Point(8, 10);
-            this.pnlStudents.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlStudents.Margin = new System.Windows.Forms.Padding(4);
             this.pnlStudents.Name = "pnlStudents";
             this.pnlStudents.Size = new System.Drawing.Size(1070, 620);
             this.pnlStudents.TabIndex = 4;
@@ -71,7 +71,7 @@
             // 
             this.buttonCheckout.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.buttonCheckout.Location = new System.Drawing.Point(849, 549);
-            this.buttonCheckout.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonCheckout.Margin = new System.Windows.Forms.Padding(2);
             this.buttonCheckout.Name = "buttonCheckout";
             this.buttonCheckout.Size = new System.Drawing.Size(199, 37);
             this.buttonCheckout.TabIndex = 7;
@@ -103,7 +103,8 @@
             this.columnHeader9});
             this.listViewDrinks.FullRowSelect = true;
             this.listViewDrinks.Location = new System.Drawing.Point(502, 110);
-            this.listViewDrinks.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.listViewDrinks.Margin = new System.Windows.Forms.Padding(4);
+            this.listViewDrinks.MultiSelect = false;
             this.listViewDrinks.Name = "listViewDrinks";
             this.listViewDrinks.Size = new System.Drawing.Size(558, 402);
             this.listViewDrinks.TabIndex = 5;
@@ -167,7 +168,7 @@
             // 
             this.pictureBoxStudents.Image = global::SomerenUI.Properties.Resources.someren;
             this.pictureBoxStudents.Location = new System.Drawing.Point(920, 0);
-            this.pictureBoxStudents.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBoxStudents.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBoxStudents.Name = "pictureBoxStudents";
             this.pictureBoxStudents.Size = new System.Drawing.Size(148, 164);
             this.pictureBoxStudents.TabIndex = 2;
@@ -181,7 +182,8 @@
             this.columnHeader3});
             this.listViewStudents.FullRowSelect = true;
             this.listViewStudents.Location = new System.Drawing.Point(12, 110);
-            this.listViewStudents.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.listViewStudents.Margin = new System.Windows.Forms.Padding(4);
+            this.listViewStudents.MultiSelect = false;
             this.listViewStudents.Name = "listViewStudents";
             this.listViewStudents.Size = new System.Drawing.Size(458, 402);
             this.listViewStudents.TabIndex = 1;
@@ -220,7 +222,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.pnlStudents);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "CashRegisterControl";
             this.Size = new System.Drawing.Size(1086, 641);
             this.pnlStudents.ResumeLayout(false);

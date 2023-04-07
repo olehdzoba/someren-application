@@ -89,7 +89,7 @@ namespace SomerenUI
                     drink.DrinkId.ToString(),
                     drink.Title,
                     drink.Alcoholic ? "Yes" : "No",
-                    drink.Price.ToString("F2"),
+                    drink.Price.ToString("C2"),
                     drink.StockQuantity.ToString(),
                     drink.StockQuantity < 10 ? drink.StockQuantity == 0 ? "Depleted" : "Stock nearly depleted" : "Stock sufficient",
                     drink.ItemsSold.ToString(),

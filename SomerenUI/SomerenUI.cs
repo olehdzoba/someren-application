@@ -14,7 +14,7 @@ namespace SomerenUI
 
         public SomerenUI()
         {
-            CultureInfo culture = new CultureInfo("nl-NL");
+            CultureInfo culture = new CultureInfo("en-IE");
             Thread.CurrentThread.CurrentCulture = culture;
             Thread.CurrentThread.CurrentUICulture = culture;
 

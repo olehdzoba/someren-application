@@ -33,6 +33,17 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
         }
 
+        public bool IsSupervisor(Lecturer lecturer)
+        {
+            string query = "SELECT COUNT(*) AS Supervises FROM LecturerActivity WHERE LecturerNumber = @LecturerNumber";
+            SqlParameter[] sqlParameters = new SqlParameter[]
+            {
+                new SqlParameter("@LecturerNumber", lecturer.LecturerNumber)
+            };
+
+            return (int)ExecuteSelectQuery(query, sqlParameters).Rows[0]["Supervises"] > 0;
+        }
+
         public void CreateSupervisor(Lecturer lecturer, Activity activity)
         {
             string query = @"INSERT INTO LecturerActivity (LecturerNumber, ActivityId)

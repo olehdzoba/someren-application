@@ -40,20 +40,14 @@ namespace SomerenUI
                 decimal nonAlcoholic = drinkService.CaclulatVatInRange(quaterStart, queterEnd, false);
                 decimal totalVat = nonAlcoholic + alcoholic;
 
-                if (nonAlcoholic > 0)
-                    VATlowBox.Text = $"{nonAlcoholic:C2}";
-                else
-                    VATlowBox.Text = $"No non-alcoholic drinks were sold in this quater";
+                VATlowBox.Text = nonAlcoholic > 0 ? $"{nonAlcoholic:C2}" :
+                    "No non-alcoholic drinks were sold in this quater";
 
-                if (alcoholic > 0)
-                    VAThighBox.Text = $"{alcoholic:C2}";
-                else
-                    VAThighBox.Text = $"No alcoholic drinks were sold in this quater";
+                VAThighBox.Text = alcoholic > 0 ? $"{alcoholic:C2}" :
+                    "No alcoholic drinks were sold in this quater";
 
-                if (nonAlcoholic != 0 || alcoholic != 0)
-                    TotalVATBox.Text = $"{totalVat:C2}";
-                else
-                    TotalVATBox.Text = $"No VAT to be payed";
+                TotalVATBox.Text = nonAlcoholic != 0 || alcoholic != 0 ? $"{totalVat:C2}" :
+                    "No VAT to be payed";
             }
             catch (Exception ex)
             {

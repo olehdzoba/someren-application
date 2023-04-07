@@ -41,19 +41,40 @@ namespace SomerenUI
             }
         }
 
+        private bool? CheckSupervision(Lecturer lecturer)
+        {
+            try
+            {
+                LecturerService lecturerService = new LecturerService();
+                return lecturerService.IsSupervisor(lecturer);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
         private void RenderLecturersList(List<Lecturer> lecturers)
         {
             listViewLecturers.Items.Clear();
             
             foreach (Lecturer lecturer in lecturers)
             {
+                bool? isSupervisor = CheckSupervision(lecturer);
+                string supervisor;
+
+                if (isSupervisor == null) supervisor = "Unknown";
+                else supervisor = (bool)isSupervisor ? "Yes" : "No";
+
+
                 ListViewItem li = new ListViewItem(new string[]
                 {
                     lecturer.LecturerNumber.ToString(),
                     lecturer.FirstName,
                     lecturer.LastName,
                     lecturer.TelephoneNumber,
-                    lecturer.BirthDate.ToString("dd-MM-yyyy")
+                    lecturer.BirthDate.ToString("dd-MM-yyyy"),
+                    supervisor
                 });
 
                 li.Tag = lecturer;
