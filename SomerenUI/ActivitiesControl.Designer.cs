@@ -106,6 +106,7 @@
             this.listViewActivities.FullRowSelect = true;
             this.listViewActivities.Location = new System.Drawing.Point(18, 56);
             this.listViewActivities.Margin = new System.Windows.Forms.Padding(4);
+            this.listViewActivities.MultiSelect = false;
             this.listViewActivities.Name = "listViewActivities";
             this.listViewActivities.Size = new System.Drawing.Size(875, 408);
             this.listViewActivities.TabIndex = 1;

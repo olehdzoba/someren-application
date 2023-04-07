@@ -111,17 +111,13 @@ namespace SomerenUI
                 MessageBox.Show("Please select an activity from the list");
                 return;
             }
-            if (listViewNotSupervisor.SelectedItems.Count == 0)
-            {
-                MessageBox.Show("Please select a lecturer from the list on the right");
-                return;
-            }
 
             Lecturer lecturer = (Lecturer)listViewNotSupervisor.SelectedItems[0].Tag;
 
             lecturerService.CreateSupervisor(lecturer, selectedActivity);
 
             DisplayLists();
+            AddButton_Supervisors.Enabled = false;
         }
 
         private void RemoveButton_Supervisor_Click(object sender, EventArgs e)
@@ -134,12 +130,6 @@ namespace SomerenUI
                 MessageBox.Show("Please select an activity from the list");
                 return;
             }
-            if (listViewSupervisors.SelectedItems.Count == 0)
-            {
-               
-                MessageBox.Show("Please select a supervisor from the list on the left");
-                return;
-            }
             
             DialogResult supervisorResult = MessageBox.Show("Are you sure you want to \n delete this supervisor?", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (supervisorResult == DialogResult.Yes)
@@ -147,12 +137,52 @@ namespace SomerenUI
                 Lecturer lecturer = (Lecturer)listViewSupervisors.SelectedItems[0].Tag;
                 lecturerService.DeleteSupervisor(lecturer, selectedActivity);
                 DisplayLists();
+                RemoveButton_Supervisor.Enabled = false;
             }
         }
 
         private void ActivityBox_SelectedIndexChanged_1(object sender, EventArgs e)
         {
             DisplayLists();
+        }
+
+        private void listViewSupervisors_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
+        {
+            if (e.IsSelected)
+            {
+                RemoveButton_Supervisor.Enabled = true;
+            } else
+            {
+                RemoveButton_Supervisor.Enabled = false;
+            }
+        }
+
+        private void listViewNotSupervisor_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
+        {
+            if (e.IsSelected)
+            {
+                AddButton_Supervisors.Enabled = true;
+            }
+            else
+            {
+                AddButton_Supervisors.Enabled = false;
+            }
+        }
+
+        private void listViewSupervisors_Leave(object sender, EventArgs e)
+        {
+            if (listViewSupervisors.SelectedItems.Count > 0)
+            {
+                listViewSupervisors.SelectedItems[0].Selected = false;
+            }
+        }
+
+        private void listViewNotSupervisor_Leave(object sender, EventArgs e)
+        {
+            if (listViewNotSupervisor.SelectedItems.Count > 0)
+            {
+                listViewNotSupervisor.SelectedItems[0].Selected = false;
+            }
         }
     }
 }

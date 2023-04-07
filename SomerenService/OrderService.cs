@@ -21,6 +21,16 @@ namespace SomerenService
             return orders;
         }
 
+        public DateTime GetFirstOrderTime()
+        {
+            return orderDao.GetFirstOrderTime();
+        }
+
+        public DateTime GetLastOrderTime()
+        {
+            return orderDao.GetLastOrderTime();
+        }
+
         public List<int> GetPossibleYears()
         {
             List<Order> orders = orderDao.GetAll();

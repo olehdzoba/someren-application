@@ -154,6 +154,7 @@
             this.DatePickerEndDate.Name = "DatePickerEndDate";
             this.DatePickerEndDate.Size = new System.Drawing.Size(250, 27);
             this.DatePickerEndDate.TabIndex = 4;
+            this.DatePickerEndDate.CloseUp += new System.EventHandler(this.DatePickerEndDate_CloseUp);
             // 
             // DatePickerStartDate
             // 
@@ -161,6 +162,7 @@
             this.DatePickerStartDate.Name = "DatePickerStartDate";
             this.DatePickerStartDate.Size = new System.Drawing.Size(250, 27);
             this.DatePickerStartDate.TabIndex = 3;
+            this.DatePickerStartDate.CloseUp += new System.EventHandler(this.DatePickerStartDate_CloseUp);
             // 
             // pictureBoxRoom
             // 
