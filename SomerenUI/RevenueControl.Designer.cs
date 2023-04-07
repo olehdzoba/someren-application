@@ -28,185 +28,184 @@
         /// </summary>
         private void InitializeComponent()
         {
-            pnlRooms = new System.Windows.Forms.Panel();
-            label5 = new System.Windows.Forms.Label();
-            label4 = new System.Windows.Forms.Label();
-            DisplayNumberpeople = new System.Windows.Forms.Label();
-            DisplayTurnover = new System.Windows.Forms.Label();
-            displayTotalsales = new System.Windows.Forms.Label();
-            label3 = new System.Windows.Forms.Label();
-            label2 = new System.Windows.Forms.Label();
-            label1 = new System.Windows.Forms.Label();
-            DatePickerEndDate = new System.Windows.Forms.DateTimePicker();
-            DatePickerStartDate = new System.Windows.Forms.DateTimePicker();
-            pictureBoxRoom = new System.Windows.Forms.PictureBox();
-            listViewRevenue = new System.Windows.Forms.ListView();
-            lvlRevenue = new System.Windows.Forms.Label();
-            pnlRooms.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxRoom).BeginInit();
-            SuspendLayout();
+            this.pnlRooms = new System.Windows.Forms.Panel();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.DisplayNumberpeople = new System.Windows.Forms.Label();
+            this.DisplayTurnover = new System.Windows.Forms.Label();
+            this.displayTotalsales = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.DatePickerEndDate = new System.Windows.Forms.DateTimePicker();
+            this.DatePickerStartDate = new System.Windows.Forms.DateTimePicker();
+            this.pictureBoxRoom = new System.Windows.Forms.PictureBox();
+            this.listViewRevenue = new System.Windows.Forms.ListView();
+            this.lvlRevenue = new System.Windows.Forms.Label();
+            this.pnlRooms.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxRoom)).BeginInit();
+            this.SuspendLayout();
             // 
             // pnlRooms
             // 
-            pnlRooms.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            pnlRooms.Controls.Add(label5);
-            pnlRooms.Controls.Add(label4);
-            pnlRooms.Controls.Add(DisplayNumberpeople);
-            pnlRooms.Controls.Add(DisplayTurnover);
-            pnlRooms.Controls.Add(displayTotalsales);
-            pnlRooms.Controls.Add(label3);
-            pnlRooms.Controls.Add(label2);
-            pnlRooms.Controls.Add(label1);
-            pnlRooms.Controls.Add(DatePickerEndDate);
-            pnlRooms.Controls.Add(DatePickerStartDate);
-            pnlRooms.Controls.Add(pictureBoxRoom);
-            pnlRooms.Controls.Add(listViewRevenue);
-            pnlRooms.Controls.Add(lvlRevenue);
-            pnlRooms.Location = new System.Drawing.Point(5, 8);
-            pnlRooms.Margin = new System.Windows.Forms.Padding(1);
-            pnlRooms.Name = "pnlRooms";
-            pnlRooms.Size = new System.Drawing.Size(1070, 620);
-            pnlRooms.TabIndex = 4;
+            this.pnlRooms.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.pnlRooms.Controls.Add(this.label5);
+            this.pnlRooms.Controls.Add(this.label4);
+            this.pnlRooms.Controls.Add(this.DisplayNumberpeople);
+            this.pnlRooms.Controls.Add(this.DisplayTurnover);
+            this.pnlRooms.Controls.Add(this.displayTotalsales);
+            this.pnlRooms.Controls.Add(this.label3);
+            this.pnlRooms.Controls.Add(this.label2);
+            this.pnlRooms.Controls.Add(this.label1);
+            this.pnlRooms.Controls.Add(this.DatePickerEndDate);
+            this.pnlRooms.Controls.Add(this.DatePickerStartDate);
+            this.pnlRooms.Controls.Add(this.pictureBoxRoom);
+            this.pnlRooms.Controls.Add(this.listViewRevenue);
+            this.pnlRooms.Controls.Add(this.lvlRevenue);
+            this.pnlRooms.Location = new System.Drawing.Point(5, 8);
+            this.pnlRooms.Margin = new System.Windows.Forms.Padding(1);
+            this.pnlRooms.Name = "pnlRooms";
+            this.pnlRooms.Size = new System.Drawing.Size(1070, 620);
+            this.pnlRooms.TabIndex = 4;
             // 
             // label5
             // 
-            label5.AutoSize = true;
-            label5.BackColor = System.Drawing.SystemColors.Menu;
-            label5.Location = new System.Drawing.Point(592, 144);
-            label5.Name = "label5";
-            label5.Size = new System.Drawing.Size(70, 20);
-            label5.TabIndex = 15;
-            label5.Text = "End Date";
+            this.label5.AutoSize = true;
+            this.label5.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.label5.Location = new System.Drawing.Point(592, 144);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(70, 20);
+            this.label5.TabIndex = 15;
+            this.label5.Text = "End Date";
             // 
             // label4
             // 
-            label4.AutoSize = true;
-            label4.BackColor = System.Drawing.SystemColors.Menu;
-            label4.Location = new System.Drawing.Point(54, 144);
-            label4.Name = "label4";
-            label4.Size = new System.Drawing.Size(76, 20);
-            label4.TabIndex = 14;
-            label4.Text = "Start Date";
+            this.label4.AutoSize = true;
+            this.label4.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.label4.Location = new System.Drawing.Point(54, 144);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(76, 20);
+            this.label4.TabIndex = 14;
+            this.label4.Text = "Start Date";
             // 
             // DisplayNumberpeople
             // 
-            DisplayNumberpeople.AutoSize = true;
-            DisplayNumberpeople.BackColor = System.Drawing.SystemColors.Menu;
-            DisplayNumberpeople.Location = new System.Drawing.Point(341, 332);
-            DisplayNumberpeople.Name = "DisplayNumberpeople";
-            DisplayNumberpeople.Size = new System.Drawing.Size(17, 20);
-            DisplayNumberpeople.TabIndex = 12;
-            DisplayNumberpeople.Text = "0";
+            this.DisplayNumberpeople.AutoSize = true;
+            this.DisplayNumberpeople.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.DisplayNumberpeople.Location = new System.Drawing.Point(341, 332);
+            this.DisplayNumberpeople.Name = "DisplayNumberpeople";
+            this.DisplayNumberpeople.Size = new System.Drawing.Size(17, 20);
+            this.DisplayNumberpeople.TabIndex = 12;
+            this.DisplayNumberpeople.Text = "0";
             // 
             // DisplayTurnover
             // 
-            DisplayTurnover.AutoSize = true;
-            DisplayTurnover.BackColor = System.Drawing.SystemColors.Menu;
-            DisplayTurnover.Location = new System.Drawing.Point(341, 284);
-            DisplayTurnover.Name = "DisplayTurnover";
-            DisplayTurnover.Size = new System.Drawing.Size(36, 20);
-            DisplayTurnover.TabIndex = 11;
-            DisplayTurnover.Text = "0.00";
+            this.DisplayTurnover.AutoSize = true;
+            this.DisplayTurnover.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.DisplayTurnover.Location = new System.Drawing.Point(341, 284);
+            this.DisplayTurnover.Name = "DisplayTurnover";
+            this.DisplayTurnover.Size = new System.Drawing.Size(36, 20);
+            this.DisplayTurnover.TabIndex = 11;
+            this.DisplayTurnover.Text = "0.00";
             // 
             // displayTotalsales
             // 
-            displayTotalsales.AutoSize = true;
-            displayTotalsales.BackColor = System.Drawing.SystemColors.Menu;
-            displayTotalsales.Location = new System.Drawing.Point(341, 246);
-            displayTotalsales.Name = "displayTotalsales";
-            displayTotalsales.Size = new System.Drawing.Size(17, 20);
-            displayTotalsales.TabIndex = 10;
-            displayTotalsales.Text = "0";
+            this.displayTotalsales.AutoSize = true;
+            this.displayTotalsales.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.displayTotalsales.Location = new System.Drawing.Point(341, 246);
+            this.displayTotalsales.Name = "displayTotalsales";
+            this.displayTotalsales.Size = new System.Drawing.Size(17, 20);
+            this.displayTotalsales.TabIndex = 10;
+            this.displayTotalsales.Text = "0";
             // 
             // label3
             // 
-            label3.AutoSize = true;
-            label3.BackColor = System.Drawing.SystemColors.Menu;
-            label3.Location = new System.Drawing.Point(54, 332);
-            label3.Name = "label3";
-            label3.Size = new System.Drawing.Size(148, 20);
-            label3.TabIndex = 9;
-            label3.Text = "Number of Customer";
+            this.label3.AutoSize = true;
+            this.label3.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.label3.Location = new System.Drawing.Point(54, 332);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(148, 20);
+            this.label3.TabIndex = 9;
+            this.label3.Text = "Number of Customer";
             // 
             // label2
             // 
-            label2.AutoSize = true;
-            label2.BackColor = System.Drawing.SystemColors.Menu;
-            label2.Location = new System.Drawing.Point(54, 284);
-            label2.Name = "label2";
-            label2.Size = new System.Drawing.Size(67, 20);
-            label2.TabIndex = 8;
-            label2.Text = "Turnover";
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.label2.Location = new System.Drawing.Point(54, 284);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(67, 20);
+            this.label2.TabIndex = 8;
+            this.label2.Text = "Turnover";
             // 
             // label1
             // 
-            label1.AutoSize = true;
-            label1.BackColor = System.Drawing.SystemColors.Menu;
-            label1.Location = new System.Drawing.Point(54, 246);
-            label1.Name = "label1";
-            label1.Size = new System.Drawing.Size(43, 20);
-            label1.TabIndex = 7;
-            label1.Text = "Sales";
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.label1.Location = new System.Drawing.Point(54, 246);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(43, 20);
+            this.label1.TabIndex = 7;
+            this.label1.Text = "Sales";
             // 
             // DatePickerEndDate
             // 
-            DatePickerEndDate.Location = new System.Drawing.Point(592, 171);
-            DatePickerEndDate.Name = "DatePickerEndDate";
-            DatePickerEndDate.Size = new System.Drawing.Size(250, 27);
-            DatePickerEndDate.TabIndex = 4;
-            DatePickerEndDate.ValueChanged += DatePickerEndDate_ValueChanged;
+            this.DatePickerEndDate.Location = new System.Drawing.Point(592, 171);
+            this.DatePickerEndDate.Name = "DatePickerEndDate";
+            this.DatePickerEndDate.Size = new System.Drawing.Size(250, 27);
+            this.DatePickerEndDate.TabIndex = 4;
             // 
             // DatePickerStartDate
             // 
-            DatePickerStartDate.Location = new System.Drawing.Point(54, 171);
-            DatePickerStartDate.Name = "DatePickerStartDate";
-            DatePickerStartDate.Size = new System.Drawing.Size(250, 27);
-            DatePickerStartDate.TabIndex = 3;
-            DatePickerStartDate.ValueChanged += DatePickerStartDate_ValueChanged;
+            this.DatePickerStartDate.Location = new System.Drawing.Point(54, 171);
+            this.DatePickerStartDate.Name = "DatePickerStartDate";
+            this.DatePickerStartDate.Size = new System.Drawing.Size(250, 27);
+            this.DatePickerStartDate.TabIndex = 3;
             // 
             // pictureBoxRoom
             // 
-            pictureBoxRoom.Image = Properties.Resources.someren;
-            pictureBoxRoom.Location = new System.Drawing.Point(920, 0);
-            pictureBoxRoom.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            pictureBoxRoom.Name = "pictureBoxRoom";
-            pictureBoxRoom.Size = new System.Drawing.Size(149, 164);
-            pictureBoxRoom.TabIndex = 2;
-            pictureBoxRoom.TabStop = false;
+            this.pictureBoxRoom.Image = global::SomerenUI.Properties.Resources.someren;
+            this.pictureBoxRoom.Location = new System.Drawing.Point(920, 0);
+            this.pictureBoxRoom.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.pictureBoxRoom.Name = "pictureBoxRoom";
+            this.pictureBoxRoom.Size = new System.Drawing.Size(149, 164);
+            this.pictureBoxRoom.TabIndex = 2;
+            this.pictureBoxRoom.TabStop = false;
             // 
             // listViewRevenue
             // 
-            listViewRevenue.Location = new System.Drawing.Point(18, 56);
-            listViewRevenue.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            listViewRevenue.Name = "listViewRevenue";
-            listViewRevenue.Size = new System.Drawing.Size(875, 408);
-            listViewRevenue.TabIndex = 1;
-            listViewRevenue.UseCompatibleStateImageBehavior = false;
-            listViewRevenue.View = System.Windows.Forms.View.Details;
+            this.listViewRevenue.Location = new System.Drawing.Point(18, 56);
+            this.listViewRevenue.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.listViewRevenue.Name = "listViewRevenue";
+            this.listViewRevenue.Size = new System.Drawing.Size(875, 408);
+            this.listViewRevenue.TabIndex = 1;
+            this.listViewRevenue.UseCompatibleStateImageBehavior = false;
+            this.listViewRevenue.View = System.Windows.Forms.View.Details;
             // 
             // lvlRevenue
             // 
-            lvlRevenue.AutoSize = true;
-            lvlRevenue.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            lvlRevenue.Location = new System.Drawing.Point(15, 9);
-            lvlRevenue.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
-            lvlRevenue.Name = "lvlRevenue";
-            lvlRevenue.Size = new System.Drawing.Size(131, 41);
-            lvlRevenue.TabIndex = 0;
-            lvlRevenue.Text = "Revenue";
+            this.lvlRevenue.AutoSize = true;
+            this.lvlRevenue.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lvlRevenue.Location = new System.Drawing.Point(15, 9);
+            this.lvlRevenue.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lvlRevenue.Name = "lvlRevenue";
+            this.lvlRevenue.Size = new System.Drawing.Size(131, 41);
+            this.lvlRevenue.TabIndex = 0;
+            this.lvlRevenue.Text = "Revenue";
             // 
             // RevenueControl
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            AutoSize = true;
-            Controls.Add(pnlRooms);
-            Name = "RevenueControl";
-            Size = new System.Drawing.Size(1077, 629);
-            pnlRooms.ResumeLayout(false);
-            pnlRooms.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxRoom).EndInit();
-            ResumeLayout(false);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
+            this.Controls.Add(this.pnlRooms);
+            this.Name = "RevenueControl";
+            this.Size = new System.Drawing.Size(1077, 629);
+            this.pnlRooms.ResumeLayout(false);
+            this.pnlRooms.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxRoom)).EndInit();
+            this.ResumeLayout(false);
+
         }
 
         #endregion
