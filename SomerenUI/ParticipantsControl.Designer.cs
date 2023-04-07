@@ -72,6 +72,7 @@
             // 
             // RemoveButton_Participant
             // 
+            this.RemoveButton_Participant.Enabled = false;
             this.RemoveButton_Participant.Location = new System.Drawing.Point(839, 323);
             this.RemoveButton_Participant.Margin = new System.Windows.Forms.Padding(2);
             this.RemoveButton_Participant.Name = "RemoveButton_Participant";
@@ -83,6 +84,7 @@
             // 
             // AddButton_Participants
             // 
+            this.AddButton_Participants.Enabled = false;
             this.AddButton_Participants.Location = new System.Drawing.Point(839, 289);
             this.AddButton_Participants.Margin = new System.Windows.Forms.Padding(2);
             this.AddButton_Participants.Name = "AddButton_Participants";

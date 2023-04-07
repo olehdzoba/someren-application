@@ -124,6 +124,7 @@ namespace SomerenUI
             studentService.CreateParticipants(student, selectedActivity);
 
             DisplayLists();
+            AddButton_Participants.Enabled = false;
         }
 
         private void RemoveButton_Participant_Click_1(object sender, EventArgs e)
@@ -143,6 +144,7 @@ namespace SomerenUI
                 Student student = (Student)listViewParticipants.SelectedItems[0].Tag;
                 studentService.DeleteParticipant(student, selectedActivity);
                 DisplayLists();
+                RemoveButton_Participant.Enabled = false;
             }
         }
 
