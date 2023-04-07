@@ -15,7 +15,6 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
-
         public List<Student> GetParticipants(Activity activity)
         {
             string query = @"SELECT Students.StudentNumber, FirstName, LastName, TelephoneNumber, Class
@@ -32,16 +31,7 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
         }
 
-        public List<Student> GetNonParticipants(Activity activity)
-        {
-            List<Student> allStudents = GetAll();
-            List<Student> participants = GetParticipants(activity);
-
-            List<Student> nonParticipants = allStudents.Where(student => !participants.Any(participant => participant.StudentNumber == student.StudentNumber)).ToList();
-            return nonParticipants;
-        }
-
-        public void AddParticipant(Student student, Activity activity)
+        public void CreateParticipant(Student student, Activity activity)
         {
             string query = @"INSERT INTO StudentActivity (StudentNumber, ActivityId)
                                 VALUES (@StudentNumber, @ActivityId)";
@@ -62,15 +52,7 @@ namespace SomerenDAL
             };
             ExecuteEditQuery(query, sqlParameters);
         }
-        public List<Student> ParticipantCheck(Activity activity)
-        {
-            List<Student> allStudents = GetAll();
-            List<Student> participants = GetParticipants(activity);
-
-            List<Student> nonParticipants = allStudents.Where(student => !participants.Any(participant => participant.StudentNumber == student.StudentNumber)).ToList();
-            return nonParticipants;
-        }
-
+        
         private List<Student> ReadTables(DataTable dataTable)
         {
             List<Student> students = new List<Student>();

@@ -33,16 +33,7 @@ namespace SomerenDAL
             return ReadTables(ExecuteSelectQuery(query, sqlParameters));
         }
 
-        public List<Lecturer> GetNonSupervisors(Activity activity)
-        {
-            List<Lecturer> allLecturers = GetAll();
-            List<Lecturer> supervisors = GetSupervisors(activity);
-
-            List<Lecturer> nonSupervisors = allLecturers.Where(lecturer => !supervisors.Any(supervisor => supervisor.LecturerNumber == lecturer.LecturerNumber)).ToList();
-            return nonSupervisors;
-        }
-
-        public void AddSupervisor(Lecturer lecturer, Activity activity)
+        public void CreateSupervisor(Lecturer lecturer, Activity activity)
         {
             string query = @"INSERT INTO LecturerActivity (LecturerNumber, ActivityId)
                                 VALUES (@LecturerNumber, @ActivityId)";

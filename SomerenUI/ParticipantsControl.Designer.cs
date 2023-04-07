@@ -64,17 +64,18 @@
             this.pnlParticipants.Controls.Add(this.pictureBox3);
             this.pnlParticipants.Controls.Add(this.listViewParticipants);
             this.pnlParticipants.Controls.Add(this.Participantlbl);
-            this.pnlParticipants.Location = new System.Drawing.Point(10, 13);
-            this.pnlParticipants.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.pnlParticipants.Location = new System.Drawing.Point(8, 10);
+            this.pnlParticipants.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.pnlParticipants.Name = "pnlParticipants";
-            this.pnlParticipants.Size = new System.Drawing.Size(1337, 775);
+            this.pnlParticipants.Size = new System.Drawing.Size(1070, 620);
             this.pnlParticipants.TabIndex = 6;
             // 
             // RemoveButton_Participant
             // 
-            this.RemoveButton_Participant.Location = new System.Drawing.Point(1049, 447);
+            this.RemoveButton_Participant.Location = new System.Drawing.Point(839, 323);
+            this.RemoveButton_Participant.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.RemoveButton_Participant.Name = "RemoveButton_Participant";
-            this.RemoveButton_Participant.Size = new System.Drawing.Size(114, 37);
+            this.RemoveButton_Participant.Size = new System.Drawing.Size(91, 30);
             this.RemoveButton_Participant.TabIndex = 8;
             this.RemoveButton_Participant.Text = "Remove";
             this.RemoveButton_Participant.UseVisualStyleBackColor = true;
@@ -82,9 +83,10 @@
             // 
             // AddButton_Participants
             // 
-            this.AddButton_Participants.Location = new System.Drawing.Point(1051, 382);
+            this.AddButton_Participants.Location = new System.Drawing.Point(839, 289);
+            this.AddButton_Participants.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.AddButton_Participants.Name = "AddButton_Participants";
-            this.AddButton_Participants.Size = new System.Drawing.Size(114, 37);
+            this.AddButton_Participants.Size = new System.Drawing.Size(91, 30);
             this.AddButton_Participants.TabIndex = 7;
             this.AddButton_Participants.Text = "Add";
             this.AddButton_Participants.UseVisualStyleBackColor = true;
@@ -94,10 +96,10 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.label1.Location = new System.Drawing.Point(534, 15);
-            this.label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label1.Location = new System.Drawing.Point(427, 12);
+            this.label1.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(417, 48);
+            this.label1.Size = new System.Drawing.Size(350, 41);
             this.label1.TabIndex = 6;
             this.label1.Text = "Non-Participant Students";
             // 
@@ -110,10 +112,10 @@
             this.columnHeader9,
             this.columnHeader10});
             this.listViewNotParticipant.FullRowSelect = true;
-            this.listViewNotParticipant.Location = new System.Drawing.Point(534, 70);
-            this.listViewNotParticipant.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.listViewNotParticipant.Location = new System.Drawing.Point(427, 56);
+            this.listViewNotParticipant.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.listViewNotParticipant.Name = "listViewNotParticipant";
-            this.listViewNotParticipant.Size = new System.Drawing.Size(477, 509);
+            this.listViewNotParticipant.Size = new System.Drawing.Size(382, 408);
             this.listViewNotParticipant.TabIndex = 5;
             this.listViewNotParticipant.UseCompatibleStateImageBehavior = false;
             this.listViewNotParticipant.View = System.Windows.Forms.View.Details;
@@ -146,9 +148,10 @@
             // SelectionActivitylbl
             // 
             this.SelectionActivitylbl.AutoSize = true;
-            this.SelectionActivitylbl.Location = new System.Drawing.Point(1049, 260);
+            this.SelectionActivitylbl.Location = new System.Drawing.Point(839, 216);
+            this.SelectionActivitylbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.SelectionActivitylbl.Name = "SelectionActivitylbl";
-            this.SelectionActivitylbl.Size = new System.Drawing.Size(160, 25);
+            this.SelectionActivitylbl.Size = new System.Drawing.Size(132, 20);
             this.SelectionActivitylbl.TabIndex = 4;
             this.SelectionActivitylbl.Text = "Choose an activity:";
             // 
@@ -158,19 +161,20 @@
             this.ActivityBox.Items.AddRange(new object[] {
             "1",
             "2"});
-            this.ActivityBox.Location = new System.Drawing.Point(1049, 305);
+            this.ActivityBox.Location = new System.Drawing.Point(839, 244);
+            this.ActivityBox.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.ActivityBox.Name = "ActivityBox";
-            this.ActivityBox.Size = new System.Drawing.Size(187, 33);
+            this.ActivityBox.Size = new System.Drawing.Size(150, 28);
             this.ActivityBox.TabIndex = 3;
             this.ActivityBox.SelectedIndexChanged += new System.EventHandler(this.ActivityBox_SelectedIndexChanged_1);
             // 
             // pictureBox3
             // 
             this.pictureBox3.Image = global::SomerenUI.Properties.Resources.someren;
-            this.pictureBox3.Location = new System.Drawing.Point(1150, 0);
-            this.pictureBox3.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.pictureBox3.Location = new System.Drawing.Point(920, 0);
+            this.pictureBox3.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(186, 205);
+            this.pictureBox3.Size = new System.Drawing.Size(149, 164);
             this.pictureBox3.TabIndex = 2;
             this.pictureBox3.TabStop = false;
             // 
@@ -183,14 +187,13 @@
             this.columnHeader4,
             this.columnHeader5});
             this.listViewParticipants.FullRowSelect = true;
-            this.listViewParticipants.Location = new System.Drawing.Point(23, 70);
-            this.listViewParticipants.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.listViewParticipants.Location = new System.Drawing.Point(18, 56);
+            this.listViewParticipants.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.listViewParticipants.Name = "listViewParticipants";
-            this.listViewParticipants.Size = new System.Drawing.Size(477, 509);
+            this.listViewParticipants.Size = new System.Drawing.Size(382, 408);
             this.listViewParticipants.TabIndex = 1;
             this.listViewParticipants.UseCompatibleStateImageBehavior = false;
             this.listViewParticipants.View = System.Windows.Forms.View.Details;
-            this.listViewParticipants.SelectedIndexChanged += new System.EventHandler(this.listViewParticipants_SelectedIndexChanged);
             // 
             // columnHeader1
             // 
@@ -221,21 +224,22 @@
             // 
             this.Participantlbl.AutoSize = true;
             this.Participantlbl.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.Participantlbl.Location = new System.Drawing.Point(19, 12);
-            this.Participantlbl.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.Participantlbl.Location = new System.Drawing.Point(15, 10);
+            this.Participantlbl.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.Participantlbl.Name = "Participantlbl";
-            this.Participantlbl.Size = new System.Drawing.Size(335, 48);
+            this.Participantlbl.Size = new System.Drawing.Size(281, 41);
             this.Participantlbl.TabIndex = 0;
             this.Participantlbl.Text = "Participant Students";
             // 
             // ParticipantsControl
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.Controls.Add(this.pnlParticipants);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "ParticipantsControl";
-            this.Size = new System.Drawing.Size(1353, 793);
+            this.Size = new System.Drawing.Size(1083, 634);
             this.pnlParticipants.ResumeLayout(false);
             this.pnlParticipants.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
